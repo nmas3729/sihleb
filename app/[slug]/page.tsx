@@ -2,6 +2,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Schema } from '@/components/Schema'
+import { Header } from '@/components/home/Header'
+import { AboutSections, ClientWorkSection, ConceptWorkSection, PricingSections } from '@/components/home/SeparatedPageSections'
+import { ESSENTIAL_PRICE, HOSTING_MONTHLY_PRICE, HOSTING_OFFER_COPY, HOSTING_RENEWAL_COPY } from '@/lib/site-data'
 import { breadcrumbSchema, organizationSchema, serviceSchema, siteName, siteUrl } from '@/lib/seo'
 
 const pages = {
@@ -52,11 +55,11 @@ const pages = {
   },
   'website-hosting-south-africa': {
     title: 'Website Hosting South Africa | SihleB',
-    description: 'Reliable website hosting in South Africa with SSL, backups, security monitoring and human support.',
+    description: `${HOSTING_OFFER_COPY} ${HOSTING_RENEWAL_COPY}`,
     eyebrow: 'HOSTING / SOUTH AFRICA',
     heading: 'A better home for your website.',
-    intro: 'Hosting should remove technical worry, not add another dashboard to manage. SihleB provides reliable hosting with SSL, backups, security monitoring and a direct support relationship.',
-    points: ['Hosting from R250/month', 'SSL and regular backups', 'Security monitoring', 'Human support when something changes'],
+    intro: `Your site kept online, secure and up to date, without you having to think about it. ${HOSTING_OFFER_COPY} ${HOSTING_RENEWAL_COPY}`,
+    points: ['Hosting', 'SSL included', 'Daily backups', 'Active security', 'Human support', 'Domain setup and management', 'Business email setup', 'Maintenance and content updates', 'SEO and technical improvements'],
     related: ['website-maintenance', 'pricing', 'web-design-south-africa'],
   },
   'website-maintenance': {
@@ -77,13 +80,31 @@ const pages = {
     points: ['Search-focused information architecture', 'Technical SEO foundations', 'Local and service-page structure', 'Analytics and lead tracking'],
     related: ['web-design-south-africa', 'web-design-johannesburg', 'website-maintenance'],
   },
+  'custom-software-south-africa': {
+    title: 'Custom Software and Web Applications South Africa | SihleB',
+    description: 'Custom software and web applications built around how South African businesses work.',
+    eyebrow: 'ENGINEERING / CUSTOM SOFTWARE',
+    heading: 'Engineering built around your business.',
+    intro: 'Tools built around how your business works, so routine tasks stop eating your time.',
+    points: [
+      'Automating repetitive business tasks',
+      'Enquiry capture and follow-up systems',
+      'Lead tracking and management',
+      'Online booking and request forms',
+      'Dashboards and client portals',
+      'Custom web applications',
+      'Connecting your website to the tools you already use',
+    ],
+    related: ['web-development-johannesburg', 'website-hosting-south-africa', 'pricing'],
+    ctaLabel: 'Get a quote',
+  },
   pricing: {
     title: 'Website Design Pricing South Africa | SihleB',
-    description: 'Clear starting points for SihleB website design, development, ecommerce, hosting and ongoing support.',
+    description: `Clear starting points for SihleB website design, development, ecommerce, hosting and ongoing support. Essential websites start from ${ESSENTIAL_PRICE.label}.`,
     eyebrow: 'PRICING / SOUTH AFRICA',
     heading: 'A clear starting point for the next stage of your business.',
-    intro: 'SihleB projects start from R7,500 for a focused business website. Larger websites, ecommerce, integrations and strategy are quoted according to scope. Every project has an agreed scope, milestones and launch process.',
-    points: ['Essential from R7,500', 'Launch from R13,700', 'Growth from R18,500', 'Signature from R32,000+', 'Hosting from R250/month'],
+    intro: `SihleB projects start from ${ESSENTIAL_PRICE.label} for a focused business website. Larger websites, ecommerce, integrations and strategy are quoted according to scope. Every project has an agreed scope, milestones and launch process.`,
+    points: [`Essential from ${ESSENTIAL_PRICE.label}`, 'Launch from R13,700', 'Growth from R18,500', 'Signature from R32,000+', `Hosting at ${HOSTING_MONTHLY_PRICE} after the free 12 months`],
     related: ['web-design-south-africa', 'website-maintenance', 'web-development-johannesburg'],
   },
   work: {
@@ -103,6 +124,15 @@ const pages = {
     intro: 'SihleB is the web design and hosting division of NMAS INNOVATIONS (Pty) Ltd. We work directly with businesses that want thoughtful design, dependable technology and a straightforward relationship after launch.',
     points: ['Direct communication', 'Premium, practical design', 'Dependable technology', 'One point of contact after launch'],
     related: ['web-design-south-africa', 'pricing', 'website-maintenance'],
+  },
+  'concept-work': {
+    title: 'Concept Work | SihleB Digital Studio',
+    description: 'Explore clearly labelled concept directions created by SihleB for hospitality, consulting and creative businesses.',
+    eyebrow: 'CONCEPT WORK / SIHLEB',
+    heading: 'Concept directions, clearly labelled.',
+    intro: 'These exploratory directions show visual approaches SihleB can take for different kinds of businesses. They are concepts, not commissioned client work or claimed business outcomes.',
+    points: ['Hospitality concept direction', 'Consulting concept direction', 'Creative studio concept direction'],
+    related: ['work', 'pricing', 'about'],
   },
   insights: {
     title: 'Website, SEO and Conversion Insights | SihleB',
@@ -124,6 +154,7 @@ const contactServiceBySlug: Partial<Record<Slug, string>> = {
   'website-hosting-south-africa': 'Hosting',
   'website-maintenance': 'Website Care',
   'seo-web-design': 'SEO Foundations',
+  'custom-software-south-africa': 'Custom software',
 }
 const serviceSlugs: Slug[] = [
   'web-design-south-africa',
@@ -133,6 +164,7 @@ const serviceSlugs: Slug[] = [
   'website-hosting-south-africa',
   'website-maintenance',
   'seo-web-design',
+  'custom-software-south-africa',
 ]
 
 export function generateStaticParams() {
@@ -186,9 +218,25 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
 
   return <main className="landing-page dark-section">
     <Schema data={schema} />
-    <nav className="landing-nav" aria-label="Primary navigation"><Link href="/" className="landing-brand">SB / SIHLEB</Link><div><Link href="/web-design-south-africa">Services</Link><Link href="/pricing">Pricing</Link><Link href="/work">Work</Link><Link href={contactHref} className="landing-cta">START A PROJECT</Link></div></nav>
-    <section className="landing-hero"><div className="section-kicker">[ {page.eyebrow} ]</div><h1>{page.heading}</h1><p>{page.intro}</p><div className="landing-actions"><Link href={contactHref} className="button button-blue">PLAN MY WEBSITE</Link><Link href="/pricing" className="landing-text-link">VIEW PRICING</Link></div></section>
+    <Header contactHref={contactHref} workHref="/work" />
+    <section className="landing-hero"><div className="section-kicker">[ {page.eyebrow} ]</div><h1>{page.heading}</h1><p>{page.intro}</p><div className="landing-actions"><Link href={contactHref} className="button button-blue">{'ctaLabel' in page ? page.ctaLabel : 'PLAN MY WEBSITE'}</Link><Link href="/pricing" className="landing-text-link">VIEW PRICING</Link></div></section>
     <section className="landing-content"><div className="section-kicker">[ WHAT THIS INCLUDES ]</div><div className="landing-points">{page.points.map((point, index) => <div key={point}><span>0{index + 1}</span><h2>{point}</h2></div>)}</div><div className="landing-related"><strong>Continue exploring</strong>{page.related.map(related => <Link key={related} href={`/${related}`}>{pages[related as Slug].title}</Link>)}</div></section>
+    {slug === 'pricing' && <PricingSections />}
+    {slug === 'work' && <ClientWorkSection />}
+    {slug === 'about' && <AboutSections />}
+    {slug === 'concept-work' && <ConceptWorkSection />}
     <section className="landing-footer"><div><div className="section-kicker">[ READY WHEN YOU ARE ]</div><h2>Make the website easier to choose.</h2><p>Tell us what you are building and where you want the business to go next.</p></div><Link href={contactHref} className="button button-blue">START A PROJECT</Link></section>
+    <footer className="landing-route-footer">
+      <nav aria-label="Footer navigation">
+        <Link href="/web-design-south-africa">Services</Link>
+        <Link href="/website-hosting-south-africa">Ongoing Support</Link>
+        <Link href="/custom-software-south-africa">Engineering</Link>
+        <Link href="/pricing">Pricing</Link>
+        <Link href="/about">About</Link>
+        <Link href="/concept-work">Concept work</Link>
+        <Link href="/pricing#faq">FAQ</Link>
+        <Link href="/work">Work</Link>
+      </nav>
+    </footer>
   </main>
 }

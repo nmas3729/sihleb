@@ -5,17 +5,20 @@ import Link from 'next/link'
 import { trackEvent } from '@/lib/analytics'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { whatsappUrl } from '@/lib/site-data'
 
 const logoUrl = '/SihleB-Logo.jpeg'
-const whatsappUrl = 'https://wa.me/27714664935'
-const callNumberDisplay = '+27 67 487 7278'
-const callNumberHref = 'tel:+27674877278'
 
 function handleWhatsAppClick() {
   trackEvent('whatsapp_click')
 }
 
-export function Header() {
+type HeaderProps = {
+  contactHref?: string
+  workHref?: string
+}
+
+export function Header({ contactHref = '#contact', workHref = '#work' }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -41,15 +44,39 @@ export function Header() {
   return <>
     <nav className={`nav-wrap ${scrolled ? 'is-scrolled' : ''}`} aria-label="Primary navigation">
       <Link href="/" className="brand-lockup" aria-label="SihleB home">
-        <Image src={logoUrl} width={84} height={84} alt="SihleB Digital Studio" />
+        <Image src={logoUrl} width={52} height={52} alt="SihleB Digital Studio logo" />
       </Link>
       <div className="nav-links">
-        <Link href="/web-design-south-africa">Services</Link><Link href="/web-design-johannesburg">Johannesburg</Link><Link href="/web-development-johannesburg">Development</Link><Link href="/website-hosting-south-africa">Hosting</Link><Link href="/work">Work</Link><Link href="/pricing">Pricing</Link><Link href="/about">About</Link><Link href="/insights">Insights</Link>
+        <Link href="/web-design-south-africa">Services</Link>
+        <Link href={workHref}>Work</Link>
+        <Link href="/pricing">Pricing</Link>
+        <Link href="/about">About</Link>
       </div>
-      <div className="nav-end"><a className="online" href="#plans" aria-label="Go to website investment section"><i /> INVESTMENT</a><a className="nav-whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer" onClick={handleWhatsAppClick} aria-label="Chat with SihleB on WhatsApp">WHATSAPP</a><a className="nav-call" href={callNumberHref} aria-label="Call SihleB">{callNumberDisplay}</a><a className="nav-cta" href="#contact">START A PROJECT <ArrowUpRight size={14} /></a></div>
-      <button type="button" className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
+      <div className="nav-end">
+        <Link className="nav-cta" href={contactHref}>Get a quote <ArrowUpRight size={15} /></Link>
+      </div>
+      <button
+        type="button"
+        className="menu-toggle"
+        onClick={() => setMenuOpen(open => !open)}
+        aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+        aria-expanded={menuOpen}
+        aria-controls="home-mobile-navigation"
+      >
+        {menuOpen ? <X /> : <Menu />}
+      </button>
     </nav>
-    {menuOpen && <div className="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation"><Link href="/web-design-south-africa" onClick={() => setMenuOpen(false)}>Services</Link><Link href="/web-design-johannesburg" onClick={() => setMenuOpen(false)}>Johannesburg</Link><Link href="/web-development-johannesburg" onClick={() => setMenuOpen(false)}>Development</Link><Link href="/website-hosting-south-africa" onClick={() => setMenuOpen(false)}>Hosting</Link><Link href="/work" onClick={() => setMenuOpen(false)}>Work</Link><Link href="/pricing" onClick={() => setMenuOpen(false)}>Pricing</Link><Link href="/about" onClick={() => setMenuOpen(false)}>About</Link><Link href="/insights" onClick={() => setMenuOpen(false)}>Insights</Link><a className="button button-blue" href="#contact" onClick={() => setMenuOpen(false)}>START A PROJECT <ArrowUpRight size={15} /></a><a className="mobile-whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer" onClick={handleWhatsAppClick} aria-label="Chat with SihleB on WhatsApp">CHAT ON WHATSAPP <ArrowUpRight size={15} /></a><a className="mobile-call" href={callNumberHref} aria-label="Call SihleB">CALL {callNumberDisplay}</a><a className="mobile-email" href="mailto:hello@sihleb.co.za">HELLO@SIHLEB.CO.ZA</a></div>}
+    {menuOpen && (
+      <div id="home-mobile-navigation" className="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+        <Link href="/web-design-south-africa" onClick={() => setMenuOpen(false)}>Services</Link>
+        <Link href={workHref} onClick={() => setMenuOpen(false)}>Work</Link>
+        <Link href="/pricing" onClick={() => setMenuOpen(false)}>Pricing</Link>
+        <Link href="/about" onClick={() => setMenuOpen(false)}>About</Link>
+        <Link className="button button-blue" href={contactHref} onClick={() => setMenuOpen(false)}>
+          Get a quote <ArrowUpRight size={15} />
+        </Link>
+      </div>
+    )}
   </>
 }
 
@@ -57,4 +84,4 @@ export function WhatsAppLink({ className, ariaLabel, children }: { className?: s
   return <a className={className} href={whatsappUrl} target="_blank" rel="noreferrer" onClick={handleWhatsAppClick} aria-label={ariaLabel}>{children}</a>
 }
 
-export { logoUrl, whatsappUrl, callNumberDisplay, callNumberHref }
+export { logoUrl, whatsappUrl }

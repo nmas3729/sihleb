@@ -1,12 +1,13 @@
 import { Resend } from 'resend'
 import { checkRateLimit } from '@/lib/rate-limit'
+import { PROJECT_BUDGET_OPTIONS } from '@/lib/site-data'
 
 const destination = 'hello@sihleb.co.za'
 export const runtime = 'nodejs'
 const maxRequestBodyBytes = 10 * 1024
 const maxMessageLength = 5000
-const services = new Set(['Web Design', 'Web Development', 'E-commerce', 'SEO Foundations', 'Hosting', 'Website Care', 'Not sure yet — I’d like some guidance.'])
-const budgets = new Set(['Not sure yet', 'R7,500 Essential', 'R13,700 Launch', 'R18,500 Growth', 'R32,000+ Signature'])
+const services = new Set(['Web Design', 'Web Development', 'E-commerce', 'Custom software', 'SEO Foundations', 'Hosting', 'Website Care', 'Not sure yet — I’d like some guidance.'])
+const budgets = new Set(PROJECT_BUDGET_OPTIONS)
 const processedRequestIds = new Set<string>()
 
 type Enquiry = {
@@ -221,7 +222,28 @@ export async function POST(request: Request) {
     return Response.json({ ok: true })
   }
 
-  if (!enquiry.name || !enquiry.business || !enquiry.email || !enquiry.phone || !services.has(enquiry.service) || !budgets.has(enquiry.budget) || !enquiry.message || !enquiry.requestId || !isValidEmail(enquiry.email) || !isValidPhone(enquiry.phone) || enquiry.name.length > 120 || enquiry.business.length > 160 || enquiry.email.length > 254 || enquiry.message.length > maxMessageLength || enquiry.phone.length > 40 || enquiry.currentWebsite.length > 300 || enquiry.timeframe.length > 80 || enquiry.requestId.length > 100) {
+  const requiredMissing = !enquiry.name || !enquiry.email || !enquiry.message || !enquiry.requestId
+  const emailInvalid = Boolean(enquiry.email) && !isValidEmail(enquiry.email)
+  const serviceInvalid = Boolean(enquiry.service) && !services.has(enquiry.service)
+  const budgetInvalid = Boolean(enquiry.budget) && !budgets.has(enquiry.budget)
+  const phoneInvalid = Boolean(enquiry.phone) && (!isValidPhone(enquiry.phone) || enquiry.phone.length > 40)
+  const tooLong =
+    enquiry.name.length > 120 ||
+    enquiry.email.length > 254 ||
+    enquiry.message.length > maxMessageLength ||
+    enquiry.requestId.length > 100 ||
+    (Boolean(enquiry.business) && enquiry.business.length > 160) ||
+    enquiry.currentWebsite.length > 300 ||
+    enquiry.timeframe.length > 80
+
+  if (
+    requiredMissing ||
+    emailInvalid ||
+    serviceInvalid ||
+    budgetInvalid ||
+    phoneInvalid ||
+    tooLong
+  ) {
     return Response.json({ error: 'invalid_fields' }, { status: 400 })
   }
 

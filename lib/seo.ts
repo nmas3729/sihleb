@@ -1,3 +1,5 @@
+import { ESSENTIAL_PRICE } from './site-data'
+
 export const siteUrl = 'https://sihleb.co.za'
 export const siteName = 'SihleB Digital Studio'
 export const logoUrl = `${siteUrl}/SihleB-Logo.jpeg`
@@ -9,6 +11,14 @@ export const organizationSchema = {
   name: siteName,
   url: siteUrl,
   logo: logoUrl,
+  priceRange: `From ${ESSENTIAL_PRICE.label}`,
+  makesOffer: {
+    '@type': 'Offer',
+    name: 'Essential website package',
+    price: ESSENTIAL_PRICE.amount,
+    priceCurrency: 'ZAR',
+    url: `${siteUrl}/pricing`,
+  },
   description: 'Web design, development, hosting and support for South African businesses.',
   address: {
     '@type': 'PostalAddress',

@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { Header } from '@/components/home/Header'
 
 type CaseStudy = {
   title: string
@@ -43,13 +43,7 @@ export default async function CaseStudyPage({
 
   return (
     <main className="landing-page dark-section">
-      <nav className="landing-nav" aria-label="Primary navigation">
-        <Link href="/" className="landing-brand">SB / SIHLEB</Link>
-        <div>
-          <Link href="/work">Work</Link>
-          <Link href="/#contact" className="landing-cta">START A PROJECT</Link>
-        </div>
-      </nav>
+      <Header contactHref="/#contact" workHref="/work" />
       <article>
         <header className="landing-hero">
           <div className="section-kicker">[ CASE STUDY / {caseStudy.client} ]</div>

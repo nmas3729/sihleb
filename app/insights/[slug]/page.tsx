@@ -3,6 +3,7 @@ import Link from 'next/link'
 import type { ComponentType } from 'react'
 import { notFound } from 'next/navigation'
 import { Schema } from '@/components/Schema'
+import { Header } from '@/components/home/Header'
 import { breadcrumbSchema, siteName, siteUrl } from '@/lib/seo'
 import { getInsight, getInsights } from '@/lib/insights'
 
@@ -64,7 +65,7 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
 
   return <main className="landing-page dark-section">
     <Schema data={[breadcrumbSchema([{ name: 'SihleB', path: '/' }, { name: 'Insights', path: '/insights' }, { name: insight.title, path: `/insights/${slug}` }]), articleSchema]} />
-    <nav className="landing-nav" aria-label="Primary navigation"><Link href="/" className="landing-brand">SB / SIHLEB</Link><div><Link href="/web-design-south-africa">Services</Link><Link href="/pricing">Pricing</Link><Link href="/work">Work</Link><Link href="/about">About</Link></div></nav>
+    <Header contactHref="/#contact" workHref="/work" />
     <article className="landing-hero"><div className="section-kicker">[ INSIGHTS / {insight.date} ]</div><h1>{insight.title}</h1><p>{insight.description}</p><div className="landing-content"><Content /></div></article>
     <section className="landing-footer"><div><div className="section-kicker">[ PLAN YOUR NEXT STEP ]</div><h2>Ready to make the website work harder?</h2><p>Explore the available starting points or tell us what you are building.</p></div><div className="landing-actions"><Link href="/pricing" className="button button-blue">VIEW WEBSITE PRICING</Link><Link href="/#contact" className="landing-text-link">START A PROJECT</Link></div></section>
   </main>

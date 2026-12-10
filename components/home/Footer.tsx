@@ -25,6 +25,7 @@ export function Footer() {
         <div className="footer-column">
           <h2>Resources &amp; Support</h2>
           <nav aria-label="Resources and support">
+            <Link href="/insights">Insights</Link>
             <Link href="/website-hosting-south-africa">Ongoing Support</Link>
             <Link href="/custom-software-south-africa">Engineering</Link>
             <Link href="/concept-work">Concept Work</Link>

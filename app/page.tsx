@@ -6,6 +6,7 @@ import { MobileStickyContactBar } from '@/components/home/MobileStickyContactBar
 import { ProjectEnquiryForm } from '@/components/home/ProjectEnquiryForm'
 import { ClientProjectList } from '@/components/home/ClientProjectList'
 import { Footer } from '@/components/home/Footer'
+import { InsightsPreviewSection } from '@/components/home/InsightsPreviewSection'
 import { AudienceSection, HomepageFaqSection, HostingValueSection, PricingSignUpBonus } from '@/components/home/HomepageSections'
 import { CUSTOM_BUILD_PRICING_COPY, EXPRESS_TEASER_LINK_COPY, HOME_FAQS, PRICING_TIERS, VAT_STATUS_COPY } from '@/lib/site-data'
 import { faqPageSchema, organizationSchema, serviceSchema, websiteSchema } from '@/lib/seo'
@@ -161,6 +162,7 @@ export default function Page() {
         </div>
       </section>
 
+      <InsightsPreviewSection />
       <HomepageFaqSection />
 
       <section id="contact" className="final-cta dark-section">

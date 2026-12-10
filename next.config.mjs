@@ -7,6 +7,11 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  outputFileTracingIncludes: {
+    '/': ['./content/insights/**/*'],
+    '/insights': ['./content/insights/**/*'],
+    '/insights/[slug]': ['./content/insights/**/*'],
+  },
   async headers() {
     return [{
       source: '/(.*)',

@@ -1,8 +1,30 @@
-import { ESSENTIAL_PRICE } from './site-data'
+import type { Metadata } from 'next'
+import { ESSENTIAL_PRICE, EXPRESS_CONTENT } from './site-data'
 
 export const siteUrl = 'https://sihleb.co.za'
 export const siteName = 'SihleB Digital Studio'
 export const logoUrl = `${siteUrl}/SihleB-Logo.jpeg`
+
+export const expressPageMetadata: Metadata = {
+  title: EXPRESS_CONTENT.title,
+  description: EXPRESS_CONTENT.description,
+  alternates: { canonical: '/express' },
+  openGraph: {
+    title: EXPRESS_CONTENT.title,
+    description: EXPRESS_CONTENT.description,
+    type: 'website',
+    url: `${siteUrl}/express`,
+    siteName,
+    locale: 'en_ZA',
+    images: [{ url: `${siteUrl}/opengraph-image`, width: 1200, height: 630, alt: siteName }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: EXPRESS_CONTENT.title,
+    description: EXPRESS_CONTENT.description,
+    images: [`${siteUrl}/opengraph-image`],
+  },
+}
 
 export const organizationSchema = {
   '@context': 'https://schema.org',
@@ -10,6 +32,7 @@ export const organizationSchema = {
   '@id': `${siteUrl}/#organization`,
   name: siteName,
   legalName: 'NMAS INNOVATIONS (Pty) Ltd',
+  identifier: '2023/727067/07',
   url: siteUrl,
   logo: logoUrl,
   priceRange: `From ${ESSENTIAL_PRICE.label}`,
@@ -26,7 +49,24 @@ export const organizationSchema = {
     addressLocality: 'Johannesburg',
     addressCountry: 'ZA',
   },
-  areaServed: ['Johannesburg', 'Gauteng', 'South Africa'],
+  areaServed: [
+    'South Africa',
+    'Gauteng',
+    'Johannesburg',
+    'Ekurhuleni',
+    'Benoni',
+    'Cape Town',
+    'Pretoria',
+    'Tshwane',
+    'Durban',
+    'eThekwini',
+    'Gqeberha',
+    'Nelson Mandela Bay',
+    'East London',
+    'Buffalo City',
+    'Bloemfontein',
+    'Mangaung',
+  ],
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'customer service',

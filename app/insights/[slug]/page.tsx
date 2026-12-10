@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Schema } from '@/components/Schema'
+import { Footer } from '@/components/home/Footer'
 import { Header } from '@/components/home/Header'
 import { InsightGrid } from '@/components/insights/InsightGrid'
 import { InsightTableOfContents } from '@/components/insights/InsightTableOfContents'
@@ -79,7 +80,7 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
   ]
 
   return (
-    <main className="landing-page insight-article-page">
+    <main id="top" className="landing-page insight-article-page">
       <Schema data={[breadcrumbSchema(breadcrumbItems), articleSchema]} />
       <ReadingProgress />
       <Header contactHref="/#contact" workHref="/work" />
@@ -158,6 +159,7 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
           <Link href="/#contact" className="landing-text-link">START A PROJECT</Link>
         </div>
       </footer>
+      <Footer />
     </main>
   )
 }

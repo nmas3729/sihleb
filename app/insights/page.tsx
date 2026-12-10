@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import { Schema } from '@/components/Schema'
 import { Header } from '@/components/home/Header'
+import { Footer } from '@/components/home/Footer'
 import {
   CategoryFilter,
   InsightGrid,
@@ -112,7 +113,7 @@ export default async function InsightsPage({ searchParams }: { searchParams: Sea
   const hasFilters = Boolean(query || selectedCategory || categoryIsInvalid)
 
   return (
-    <main className="landing-page insights-index">
+    <main id="top" className="landing-page insights-index">
       <Schema data={breadcrumbSchema([
         { name: 'SihleB', path: '/' },
         { name: 'Insights', path: '/insights' },
@@ -163,6 +164,7 @@ export default async function InsightsPage({ searchParams }: { searchParams: Sea
       </section>
 
       <InsightsCTA />
+      <Footer />
     </main>
   )
 }

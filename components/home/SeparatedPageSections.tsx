@@ -2,14 +2,16 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight, Check, ChevronDown } from 'lucide-react'
 import { ClientProjectList } from '@/components/home/ClientProjectList'
-import { BUSINESS_EMAIL_MONTHLY_PRICE, DOMAIN_RENEWAL_NOTE, ESSENTIAL_PRICE, HOME_FAQS, HOSTING_OFFER_COPY, HOSTING_RENEWAL_COPY, WEBSITE_PAGE_LIMITS } from '@/lib/site-data'
-
-const plans = [
-  { name: 'ESSENTIAL', price: ESSENTIAL_PRICE.label, pageLimit: WEBSITE_PAGE_LIMITS.essential, pageMix: 'Home, About, Services, one page of the client’s choice and Contact.', intro: 'A polished online presence, ready to launch.', features: ['Professional website design', 'Mobile responsive', 'Contact form + WhatsApp', 'Basic SEO', '12 months hosting', 'Free .co.za domain for 12 months'] },
-  { name: 'LAUNCH', price: 'R13,700', pageLimit: WEBSITE_PAGE_LIMITS.launch, pageMix: 'Essential pages plus a selected mix of up to 4 individual service pages, Portfolio/Gallery, FAQ or a chosen page, within 10 total.', intro: 'A custom professional website built around your business.', features: ['Custom visual direction', 'Mobile-first responsive build', 'Custom page layouts', 'Contact + enquiry forms', 'WhatsApp integration', 'Basic SEO', '12 months hosting', 'Free .co.za domain for 12 months', '5 professional business email accounts', '12 months email service'] },
-  { name: 'GROWTH', price: 'R18,500', pageLimit: WEBSITE_PAGE_LIMITS.growth, pageMix: 'Selected mix of Launch page types, up to 8 service pages, up to 3 case studies, a blog/news landing page or other pages, capped at 20 total.', intro: 'For businesses ready to generate more from their website.', features: ['Content structure & page planning', 'Custom visual design', 'Conversion-focused page structure', 'SEO foundations', 'Google Analytics & lead tracking', 'Performance optimisation', 'Advanced contact/enquiry forms', '12 months hosting', 'Free .co.za domain for 12 months', '5 professional business email accounts', '12 months email service'], featured: true },
-  { name: 'SIGNATURE', price: 'R32,000+', pageLimit: WEBSITE_PAGE_LIMITS.signature, pageMix: 'Page mix agreed and scoped per project.', intro: 'For brands requiring a fully bespoke digital experience.', features: ['Bespoke strategy + UX planning', 'Custom design system', 'Fully bespoke interface', 'Advanced functionality', 'E-commerce & third-party integrations', 'API integrations', 'Advanced SEO architecture', 'Analytics & conversion tracking', 'Performance optimisation', '12 months hosting', 'Free .co.za domain for 12 months', '5 professional business email accounts', 'Priority technical support'], note: 'Advanced web applications, booking platforms, customer portals, marketplaces and complex software systems are quoted separately according to technical requirements and project scope.' },
-]
+import { PricingSignUpBonus } from '@/components/home/HomepageSections'
+import {
+  CUSTOM_BUILD_PRICING_COPY,
+  EXPRESS_PRICING_LINK_COPY,
+  EXPRESS_PROMO_CONTENT,
+  HOME_FAQS,
+  HOSTING_OFFER_COPY,
+  HOSTING_RENEWAL_COPY,
+  PRICING_TIERS,
+} from '@/lib/site-data'
 
 function packageBudgetOption(plan: { name: string; price: string }) {
   const packageName = `${plan.name[0]}${plan.name.slice(1).toLowerCase()}`
@@ -25,26 +27,24 @@ export function PricingSections() {
             <div className="section-kicker">[ WEBSITE INVESTMENT ]</div>
             <h2>BUILT FOR<br /><em>WHAT&apos;S NEXT.</em></h2>
           </div>
+          <p>{CUSTOM_BUILD_PRICING_COPY}</p>
         </div>
         <div className="plan-list editorial-plans">
-          {plans.map((plan, index) => (
-            <article className={`plan editorial-plan ${plan.featured ? 'featured' : ''}`} key={plan.name}>
+          {PRICING_TIERS.map((plan, index) => (
+            <article className={`plan editorial-plan ${'featured' in plan && plan.featured ? 'featured' : ''}`} key={plan.name}>
               <div className="plan-top">
                 <span>{String(index).padStart(2, '0')} / {plan.name}</span>
-                {plan.featured && <span className="plan-badge">MOST POPULAR</span>}
+                {'featured' in plan && plan.featured && <span className="plan-badge">MOST POPULAR</span>}
               </div>
               <strong className="plan-price">{plan.price}</strong>
-              <p>{plan.intro}</p>
               <div className="plan-page-summary">
                 <strong>{plan.pageLimit}</strong>
-                <p>{plan.pageMix}</p>
               </div>
               <ul>
-                {plan.features.map(feature => <li key={feature}><Check size={14} />{feature}</li>)}
+                {plan.deliverables.map(deliverable => <li key={deliverable}><Check size={14} />{deliverable}</li>)}
               </ul>
-              {plan.note && <p className="plan-note">{plan.note}</p>}
               <Link
-                className={`button ${plan.featured ? 'button-blue' : 'button-outline'}`}
+                className={`button ${'featured' in plan && plan.featured ? 'button-blue' : 'button-outline'}`}
                 href={`/?budget=${encodeURIComponent(packageBudgetOption(plan))}#contact`}
               >
                 DISCUSS YOUR PROJECT <ArrowUpRight size={15} />
@@ -52,13 +52,7 @@ export function PricingSections() {
             </article>
           ))}
         </div>
-        <p className="pricing-page-limit-note">Page types are examples or alternatives within each total limit, not extra page allowances.</p>
-        <div className="pricing-renewal-notes">
-          <p>{HOSTING_OFFER_COPY}</p>
-          <p>{HOSTING_RENEWAL_COPY}</p>
-          <p>Business email: {BUSINESS_EMAIL_MONTHLY_PRICE}/month.</p>
-          <p>{DOMAIN_RENEWAL_NOTE}</p>
-        </div>
+        <PricingSignUpBonus />
         <div className="pricing-footer">
           <span>Every project is individually scoped. Request a tailored quotation based on your business requirements, content and functionality.</span>
           <Link className="button button-blue" href="/#contact">DISCUSS YOUR PROJECT <ArrowUpRight size={15} /></Link>
@@ -88,20 +82,20 @@ export function PricingSections() {
       </section>
 
       <section className="statement section-light" id="express">
-        <div className="section-kicker">[ SIHLEB EXPRESS / SMALL BUSINESS WEBSITE OFFER ]</div>
+        <div className="section-kicker">{EXPRESS_PROMO_CONTENT.eyebrow}</div>
         <div className="statement-layout">
-          <h2>GET YOUR BUSINESS<br /><em>ONLINE.</em></h2>
+          <h2>{EXPRESS_PROMO_CONTENT.heading[0]}<br /><em>{EXPRESS_PROMO_CONTENT.heading[1]}</em></h2>
           <div>
-            <p className="large-copy">A professional online presence, made simpler.</p>
-            <p className="muted-copy">Quality business websites for small businesses looking for a straightforward, affordable way to establish themselves online.</p>
-            <p className="statement-support">Designed for simplicity. Built for your business.</p>
-            <Link className="button button-blue" href="/#contact">EXPLORE THE OFFER <ArrowUpRight size={16} /></Link>
+            <p className="large-copy">{EXPRESS_PROMO_CONTENT.intro}</p>
+            <p className="muted-copy">{EXPRESS_PROMO_CONTENT.description}</p>
+            <p className="statement-support">{EXPRESS_PROMO_CONTENT.support}</p>
+            <Link className="button button-blue" href="/express">{EXPRESS_PRICING_LINK_COPY} <ArrowUpRight size={16} /></Link>
           </div>
         </div>
         <div className="investment-statement">
           <div>
             <strong>SihleB Express</strong>
-            <p>Predefined website structure, standard business functionality and a defined project scope. Customisation is limited; each website is professionally reviewed before launch.</p>
+            <p>{EXPRESS_PROMO_CONTENT.scopeSummary}</p>
           </div>
           <div>
             <strong>Custom Website Development</strong>

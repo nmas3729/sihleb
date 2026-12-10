@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Schema } from '@/components/Schema'
+import { Footer } from '@/components/home/Footer'
 import { Header } from '@/components/home/Header'
 import { AboutSections, ClientWorkSection, ConceptWorkSection, PricingSections } from '@/components/home/SeparatedPageSections'
 import { ESSENTIAL_PRICE, HOSTING_MONTHLY_PRICE, HOSTING_OFFER_COPY, HOSTING_RENEWAL_COPY } from '@/lib/site-data'
@@ -216,7 +217,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
       : []),
   ]
 
-  return <main className="landing-page dark-section">
+  return <main id="top" className="landing-page dark-section">
     <Schema data={schema} />
     <Header contactHref={contactHref} workHref="/work" />
     <section className="landing-hero"><div className="section-kicker">[ {page.eyebrow} ]</div><h1>{page.heading}</h1><p>{page.intro}</p><div className="landing-actions"><Link href={contactHref} className="button button-blue">{'ctaLabel' in page ? page.ctaLabel : 'PLAN MY WEBSITE'}</Link><Link href="/pricing" className="landing-text-link">VIEW PRICING</Link></div></section>
@@ -226,17 +227,6 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
     {slug === 'about' && <AboutSections />}
     {slug === 'concept-work' && <ConceptWorkSection />}
     <section className="landing-footer"><div><div className="section-kicker">[ READY WHEN YOU ARE ]</div><h2>Make the website easier to choose.</h2><p>Tell us what you are building and where you want the business to go next.</p></div><Link href={contactHref} className="button button-blue">START A PROJECT</Link></section>
-    <footer className="landing-route-footer">
-      <nav aria-label="Footer navigation">
-        <Link href="/web-design-south-africa">Services</Link>
-        <Link href="/website-hosting-south-africa">Ongoing Support</Link>
-        <Link href="/custom-software-south-africa">Engineering</Link>
-        <Link href="/pricing">Pricing</Link>
-        <Link href="/about">About</Link>
-        <Link href="/concept-work">Concept work</Link>
-        <Link href="/pricing#faq">FAQ</Link>
-        <Link href="/work">Work</Link>
-      </nav>
-    </footer>
+    <Footer />
   </main>
 }

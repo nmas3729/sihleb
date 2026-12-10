@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { notFound } from 'next/navigation'
 import { Header } from '@/components/home/Header'
+import { Footer } from '@/components/home/Footer'
 
 type CaseStudy = {
   title: string
@@ -42,7 +43,7 @@ export default async function CaseStudyPage({
   if (!caseStudy) notFound()
 
   return (
-    <main className="landing-page dark-section">
+    <main id="top" className="landing-page dark-section">
       <Header contactHref="/#contact" workHref="/work" />
       <article>
         <header className="landing-hero">
@@ -64,6 +65,7 @@ export default async function CaseStudyPage({
           </section>
         </div>
       </article>
+      <Footer />
     </main>
   )
 }

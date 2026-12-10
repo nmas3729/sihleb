@@ -1,0 +1,48 @@
+import Link from 'next/link'
+import { ProtectedEmailLink } from '@/components/ProtectedEmailLink'
+import { WhatsAppLink } from '@/components/home/Header'
+import { BUSINESS, LEGAL_FOOTER_COPY } from '@/lib/site-data'
+
+export function Footer() {
+  return (
+    <footer className="footer dark-section site-footer">
+      <div className="footer-grid">
+        <div className="footer-studio">
+          <p className="footer-wordmark">SIHLEB DIGITAL STUDIO</p>
+          <p>Custom websites, managed hosting &amp; ongoing support for South African businesses.</p>
+          <p className="footer-division">SihleB Digital Studio, a division of {BUSINESS.legalName} (Reg. No. {BUSINESS.registrationNumber})</p>
+          <span className="footer-availability"><i /> AVAILABLE FOR NEW PROJECTS</span>
+        </div>
+        <div className="footer-column">
+          <h2>Navigation</h2>
+          <nav aria-label="Main footer navigation">
+            <Link href="/web-design-south-africa">Services</Link>
+            <Link href="/work">Work</Link>
+            <Link href="/pricing">Pricing</Link>
+            <Link href="/about">About</Link>
+          </nav>
+        </div>
+        <div className="footer-column">
+          <h2>Resources &amp; Support</h2>
+          <nav aria-label="Resources and support">
+            <Link href="/website-hosting-south-africa">Ongoing Support</Link>
+            <Link href="/custom-software-south-africa">Engineering</Link>
+            <Link href="/concept-work">Concept Work</Link>
+            <Link href="/pricing#faq">FAQ</Link>
+          </nav>
+        </div>
+        <div className="footer-column footer-contact">
+          <h2>Direct Contact &amp; Coverage</h2>
+          <ProtectedEmailLink variant="inline" />
+          <WhatsAppLink ariaLabel="Chat with SihleB on WhatsApp">WHATSAPP</WhatsAppLink>
+          <p>Johannesburg &amp; Cape Town · Serving all SA metros remotely</p>
+        </div>
+      </div>
+      <div className="footer-bottom">
+        <p>{LEGAL_FOOTER_COPY}</p>
+        <span>DAILY BACKUPS · SSL INCLUDED</span>
+        <a href="#top">BACK TO TOP ↑</a>
+      </div>
+    </footer>
+  )
+}

@@ -1,14 +1,13 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
 import { Schema } from '@/components/Schema'
-import { Header, WhatsAppLink } from '@/components/home/Header'
+import { Header } from '@/components/home/Header'
 import { MobileStickyContactBar } from '@/components/home/MobileStickyContactBar'
 import { ProjectEnquiryForm } from '@/components/home/ProjectEnquiryForm'
 import { ClientProjectList } from '@/components/home/ClientProjectList'
-import { AudienceSection, HomepageFaqSection, HostingValueSection } from '@/components/home/HomepageSections'
-import { ProtectedEmailLink } from '@/components/ProtectedEmailLink'
-import { BUSINESS, ESSENTIAL_PRICE, HOME_FAQS, WEBSITE_PAGE_LIMITS } from '@/lib/site-data'
+import { Footer } from '@/components/home/Footer'
+import { AudienceSection, HomepageFaqSection, HostingValueSection, PricingSignUpBonus } from '@/components/home/HomepageSections'
+import { CUSTOM_BUILD_PRICING_COPY, EXPRESS_TEASER_LINK_COPY, HOME_FAQS, PRICING_TIERS, VAT_STATUS_COPY } from '@/lib/site-data'
 import { faqPageSchema, organizationSchema, serviceSchema, websiteSchema } from '@/lib/seo'
 
 const services = [
@@ -42,13 +41,6 @@ const services = [
     description: 'Hosting, maintenance and optimisation, without you having to think about it.',
     href: '/website-hosting-south-africa',
   },
-]
-
-const pricingPreview = [
-  { name: 'ESSENTIAL', price: ESSENTIAL_PRICE.label, pageLimit: WEBSITE_PAGE_LIMITS.essential },
-  { name: 'LAUNCH', price: 'R13,700', pageLimit: WEBSITE_PAGE_LIMITS.launch },
-  { name: 'GROWTH', price: 'R18,500', pageLimit: WEBSITE_PAGE_LIMITS.growth },
-  { name: 'SIGNATURE', price: 'R32,000+', pageLimit: WEBSITE_PAGE_LIMITS.signature },
 ]
 
 const process = [
@@ -129,17 +121,26 @@ export default function Page() {
       <section id="pricing-preview" className="pricing-preview section-light">
         <div className="section-heading">
           <div><div className="section-kicker">[ WEBSITE INVESTMENT ]</div><h2>BUILT FOR<br /><em>WHAT&apos;S NEXT.</em></h2></div>
-          <p>Pricing varies depending on the scope of your website. Choose a starting point below, then we’ll tailor the build to your business.</p>
+          <div className="pricing-intro-copy">
+            <p>{CUSTOM_BUILD_PRICING_COPY}</p>
+            <p className="express-tax-note">{VAT_STATUS_COPY}</p>
+          </div>
         </div>
         <div className="pricing-preview-grid">
-          {pricingPreview.map(plan => (
+          {PRICING_TIERS.map(plan => (
             <div className="pricing-preview-item" key={plan.name}>
-              <span>{plan.name}</span><strong>{plan.price}</strong><small>{plan.pageLimit}</small>
+              <span>{plan.name}</span>
+              <strong>{plan.price}</strong>
+              <small>{plan.pageLimit}</small>
+              <ul>
+                {plan.deliverables.map(deliverable => <li key={deliverable}>{deliverable}</li>)}
+              </ul>
             </div>
           ))}
         </div>
+        <PricingSignUpBonus />
         <p className="express-teaser">Final quotes depend on content readiness, custom functionality (such as bookings, e-commerce, or API integrations), and design complexity.</p>
-        <p className="express-teaser">Need a straightforward small-business website? <Link href="/pricing#express">Explore SihleB Express.</Link></p>
+        <p className="express-teaser"><Link href="/express">{EXPRESS_TEASER_LINK_COPY}</Link></p>
         <Link className="button button-blue" href="/pricing">See full pricing <ArrowUpRight size={15} /></Link>
       </section>
 
@@ -170,38 +171,7 @@ export default function Page() {
         <ProjectEnquiryForm />
       </section>
 
-      <footer className="footer dark-section site-footer">
-        <div className="footer-top">
-          <div>
-            <Image className="footer-logo" src="/SihleB-Logo.jpeg" alt="SihleB Digital Studio logo" width={56} height={56} loading="lazy" />
-            <p className="footer-division">{BUSINESS.legalName}</p>
-            {!BUSINESS.registrationNumber.startsWith('TODO') && <p className="footer-division">Registration number: {BUSINESS.registrationNumber}</p>}
-            {!BUSINESS.address.startsWith('TODO') && <p className="footer-division">{BUSINESS.address}</p>}
-            <p className="footer-division">Serving South African businesses remotely across South Africa.</p>
-          </div>
-          <div className="footer-tag">
-            WEB DESIGN + HOSTING<br /><span>DAILY BACKUPS.<br />SSL INCLUDED.</span>
-            <nav className="footer-nav" aria-label="Footer navigation">
-              <Link href="/web-design-south-africa">Services</Link>
-              <Link href="#work">Client work</Link>
-              <Link href="/website-hosting-south-africa">Ongoing Support</Link>
-              <Link href="/custom-software-south-africa">Engineering</Link>
-              <Link href="/pricing">Pricing</Link>
-              <Link href="/about">About</Link>
-              <Link href="/concept-work">Concept work</Link>
-              <Link href="/pricing#faq">FAQ</Link>
-            </nav>
-          </div>
-        </div>
-        <div className="footer-bottom">
-          <div><span>© 2026 {BUSINESS.legalName}. All rights reserved.</span><span>WEB DESIGN + HOSTING</span></div>
-          <div>
-            <WhatsAppLink ariaLabel="Chat with SihleB on WhatsApp">WHATSAPP</WhatsAppLink>
-            <ProtectedEmailLink variant="footer" />
-            <a href="#top">BACK TO TOP ↑</a>
-          </div>
-        </div>
-      </footer>
+      <Footer />
       <MobileStickyContactBar />
     </main>
   )

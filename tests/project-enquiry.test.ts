@@ -91,6 +91,54 @@ test('valid project enquiry sends internal and confirmation messages with distin
   })
 })
 
+test('valid Express enquiry is tagged and includes its payment and layout choices', async () => {
+  await withResendConfiguration(async () => {
+    const handler = createTestHandler()
+    const response = await handler.POST(createRequest({
+      name: 'Alex Example',
+      business: 'Example Studio',
+      phone: '27821234567',
+      email: 'alex@example.test',
+      service: 'SihleB Express',
+      submissionType: 'express',
+      paymentOption: 'monthly_12m',
+      layout: 'Layout 02 — Split feature',
+      detailsReady: 'on',
+      website: '',
+      website_url: '',
+      requestId: 'express-test-001',
+    }))
+
+    assert.equal(response.status, 200)
+    assert.equal(handler.sentEmails.length, 2)
+    assert.match(String(handler.sentEmails[0].payload.text), /Submission type: SihleB Express/)
+    assert.match(String(handler.sentEmails[0].payload.text), /Payment option: R450\/month · 12-month plan/)
+    assert.match(String(handler.sentEmails[0].payload.text), /Layout: Layout 02 — Split feature/)
+  })
+})
+
+test('Express enquiries require a supported option, layout, and readiness confirmation', async () => {
+  const handler = createTestHandler()
+  const response = await handler.POST(createRequest({
+    name: 'Alex Example',
+    business: 'Example Studio',
+    phone: '27821234567',
+    email: 'alex@example.test',
+    service: 'SihleB Express',
+    submissionType: 'express',
+    paymentOption: 'unknown',
+    layout: 'unknown',
+    detailsReady: '',
+    website: '',
+    website_url: '',
+    requestId: 'express-invalid-001',
+  }))
+
+  assert.equal(response.status, 400)
+  assert.deepEqual(await response.json(), { error: 'invalid_fields' })
+  assert.equal(handler.sentEmails.length, 0)
+})
+
 test('project endpoint rejects oversized and malformed JSON requests', async () => {
   const handler = createTestHandler()
   const oversized = await handler.POST(createRequest({ message: 'x'.repeat(11 * 1024) }))

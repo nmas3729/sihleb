@@ -3,7 +3,7 @@ import { getPublishedInsights } from '@/lib/insights'
 import { siteUrl } from '@/lib/seo'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ['', 'web-design-south-africa', 'web-design-johannesburg', 'web-development-johannesburg', 'ecommerce-website-design-south-africa', 'website-hosting-south-africa', 'website-maintenance', 'seo-web-design', 'custom-software-south-africa', 'pricing', 'work', 'about', 'concept-work']
+  const routes = ['', 'web-design-south-africa', 'web-design-johannesburg', 'web-development-johannesburg', 'ecommerce-website-design-south-africa', 'website-hosting-south-africa', 'website-maintenance', 'seo-web-design', 'custom-software-south-africa', 'pricing', 'express', 'work', 'about', 'concept-work']
   const staticRoutes = routes.map((route, index) => ({
     url: `${siteUrl}/${route}`,
     changeFrequency: 'monthly' as const,

@@ -6,14 +6,23 @@ import {
   type EmailPayload,
 } from '../../../lib/enquiry-services.ts'
 import { readJsonRequestBody } from '../../../lib/request-body.ts'
-import { PROJECT_BUDGET_OPTIONS } from '../../../lib/site-data.ts'
+import {
+  EXPRESS_LAYOUT_OPTIONS,
+  EXPRESS_PAYMENT_OPTIONS,
+  EXPRESS_SERVICE_LABEL,
+  EXPRESS_SUBMISSION_TYPE,
+  PROJECT_BUDGET_OPTIONS,
+} from '../../../lib/site-data.ts'
 
 const destination = 'hello@sihleb.co.za'
 export const runtime = 'nodejs'
 const maxRequestBodyBytes = 10 * 1024
 const maxMessageLength = 5000
-const services = new Set(['Web Design', 'Web Development', 'E-commerce', 'Custom software', 'SEO Foundations', 'Hosting', 'Website Care', 'Not sure yet — I’d like some guidance.'])
+const services = new Set(['Web Design', 'Web Development', 'E-commerce', 'Custom software', 'SEO Foundations', 'Hosting', 'Website Care', EXPRESS_SERVICE_LABEL, 'Not sure yet — I’d like some guidance.'])
 const budgets = new Set(PROJECT_BUDGET_OPTIONS)
+const expressPaymentOptions = new Set<string>(EXPRESS_PAYMENT_OPTIONS.map(option => option.value))
+const expressPaymentLabels = new Map<string, string>(EXPRESS_PAYMENT_OPTIONS.map(option => [option.value, option.label]))
+const expressLayouts = new Set<string>(EXPRESS_LAYOUT_OPTIONS)
 
 type Enquiry = {
   name: string
@@ -28,6 +37,10 @@ type Enquiry = {
   website: string
   website_url: string
   requestId: string
+  submissionType: string
+  paymentOption: string
+  layout: string
+  detailsReady: string
 }
 
 function clean(value: unknown) {
@@ -141,6 +154,8 @@ function enquiryEmail(enquiry: Enquiry) {
   const service = escapeHtml(enquiry.service)
   const budget = escapeHtml(enquiry.budget)
   const message = escapeHtml(enquiry.message).replace(/\n/g, '<br />')
+  const submissionType = enquiry.submissionType === EXPRESS_SUBMISSION_TYPE ? EXPRESS_SERVICE_LABEL : 'Studio enquiry'
+  const paymentLabel = expressPaymentLabels.get(enquiry.paymentOption) ?? enquiry.paymentOption
 
   return `<!doctype html>
 <html><body style="margin:0;background:#f4f3ee;color:#080a0d;font-family:Arial,Helvetica,sans-serif;">
@@ -160,8 +175,12 @@ function enquiryEmail(enquiry: Enquiry) {
       <div style="padding:18px;background:#ffffff;border:1px solid #d8d6cf;line-height:1.7;font-size:14px;">
         <strong>Service:</strong> ${service}<br />
         <strong>Budget:</strong> ${budget}
+        <br /><strong>Submission type:</strong> ${submissionType}
+        <br /><strong>Payment option:</strong> ${escapeHtml(paymentLabel) || 'Not specified'}
+        <br /><strong>Layout:</strong> ${escapeHtml(enquiry.layout) || 'Not specified'}
+        <br /><strong>Final details ready:</strong> ${enquiry.detailsReady === 'on' ? 'Yes' : 'No'}
         <br /><strong>Timeframe:</strong> ${escapeHtml(enquiry.timeframe) || 'Not sure yet'}
-        <p style="margin:18px 0 0;padding-top:18px;border-top:1px solid #d8d6cf;"><strong>Message:</strong><br />${message}</p>
+        <p style="margin:18px 0 0;padding-top:18px;border-top:1px solid #d8d6cf;"><strong>Message:</strong><br />${message || 'Express intake submission.'}</p>
       </div>
       <p style="margin:28px 0 0;color:#626970;font-size:12px;">Submitted via: sihleb.co.za</p>
     </div>
@@ -213,17 +232,31 @@ export function createPostHandler(dependencies: EnquiryDependencies = defaultEnq
       website: clean(fields.website),
       website_url: clean(fields.website_url),
       requestId: clean(fields.requestId),
+      submissionType: clean(fields.submissionType),
+      paymentOption: clean(fields.paymentOption),
+      layout: clean(fields.layout),
+      detailsReady: clean(fields.detailsReady),
     }
 
     if (enquiry.website || enquiry.website_url) {
       return Response.json({ ok: true, status: 'ignored_honeypot' })
     }
 
-    const requiredMissing = !enquiry.name || !enquiry.email || !enquiry.message || !enquiry.requestId
+    const isExpress = enquiry.submissionType === EXPRESS_SUBMISSION_TYPE
+    const requiredMissing = !enquiry.name || !enquiry.email || (!isExpress && !enquiry.message) || !enquiry.requestId
     const emailInvalid = Boolean(enquiry.email) && !isValidEmail(enquiry.email)
     const serviceInvalid = Boolean(enquiry.service) && !services.has(enquiry.service)
     const budgetInvalid = Boolean(enquiry.budget) && !budgets.has(enquiry.budget)
-    const phoneInvalid = Boolean(enquiry.phone) && (!isValidPhone(enquiry.phone) || enquiry.phone.length > 40)
+    const phoneInvalid = (isExpress && !enquiry.phone) || (Boolean(enquiry.phone) && (!isValidPhone(enquiry.phone) || enquiry.phone.length > 40))
+    const expressInvalid =
+      (Boolean(enquiry.submissionType) && !isExpress) ||
+      (isExpress && (
+        enquiry.service !== EXPRESS_SERVICE_LABEL ||
+        !enquiry.business ||
+        !expressPaymentOptions.has(enquiry.paymentOption) ||
+        !expressLayouts.has(enquiry.layout) ||
+        enquiry.detailsReady !== 'on'
+      ))
     const tooLong =
       enquiry.name.length > 120 ||
       enquiry.email.length > 254 ||
@@ -231,9 +264,13 @@ export function createPostHandler(dependencies: EnquiryDependencies = defaultEnq
       enquiry.requestId.length > 100 ||
       (Boolean(enquiry.business) && enquiry.business.length > 160) ||
       enquiry.currentWebsite.length > 300 ||
-      enquiry.timeframe.length > 80
+      enquiry.timeframe.length > 80 ||
+      enquiry.submissionType.length > 40 ||
+      enquiry.paymentOption.length > 80 ||
+      enquiry.layout.length > 120 ||
+      enquiry.detailsReady.length > 10
 
-    if (requiredMissing || emailInvalid || serviceInvalid || budgetInvalid || phoneInvalid || tooLong) {
+    if (requiredMissing || emailInvalid || serviceInvalid || budgetInvalid || phoneInvalid || expressInvalid || tooLong) {
       return Response.json({ error: 'invalid_fields' }, { status: 400 })
     }
 
@@ -259,7 +296,7 @@ export function createPostHandler(dependencies: EnquiryDependencies = defaultEnq
       replyTo: enquiry.email,
       subject: `New Project Enquiry — ${safeSubject}`,
       html: enquiryEmail(enquiry),
-      text: `SIHLEB\nNEW PROJECT ENQUIRY\n\nCONTACT\nName: ${enquiry.name}\nBusiness: ${enquiry.business}\nEmail: ${enquiry.email}\nTelephone Number: ${enquiry.phone}\nCurrent website: ${enquiry.currentWebsite || 'Not provided'}\n\nPROJECT\nService: ${enquiry.service}\nBudget: ${enquiry.budget}\nTimeframe: ${enquiry.timeframe || 'Not sure yet'}\n\nMessage:\n${enquiry.message}\n\nSubmitted via: sihleb.co.za`,
+      text: `SIHLEB\nNEW PROJECT ENQUIRY\n\nCONTACT\nName: ${enquiry.name}\nBusiness: ${enquiry.business}\nEmail: ${enquiry.email}\nTelephone Number: ${enquiry.phone}\nCurrent website: ${enquiry.currentWebsite || 'Not provided'}\n\nPROJECT\nService: ${enquiry.service}\nSubmission type: ${isExpress ? EXPRESS_SERVICE_LABEL : 'Studio enquiry'}\nPayment option: ${expressPaymentLabels.get(enquiry.paymentOption) || enquiry.paymentOption || 'Not specified'}\nLayout: ${enquiry.layout || 'Not specified'}\nFinal details ready: ${enquiry.detailsReady === 'on' ? 'Yes' : 'No'}\nBudget: ${enquiry.budget}\nTimeframe: ${enquiry.timeframe || 'Not sure yet'}\n\nMessage:\n${enquiry.message || 'Express intake submission.'}\n\nSubmitted via: sihleb.co.za`,
     }
 
     let delivery

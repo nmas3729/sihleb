@@ -1,0 +1,36 @@
+import { Resend } from 'resend'
+import {
+  enquiryProtection,
+  getTrustedClientIp,
+  type EnquiryProtection,
+} from './rate-limit.ts'
+
+export type EmailPayload = Parameters<Resend['emails']['send']>[0]
+export type EmailSendResult = Awaited<ReturnType<Resend['emails']['send']>>
+
+export type EnquiryDependencies = {
+  getClientIp(request: Request): string | null
+  protection: EnquiryProtection
+  sendEmail(apiKey: string, payload: EmailPayload, idempotencyKey: string): Promise<EmailSendResult>
+}
+
+export const defaultEnquiryDependencies: EnquiryDependencies = {
+  getClientIp: getTrustedClientIp,
+  protection: enquiryProtection,
+  async sendEmail(apiKey, payload, idempotencyKey) {
+    return new Resend(apiKey).emails.send(payload, { idempotencyKey })
+  },
+}
+
+export function isValidResendSender(value: string) {
+  if (!value || /[\x00-\x1f\x7f]/.test(value)) return false
+
+  const trimmed = value.trim()
+  const hasAngleBracket = trimmed.includes('<') || trimmed.includes('>')
+  const email = hasAngleBracket
+    ? trimmed.match(/^[^<>]*<([^<>]+)>$/)?.[1].trim()
+    : trimmed
+  if (!email) return false
+
+  return /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)
+}

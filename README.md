@@ -15,23 +15,26 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ## Environment variables
 
-The enquiry route reads these variables only on the server. Keep the values in Coolify or a local ignored `.env.local` file; never use a `NEXT_PUBLIC_` name for them.
+The South African project-enquiry route reads these variables only on the server. Keep the values in Coolify or a local ignored `.env.local` file; never use a `NEXT_PUBLIC_` name for them.
 
 ```bash
 RESEND_API_KEY=
 RESEND_FROM_EMAIL="SihleB Website <website@mail.sihleb.co.za>"
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=
+TRUST_CLOUDFLARE_PROXY=
 ```
 
 ## Coolify deployment
 
-Use Coolify's standard Node.js build flow. No Dockerfile is required:
+Use Coolify's standard Node.js build flow. No Dockerfile is required. The enquiry APIs require shared Upstash Redis credentials for the five-per-ten-minute rate limit and 24-hour request deduplication. Set `TRUST_CLOUDFLARE_PROXY=true` only if Cloudflare is the exclusive route to the origin and overwrites `CF-Connecting-IP`; otherwise the APIs fail closed rather than trust caller-supplied forwarding headers.
 
 - Build command: `pnpm build`
 - Start command: `pnpm start`
 - Node.js: `>=20.9.0`
 - Package manager: `pnpm@10.33.0`
 
-Set both Resend variables in Coolify. Verify the `mail.sihleb.co.za` sending domain in Resend before expecting delivery. Do not expose `RESEND_API_KEY` to client-side code.
+Set the Resend, Upstash, and trusted-proxy variables in Coolify. Verify the sending domain in Resend before expecting delivery. Keep all four credentials/configuration values server-only; do not expose them through `NEXT_PUBLIC_*` variables.
 
 ## Learn More
 

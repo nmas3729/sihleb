@@ -1,31 +1,14 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight, Check, ChevronDown } from 'lucide-react'
-import { BUSINESS_EMAIL_MONTHLY_PRICE, DOMAIN_RENEWAL_NOTE, ESSENTIAL_PRICE, HOSTING_OFFER_COPY, HOSTING_RENEWAL_COPY, WEBSITE_PAGE_LIMITS } from '@/lib/site-data'
+import { ClientProjectList } from '@/components/home/ClientProjectList'
+import { BUSINESS_EMAIL_MONTHLY_PRICE, DOMAIN_RENEWAL_NOTE, ESSENTIAL_PRICE, HOME_FAQS, HOSTING_OFFER_COPY, HOSTING_RENEWAL_COPY, WEBSITE_PAGE_LIMITS } from '@/lib/site-data'
 
 const plans = [
   { name: 'ESSENTIAL', price: ESSENTIAL_PRICE.label, pageLimit: WEBSITE_PAGE_LIMITS.essential, pageMix: 'Home, About, Services, one page of the client’s choice and Contact.', intro: 'A polished online presence, ready to launch.', features: ['Professional website design', 'Mobile responsive', 'Contact form + WhatsApp', 'Basic SEO', '12 months hosting', 'Free .co.za domain for 12 months'] },
   { name: 'LAUNCH', price: 'R13,700', pageLimit: WEBSITE_PAGE_LIMITS.launch, pageMix: 'Essential pages plus a selected mix of up to 4 individual service pages, Portfolio/Gallery, FAQ or a chosen page, within 10 total.', intro: 'A custom professional website built around your business.', features: ['Custom visual direction', 'Mobile-first responsive build', 'Custom page layouts', 'Contact + enquiry forms', 'WhatsApp integration', 'Basic SEO', '12 months hosting', 'Free .co.za domain for 12 months', '5 professional business email accounts', '12 months email service'] },
   { name: 'GROWTH', price: 'R18,500', pageLimit: WEBSITE_PAGE_LIMITS.growth, pageMix: 'Selected mix of Launch page types, up to 8 service pages, up to 3 case studies, a blog/news landing page or other pages, capped at 20 total.', intro: 'For businesses ready to generate more from their website.', features: ['Content structure & page planning', 'Custom visual design', 'Conversion-focused page structure', 'SEO foundations', 'Google Analytics & lead tracking', 'Performance optimisation', 'Advanced contact/enquiry forms', '12 months hosting', 'Free .co.za domain for 12 months', '5 professional business email accounts', '12 months email service'], featured: true },
   { name: 'SIGNATURE', price: 'R32,000+', pageLimit: WEBSITE_PAGE_LIMITS.signature, pageMix: 'Page mix agreed and scoped per project.', intro: 'For brands requiring a fully bespoke digital experience.', features: ['Bespoke strategy + UX planning', 'Custom design system', 'Fully bespoke interface', 'Advanced functionality', 'E-commerce & third-party integrations', 'API integrations', 'Advanced SEO architecture', 'Analytics & conversion tracking', 'Performance optimisation', '12 months hosting', 'Free .co.za domain for 12 months', '5 professional business email accounts', 'Priority technical support'], note: 'Advanced web applications, booking platforms, customer portals, marketplaces and complex software systems are quoted separately according to technical requirements and project scope.' },
-]
-
-const faqs = [
-  ['How much does a website cost?', `Projects start from ${ESSENTIAL_PRICE.label} for a focused business website. Larger websites, ecommerce, integrations and strategy are quoted according to scope.`],
-  ['How long does a website take?', 'Most focused business websites take approximately 3–6 weeks once content, feedback and approvals are available.'],
-  ['Do you provide copywriting?', 'We can help structure and refine your content. Full copywriting and photography can be added where needed.'],
-  ['Will my website be SEO-friendly?', 'Every website includes technical SEO foundations. Ongoing search growth requires content, authority and continuous optimisation.'],
-  ['Can I host elsewhere?', 'Yes. SihleB hosting gives you one point of contact for performance, security and support, but you are not locked into it.'],
-  ['What happens after launch?', 'We provide handover support and offer hosting, maintenance and growth plans so the website remains useful after it goes live.'],
-  ['Do you work outside Johannesburg?', 'Yes. SihleB can work remotely across South Africa.'],
-]
-
-const clientProjects = [
-  { name: 'Travel Class SA', industry: 'Travel management', url: 'https://travelclasssa.com', detail: 'A South African travel-management company coordinating complete journeys.' },
-  { name: 'Siko Mining Services', industry: 'Mining services', url: 'https://sikomining.co.za', detail: 'A mining-services business supporting the junior mining sector.' },
-  { name: 'NMAS Innovations', industry: 'Client website', url: 'https://nmas.co.za', detail: 'A genuine SihleB client relationship. Further project detail is not published here without approval.' },
-  { name: 'Eclipse Power Energy', industry: 'Solar and energy', url: 'https://eclipsepower.co.za', detail: 'A South African solar and battery systems business.' },
-  { name: 'Lolly Beauty Bar', industry: 'Beauty', url: 'https://lollybeautybar.co.za', detail: 'A nail-bar business offering gel manicure and acrylic sculpt services.' },
 ]
 
 function packageBudgetOption(plan: { name: string; price: string }) {
@@ -134,7 +117,7 @@ export function PricingSections() {
           <p>Clear answers before we start, so you know what to expect from the project and the relationship after launch.</p>
         </div>
         <div className="faq-list">
-          {faqs.map(([question, answer]) => (
+          {HOME_FAQS.map(({ question, answer }) => (
             <details key={question}>
               <summary>{question}<ChevronDown size={17} /></summary>
               <p>{answer}</p>
@@ -154,15 +137,7 @@ export function ClientWorkSection() {
         <Link className="text-link light-link" href="/#contact">START A PROJECT <ArrowUpRight size={15} /></Link>
       </div>
       <p className="client-portfolio-intro">A selection of genuine client relationships and the public-facing businesses behind them. These are real client work, not concept directions.</p>
-      <div className="client-project-list">
-        {clientProjects.map((project, index) => (
-          <a className="client-project" href={project.url} target="_blank" rel="noreferrer" key={project.name}>
-            <span className="service-num">0{index + 1}</span>
-            <div><h3>{project.name}</h3><p>{project.industry}</p><small>{project.detail}</small></div>
-            <ArrowUpRight className="row-arrow" size={22} />
-          </a>
-        ))}
-      </div>
+      <ClientProjectList />
     </section>
   )
 }

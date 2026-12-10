@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import { headers } from 'next/headers'
 import Script from 'next/script'
 import './globals.css'
 
@@ -6,7 +7,7 @@ export const metadata: Metadata = {
   title: 'Web Design South Africa | SihleB Digital Studio',
   description: 'SihleB designs, builds and supports high-quality websites for South African businesses that want to look credible, get found and generate better enquiries.',
   metadataBase: new URL('https://sihleb.co.za'),
-  alternates: { canonical: '/' },
+  alternates: { canonical: 'https://sihleb.co.za' },
   keywords: ['web design South Africa', 'website design', 'web development', 'e-commerce websites', 'website hosting', 'website maintenance', 'website support'],
   openGraph: {
     title: 'Web Design South Africa | SihleB Digital Studio',
@@ -16,6 +17,12 @@ export const metadata: Metadata = {
     siteName: 'SihleB Digital Studio',
     locale: 'en_ZA',
     images: [{ url: 'https://sihleb.co.za/SihleB-Logo.jpeg', alt: 'SihleB Digital Studio' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Web Design South Africa | SihleB Digital Studio',
+    description: 'Web design, development, SEO foundations, hosting and support for South African businesses.',
+    images: ['https://sihleb.co.za/SihleB-Logo.jpeg'],
   },
   publisher: 'NMAS INNOVATIONS (Pty) Ltd',
   other: {
@@ -30,23 +37,23 @@ export const viewport: Viewport = {
   initialScale: 1,
 }
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const nonce = (await headers()).get('x-nonce') ?? undefined
+
   return (
-    <html lang="en" className="bg-[#f4f3ee]" suppressHydrationWarning>
+    <html lang="en-ZA" className="bg-[#f4f3ee]" suppressHydrationWarning>
       <body className="antialiased" suppressHydrationWarning>
         {children}
         <Script
+          src="/analytics-init.js"
+          strategy="afterInteractive"
+          nonce={nonce}
+        />
+        <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-6FX0L2L9GN"
           strategy="afterInteractive"
+          nonce={nonce}
         />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){window.dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-6FX0L2L9GN');
-          `}
-        </Script>
       </body>
     </html>
   )

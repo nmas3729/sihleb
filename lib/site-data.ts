@@ -28,6 +28,37 @@ export const WEBSITE_PAGE_LIMITS = {
   signature: 'Scoped per project',
 } as const
 
+export const HOME_FAQS = [
+  {
+    question: 'How much does a website cost?',
+    answer: `Projects start from ${ESSENTIAL_PRICE.label} for a focused business website. Larger websites, ecommerce, integrations and strategy are quoted according to scope.`,
+  },
+  {
+    question: 'How long does a website take?',
+    answer: 'Most focused business websites take approximately 3–6 weeks once content, feedback and approvals are available.',
+  },
+  {
+    question: 'Do you provide copywriting?',
+    answer: 'We can help structure and refine your content. Full copywriting and photography can be added where needed.',
+  },
+  {
+    question: 'Will my website be SEO-friendly?',
+    answer: 'Every website includes technical SEO foundations. Ongoing search growth requires content, authority and continuous optimisation.',
+  },
+  {
+    question: 'Can I host elsewhere?',
+    answer: 'Yes. SihleB hosting gives you one point of contact for performance, security and support, but you are not locked into it.',
+  },
+  {
+    question: 'What happens after launch?',
+    answer: 'We provide handover support and offer hosting, maintenance and growth plans so the website remains useful after it goes live.',
+  },
+  {
+    question: 'Do you work outside Johannesburg?',
+    answer: 'Yes. SihleB can work remotely across South Africa.',
+  },
+] as const
+
 export const HOSTING_RENEWAL = {
   amount: 'R149.99',
   period: 'month',

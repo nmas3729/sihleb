@@ -5,8 +5,11 @@ import { Schema } from '@/components/Schema'
 import { Header, WhatsAppLink } from '@/components/home/Header'
 import { MobileStickyContactBar } from '@/components/home/MobileStickyContactBar'
 import { ProjectEnquiryForm } from '@/components/home/ProjectEnquiryForm'
-import { BUSINESS, ESSENTIAL_PRICE, HOSTING_OFFER_COPY, HOSTING_RENEWAL_COPY, WEBSITE_PAGE_LIMITS } from '@/lib/site-data'
-import { organizationSchema, serviceSchema, websiteSchema } from '@/lib/seo'
+import { ClientProjectList } from '@/components/home/ClientProjectList'
+import { AudienceSection, HomepageFaqSection, HostingValueSection } from '@/components/home/HomepageSections'
+import { ProtectedEmailLink } from '@/components/ProtectedEmailLink'
+import { BUSINESS, ESSENTIAL_PRICE, HOME_FAQS, WEBSITE_PAGE_LIMITS } from '@/lib/site-data'
+import { faqPageSchema, organizationSchema, serviceSchema, websiteSchema } from '@/lib/seo'
 
 const services = [
   {
@@ -41,12 +44,6 @@ const services = [
   },
 ]
 
-const clientProjects = [
-  { name: 'Travel Class SA', industry: 'Travel management', url: 'https://travelclasssa.com', detail: 'A South African travel-management company coordinating complete journeys.' },
-  { name: 'Siko Mining Services', industry: 'Mining services', url: 'https://sikomining.co.za', detail: 'A mining-services business supporting the junior mining sector.' },
-  { name: 'Eclipse Power Energy', industry: 'Solar and energy', url: 'https://eclipsepower.co.za', detail: 'A South African solar and battery systems business.' },
-]
-
 const pricingPreview = [
   { name: 'ESSENTIAL', price: ESSENTIAL_PRICE.label, pageLimit: WEBSITE_PAGE_LIMITS.essential },
   { name: 'LAUNCH', price: 'R13,700', pageLimit: WEBSITE_PAGE_LIMITS.launch },
@@ -66,6 +63,7 @@ export default function Page() {
       <Schema data={[
         organizationSchema,
         websiteSchema,
+        faqPageSchema(HOME_FAQS),
         serviceSchema({
           name: 'Web design, development, hosting and support',
           description: 'Web design, development, hosting and support for South African businesses.',
@@ -98,6 +96,8 @@ export default function Page() {
         <strong>ONE TEAM. ONE POINT OF CONTACT.</strong>
       </section>
 
+      <AudienceSection />
+
       <section id="services" className="services section-light">
         <div className="section-heading">
           <div><div className="section-kicker">[ WHAT WE DO ]</div><h2>THE RIGHT THINGS.<br /><em>DONE WELL.</em></h2></div>
@@ -123,21 +123,13 @@ export default function Page() {
           <Link className="text-link light-link" href="/work">MORE ABOUT OUR WORK <ArrowUpRight size={15} /></Link>
         </div>
         <p className="client-portfolio-intro">A selection of genuine client relationships and the public-facing businesses behind them. These are real client work, not concept directions.</p>
-        <div className="client-project-list">
-          {clientProjects.map((project, index) => (
-            <a className="client-project" href={project.url} target="_blank" rel="noreferrer" key={project.name}>
-              <span className="service-num">0{index + 1}</span>
-              <div><h3>{project.name}</h3><p>{project.industry}</p><small>{project.detail}</small></div>
-              <ArrowUpRight className="row-arrow" size={22} />
-            </a>
-          ))}
-        </div>
+        <ClientProjectList />
       </section>
 
       <section id="pricing-preview" className="pricing-preview section-light">
         <div className="section-heading">
           <div><div className="section-kicker">[ WEBSITE INVESTMENT ]</div><h2>BUILT FOR<br /><em>WHAT&apos;S NEXT.</em></h2></div>
-          <p>Website projects start from {ESSENTIAL_PRICE.label}. Choose a starting point, then scope the right fit for your business.</p>
+          <p>Pricing varies depending on the scope of your website. Choose a starting point below, then we’ll tailor the build to your business.</p>
         </div>
         <div className="pricing-preview-grid">
           {pricingPreview.map(plan => (
@@ -146,10 +138,12 @@ export default function Page() {
             </div>
           ))}
         </div>
+        <p className="express-teaser">Final quotes depend on content readiness, custom functionality (such as bookings, e-commerce, or API integrations), and design complexity.</p>
         <p className="express-teaser">Need a straightforward small-business website? <Link href="/pricing#express">Explore SihleB Express.</Link></p>
-        <p className="express-teaser">{HOSTING_OFFER_COPY} {HOSTING_RENEWAL_COPY}</p>
         <Link className="button button-blue" href="/pricing">See full pricing <ArrowUpRight size={15} /></Link>
       </section>
+
+      <HostingValueSection />
 
       <section className="process process-short section-white">
         <div className="section-kicker">[ HOW IT WORKS ]</div>
@@ -165,6 +159,8 @@ export default function Page() {
           ))}
         </div>
       </section>
+
+      <HomepageFaqSection />
 
       <section id="contact" className="final-cta dark-section">
         <div className="cta-lines" />
@@ -201,7 +197,7 @@ export default function Page() {
           <div><span>© 2026 {BUSINESS.legalName}. All rights reserved.</span><span>WEB DESIGN + HOSTING</span></div>
           <div>
             <WhatsAppLink ariaLabel="Chat with SihleB on WhatsApp">WHATSAPP</WhatsAppLink>
-            <a href="mailto:hello@sihleb.co.za">HELLO@SIHLEB.CO.ZA</a>
+            <ProtectedEmailLink variant="footer" />
             <a href="#top">BACK TO TOP ↑</a>
           </div>
         </div>

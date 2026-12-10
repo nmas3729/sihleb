@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useRef, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { trackEvent } from '@/lib/analytics'
 import { PROJECT_BUDGET_OPTIONS } from '@/lib/site-data'
+import { ProtectedEmailLink } from '@/components/ProtectedEmailLink'
 
 const defaultService = 'Not sure yet — I’d like some guidance.'
 const services = [
@@ -101,9 +102,7 @@ export function ProjectEnquiryForm() {
         <button className="button button-blue" type="submit" disabled={status === 'sending'}>
           {status === 'sending' ? 'SENDING…' : 'GET A QUOTE'} <ArrowUpRight size={16} />
         </button>
-        <a className="text-link light-link" href="mailto:hello@sihleb.co.za">
-          HELLO@SIHLEB.CO.ZA <ArrowUpRight size={15} />
-        </a>
+        <ProtectedEmailLink variant="contact" />
       </div>
       {status === 'success' && (
         <div className="form-status form-status-success" role="status" aria-live="polite">
@@ -114,7 +113,7 @@ export function ProjectEnquiryForm() {
       {status === 'error' && (
         <div className="form-status form-status-error" role="alert">
           <strong>SOMETHING WENT WRONG.</strong>
-          <span>We couldn&apos;t send your enquiry right now. Please try again or <a href="mailto:hello@sihleb.co.za">email hello@sihleb.co.za</a>.</span>
+          <span>We couldn&apos;t send your enquiry right now. Please try again or email <ProtectedEmailLink variant="inline" />.</span>
         </div>
       )}
     </form>

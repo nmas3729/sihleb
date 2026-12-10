@@ -36,7 +36,7 @@ export function Footer() {
           <h2>Direct Contact &amp; Coverage</h2>
           <ProtectedEmailLink variant="inline" />
           <WhatsAppLink ariaLabel="Chat with SihleB on WhatsApp">WHATSAPP</WhatsAppLink>
-          <p>Johannesburg &amp; Cape Town · Serving all SA metros remotely</p>
+          <p>Johannesburg &amp; Cape Town · Serving South Africa &amp; SADC remotely</p>
         </div>
       </div>
       <div className="footer-bottom">

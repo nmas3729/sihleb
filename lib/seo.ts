@@ -51,6 +51,7 @@ export const organizationSchema = {
   },
   areaServed: [
     'South Africa',
+    'Southern African Development Community (SADC)',
     'Gauteng',
     'Johannesburg',
     'Ekurhuleni',
@@ -126,6 +127,6 @@ export function serviceSchema({ name, description, path }: { name: string; descr
     description,
     url: `${siteUrl}${path}`,
     provider: { '@id': `${siteUrl}/#organization` },
-    areaServed: ['Johannesburg', 'Gauteng', 'South Africa'],
+    areaServed: ['South Africa', 'Southern African Development Community (SADC)', 'Johannesburg', 'Gauteng'],
   }
 }

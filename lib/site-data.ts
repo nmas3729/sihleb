@@ -189,7 +189,10 @@ export const PRICING_TIERS = [
 ] as const
 
 export const SIGN_UP_BONUS_COPY =
-  'Every new website build includes 12 months of managed hosting + a free .co.za domain registration (first 12 months) + 3 business email accounts for 12 months when you sign up. After the first 12 months, hosting renews at R149.99/month, business email accounts renew at R900/year, and annual .co.za domain renewal is covered by the client at standard registrar rates (or migrate anytime with zero lock-in).'
+  'Every new website build includes 12 months of managed hosting + a free .co.za domain registration (first 12 months) + 3 business email accounts for 12 months when you sign up. The free first-year domain registration covers .co.za only; other extensions (such as .com or regional SADC TLDs) are quoted at registrar cost. After the first 12 months, hosting renews at R149.99/month, business email accounts renew at R900/year, and annual .co.za domain renewal is covered by the client at standard registrar rates (or migrate anytime with zero lock-in).'
+
+export const PRICING_PAYMENT_NOTE =
+  "Quotes are billed in ZAR. South African clients can pay via EFT, Ozow, or Payfast. Clients elsewhere in SADC can pay by international Visa or Mastercard via Payfast, or by bank transfer (SWIFT), with any bank or FX charges covered on the sender's side."
 
 export const HOME_FAQS = [
   {
@@ -217,8 +220,8 @@ export const HOME_FAQS = [
     answer: 'We provide handover support and offer hosting, maintenance and growth plans so the website remains useful after it goes live.',
   },
   {
-    question: 'Do you work outside Johannesburg?',
-    answer: 'Yes. SihleB can work remotely across South Africa.',
+    question: 'Do you work outside Johannesburg and Cape Town?',
+    answer: 'Yes. We work remotely across South Africa and the wider SADC region, with direct communication and one point of contact from kickoff to launch.',
   },
 ] as const
 

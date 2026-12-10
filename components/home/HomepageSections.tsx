@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { ArrowUpRight, ChevronDown } from 'lucide-react'
-import { HOME_FAQS, HOSTING_OFFER_COPY, HOSTING_RENEWAL_COPY, SIGN_UP_BONUS_COPY } from '@/lib/site-data'
+import { HOME_FAQS, HOSTING_OFFER_COPY, HOSTING_RENEWAL_COPY, PRICING_PAYMENT_NOTE, SIGN_UP_BONUS_COPY } from '@/lib/site-data'
 
 const audiences = [
   'Professional services',
@@ -26,7 +26,7 @@ export function AudienceSection() {
       </div>
       <div className="proof-note">
         <span>REMOTE DELIVERY</span>
-        <strong>South African remote delivery across South Africa, with direct communication and a single point of contact.</strong>
+        <strong>Remote delivery across South Africa and SADC, with direct communication and a single point of contact.</strong>
       </div>
     </section>
   )
@@ -61,7 +61,10 @@ export function PricingSignUpBonus() {
   return (
     <aside className="sign-up-bonus" aria-label="Sign-up bonus">
       <strong>SIGN-UP BONUS:</strong>
-      <p>{SIGN_UP_BONUS_COPY}</p>
+      <div>
+        <p>{SIGN_UP_BONUS_COPY}</p>
+        <p className="pricing-payment-note">{PRICING_PAYMENT_NOTE}</p>
+      </div>
     </aside>
   )
 }

@@ -5,36 +5,35 @@ import { Schema } from '@/components/Schema'
 import { Footer } from '@/components/home/Footer'
 import { Header } from '@/components/home/Header'
 import { AboutSections, ClientWorkSection, ConceptWorkSection, PricingSections } from '@/components/home/SeparatedPageSections'
-import { ESSENTIAL_PRICE, HOSTING_MONTHLY_PRICE, HOSTING_OFFER_COPY, HOSTING_RENEWAL_COPY } from '@/lib/site-data'
+import {
+  ESSENTIAL_PRICE,
+  HOSTING_MONTHLY_PRICE,
+  HOSTING_OFFER_COPY,
+  HOSTING_RENEWAL_COPY,
+  WEBSITE_DELIVERY_TIMELINE_COPY,
+} from '@/lib/site-data'
 import { breadcrumbSchema, organizationSchema, serviceSchema, siteName, siteUrl } from '@/lib/seo'
 
 const pages = {
   'web-design-south-africa': {
     title: 'Web Design South Africa | SihleB',
-    description: 'Premium web design for South African businesses that want to look credible, get found and generate better enquiries.',
+    description: 'Web design for South African businesses. Most eligible business websites are ready within 7–14 days once scope, payment, and content are confirmed.',
     eyebrow: 'WEB DESIGN / SOUTH AFRICA',
     heading: 'Web design that earns its place in the business.',
-    intro: 'SihleB designs and builds high-quality websites for South African businesses that need more than an online brochure. We create a clearer path from first impression to enquiry, then keep the website supported after launch.',
+    intro: 'SihleB designs and builds professional websites for South African businesses that need more than an online brochure. We create a clearer path from first impression to enquiry, then keep the website supported after launch.',
+    deliveryNote: WEBSITE_DELIVERY_TIMELINE_COPY,
     points: ['Clearer positioning and page structure', 'Responsive, maintainable development', 'Technical SEO foundations', 'Hosting and human support after launch'],
     related: ['web-design-johannesburg', 'pricing', 'website-maintenance'],
   },
   'web-design-johannesburg': {
     title: 'Web Design Johannesburg | SihleB',
-    description: 'Web design for Johannesburg businesses that need a credible, search-ready website and a reliable partner after launch.',
+    description: 'Web design for Johannesburg businesses. Most eligible business websites are ready within 7–14 days once scope, payment, and content are confirmed.',
     eyebrow: 'WEB DESIGN / JOHANNESBURG',
     heading: 'A better digital first impression for Johannesburg businesses.',
     intro: 'SihleB helps Johannesburg and Gauteng businesses turn an unclear or outdated website into a more credible, useful and enquiry-focused business asset. We work directly with you from planning through hosting and support.',
+    deliveryNote: WEBSITE_DELIVERY_TIMELINE_COPY,
     points: ['Designed for professional services and growing brands', 'Mobile-first customer journeys', 'Local SEO-ready structure', 'One team from design to support'],
     related: ['web-design-south-africa', 'web-design-johannesburg', 'pricing'],
-  },
-  'website-design-gauteng': {
-    title: 'Website Design Gauteng | SihleB',
-    description: 'Thoughtful website design for Gauteng businesses, with development, SEO foundations, hosting and ongoing support.',
-    eyebrow: 'WEBSITE DESIGN / GAUTENG',
-    heading: 'Websites for businesses ready for their next stage.',
-    intro: 'Your website should make it easier for the right customers to understand, trust and contact your business. SihleB combines design, development and practical support for Gauteng businesses that want a dependable online presence.',
-    points: ['Business-first content structure', 'Conversion-focused calls to action', 'Technical SEO foundations', 'Transparent starting points'],
-    related: ['web-design-johannesburg', 'web-development-johannesburg', 'website-hosting-south-africa'],
   },
   'web-development-johannesburg': {
     title: 'Web Development Johannesburg | SihleB',
@@ -101,10 +100,10 @@ const pages = {
   },
   pricing: {
     title: 'Website Design Pricing South Africa | SihleB',
-    description: `Clear starting points for SihleB website design, development, ecommerce, hosting and ongoing support. Essential websites start from ${ESSENTIAL_PRICE.label}.`,
+    description: `Website design pricing in South Africa starts from ${ESSENTIAL_PRICE.label}. Most eligible business websites are ready in 7–14 days; timing depends on scope and readiness.`,
     eyebrow: 'PRICING / SOUTH AFRICA',
     heading: 'A clear starting point for the next stage of your business.',
-    intro: `SihleB projects start from ${ESSENTIAL_PRICE.label} for a focused business website. Larger websites, ecommerce, integrations and strategy are quoted according to scope. Every project has an agreed scope, milestones and launch process.`,
+    intro: `SihleB projects start from ${ESSENTIAL_PRICE.label} for a focused business website. Larger websites, ecommerce, integrations and strategy are quoted according to scope. Every project has an agreed scope and launch process.`,
     points: [`Essential from ${ESSENTIAL_PRICE.label}`, 'Launch from R13,700', 'Growth from R18,500', 'Signature from R32,000+', `Hosting at ${HOSTING_MONTHLY_PRICE} after the free 12 months`],
     related: ['web-design-south-africa', 'website-maintenance', 'web-development-johannesburg'],
   },
@@ -217,16 +216,16 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
       : []),
   ]
 
-  return <main id="top" className="landing-page dark-section">
+  return <main id="top" tabIndex={-1} className="landing-page dark-section">
     <Schema data={schema} />
     <Header contactHref={contactHref} workHref="/work" />
-    <section className="landing-hero"><div className="section-kicker">[ {page.eyebrow} ]</div><h1>{page.heading}</h1><p>{page.intro}</p><div className="landing-actions"><Link href={contactHref} className="button button-blue">{'ctaLabel' in page ? page.ctaLabel : 'PLAN MY WEBSITE'}</Link><Link href="/pricing" className="landing-text-link">VIEW PRICING</Link></div></section>
+    <section className="landing-hero"><div className="section-kicker">[ {page.eyebrow} ]</div><h1>{page.heading}</h1><p>{page.intro}</p>{'deliveryNote' in page && <aside className="delivery-note" aria-label="Website delivery timeframe"><strong>7–14 DAYS</strong><p>{page.deliveryNote}</p></aside>}<div className="landing-actions"><Link href={contactHref} className="button button-blue">{'ctaLabel' in page ? page.ctaLabel : 'GET YOUR WEBSITE'}</Link><Link href="/pricing" className="landing-text-link">VIEW PRICING</Link></div></section>
     <section className="landing-content"><div className="section-kicker">[ WHAT THIS INCLUDES ]</div><div className="landing-points">{page.points.map((point, index) => <div key={point}><span>0{index + 1}</span><h2>{point}</h2></div>)}</div><div className="landing-related"><strong>Continue exploring</strong>{page.related.map(related => <Link key={related} href={`/${related}`}>{pages[related as Slug].title}</Link>)}</div></section>
     {slug === 'pricing' && <PricingSections />}
     {slug === 'work' && <ClientWorkSection />}
     {slug === 'about' && <AboutSections />}
     {slug === 'concept-work' && <ConceptWorkSection />}
-    <section className="landing-footer"><div><div className="section-kicker">[ READY WHEN YOU ARE ]</div><h2>Make the website easier to choose.</h2><p>Tell us what you are building and where you want the business to go next.</p></div><Link href={contactHref} className="button button-blue">START A PROJECT</Link></section>
+    <section className="landing-footer"><div><div className="section-kicker">[ READY WHEN YOU ARE ]</div><h2>Ready to start a project?</h2><p>Tell us what you need, your target timing, and what you have ready. We’ll recommend the right next step.</p></div><Link href={contactHref} className="button button-blue">START A PROJECT</Link></section>
     <Footer />
   </main>
 }

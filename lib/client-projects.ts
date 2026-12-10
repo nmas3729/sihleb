@@ -16,7 +16,6 @@ export const clientProjects: ClientProject[] = [
     name: 'Siko Mining Services',
     industry: 'Mining services',
     url: 'https://sikomining.co.za',
-    detail: 'Custom responsive structure with clear service and operational storytelling.',
   },
   {
     name: 'Eclipse Power Energy',
@@ -36,7 +35,7 @@ export const clientProjects: ClientProject[] = [
   },
   {
     name: 'NMAS Innovations',
-    industry: 'Client website (details restricted)',
-    detail: 'Restrained custom architecture delivering clear information and technical navigation.',
+    industry: 'Parent company / Technology partner',
+    url: 'https://nmas.co.za',
   },
 ]

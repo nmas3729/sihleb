@@ -113,7 +113,7 @@ export default async function InsightsPage({ searchParams }: { searchParams: Sea
   const hasFilters = Boolean(query || selectedCategory || categoryIsInvalid)
 
   return (
-    <main id="top" className="landing-page insights-index">
+    <main id="top" tabIndex={-1} className="landing-page insights-index">
       <Schema data={breadcrumbSchema([
         { name: 'SihleB', path: '/' },
         { name: 'Insights', path: '/insights' },

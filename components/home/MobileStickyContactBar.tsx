@@ -48,7 +48,7 @@ export function MobileStickyContactBar() {
 
   return (
     <nav className={`mobile-sticky-bar${hidden ? ' is-hidden' : ''}`} aria-label="Quick contact">
-      <Link href="#contact" className="button button-blue">Get a quote</Link>
+      <Link href="#contact" className="button button-blue">Get your website</Link>
       <a
         className="mobile-sticky-whatsapp"
         href={whatsappUrl}

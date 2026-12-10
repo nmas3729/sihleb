@@ -3,7 +3,7 @@
 import { FormEvent, useEffect, useRef, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { trackEvent } from '@/lib/analytics'
-import { PROJECT_BUDGET_OPTIONS } from '@/lib/site-data'
+import { PROJECT_BUDGET_OPTIONS, WEBSITE_DELIVERY_TIMELINE_COPY } from '@/lib/site-data'
 import { ProtectedEmailLink } from '@/components/ProtectedEmailLink'
 
 const defaultService = 'Not sure yet — I’d like some guidance.'
@@ -100,10 +100,11 @@ export function ProjectEnquiryForm() {
       </div>
       <div className="hero-actions">
         <button className="button button-blue" type="submit" disabled={status === 'sending'}>
-          {status === 'sending' ? 'SENDING…' : 'GET A QUOTE'} <ArrowUpRight size={16} />
+          {status === 'sending' ? 'SENDING…' : 'REQUEST A QUOTE'} <ArrowUpRight size={16} />
         </button>
         <ProtectedEmailLink variant="contact" />
       </div>
+      <p className="form-timeline-note">{WEBSITE_DELIVERY_TIMELINE_COPY}</p>
       {status === 'success' && (
         <div className="form-status form-status-success" role="status" aria-live="polite">
           <strong>ENQUIRY SENT.</strong>

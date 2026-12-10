@@ -11,6 +11,7 @@ const nextConfig = {
     '/': ['./content/insights/**/*'],
     '/insights': ['./content/insights/**/*'],
     '/insights/[slug]': ['./content/insights/**/*'],
+    '/work/[slug]': ['./content/case-studies/**/*'],
   },
   async headers() {
     return [{

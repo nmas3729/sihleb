@@ -2,7 +2,6 @@ export const BUSINESS = {
   name: 'SihleB Digital Studio',
   legalName: 'NMAS INNOVATIONS (Pty) Ltd',
   registrationNumber: '2023/727067/07',
-  address: 'TODO_REGISTERED_ADDRESS',
 }
 
 export const ESSENTIAL_PRICE = {
@@ -35,6 +34,9 @@ export const CUSTOM_BUILD_PRICING_COPY =
   'Every studio package is designed from scratch — no third-party themes.'
 
 export const VAT_STATUS_COPY = 'Not VAT registered — no VAT added.'
+
+export const WEBSITE_DELIVERY_TIMELINE_COPY =
+  'Most eligible business websites are ready within 7–14 days. The delivery window starts once the agreed scope and initial payment are confirmed, with required content ready. Timely, consolidated feedback helps keep it on track. Larger projects, custom integrations, or scope changes may take longer.'
 
 export const EXPRESS_MAILBOX_YEAR_2_RENEWAL_PRICE = 'TO_BE_CONFIRMED'
 export const EXPRESS_SUBMISSION_TYPE = 'express'
@@ -196,28 +198,48 @@ export const PRICING_PAYMENT_NOTE =
 
 export const HOME_FAQS = [
   {
-    question: 'How much does a website cost?',
+    question: 'How long does it take to build a website?',
+    answer: 'Most eligible business websites are ready within 7–14 days once the agreed scope, initial payment, and required content are confirmed. We confirm the delivery window for your project; larger sites and custom integrations may take longer.',
+  },
+  {
+    question: 'Can my website really be ready in 7–14 days?',
+    answer: 'Yes, when the agreed scope is eligible and you can provide the required copy, images, access, and consolidated feedback promptly. Larger projects, custom integrations, or late scope changes need more time.',
+  },
+  {
+    question: 'What do I need to provide before development starts?',
+    answer: 'Prepare your final service information and copy, logo and approved images, contact details, and any account access needed for the agreed scope. We will confirm the exact checklist and feedback dates before work starts.',
+  },
+  {
+    question: 'How much does a professional website cost?',
     answer: `Projects start from ${ESSENTIAL_PRICE.label} for a focused business website. Larger websites, ecommerce, integrations and strategy are quoted according to scope.`,
   },
   {
-    question: 'How long does a website take?',
-    answer: 'Most focused business websites take approximately 3–6 weeks once content, feedback and approvals are available.',
+    question: 'Is website hosting included?',
+    answer: 'Every studio website package includes 12 months of managed hosting. After that, hosting renews at R149.99/month. You can host elsewhere or migrate with zero lock-in.',
+  },
+  {
+    question: 'Will my website work on mobile phones?',
+    answer: 'Yes. Every website is built to adapt to mobile, tablet, and desktop screens, then checked across key layouts before launch.',
+  },
+  {
+    question: 'Will my website be optimised for Google?',
+    answer: 'Every build includes technical SEO foundations such as clear page structure and search metadata. Ongoing search growth depends on useful content, authority, and continued optimisation; no ranking position is guaranteed.',
+  },
+  {
+    question: 'Can I request changes after launch?',
+    answer: 'Yes. We agree and quote post-launch changes before work begins unless they are already covered by your support plan.',
+  },
+  {
+    question: 'Do you redesign existing websites?',
+    answer: 'Yes. We can review the current site, clarify what should change, and scope a redesign around your business goals and the functionality you need.',
+  },
+  {
+    question: 'Do you provide ongoing website maintenance?',
+    answer: 'Yes. Hosting and Website Care options are available for updates, maintenance, and practical support after launch.',
   },
   {
     question: 'Do you provide copywriting?',
-    answer: 'We can help structure and refine your content. Full copywriting and photography can be added where needed.',
-  },
-  {
-    question: 'Will my website be SEO-friendly?',
-    answer: 'Every website includes technical SEO foundations. Ongoing search growth requires content, authority and continuous optimisation.',
-  },
-  {
-    question: 'Can I host elsewhere?',
-    answer: 'Yes. SihleB hosting gives you one point of contact for performance, security and support, but you are not locked into it.',
-  },
-  {
-    question: 'What happens after launch?',
-    answer: 'We provide handover support and offer hosting, maintenance and growth plans so the website remains useful after it goes live.',
+    answer: 'We can help structure and refine your content. Full copywriting and photography can be added where needed and quoted as part of the project scope.',
   },
   {
     question: 'Do you work outside Johannesburg and Cape Town?',

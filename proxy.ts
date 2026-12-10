@@ -14,7 +14,7 @@ function createContentSecurityPolicy(nonce: string) {
     "style-src-attr 'unsafe-inline'",
     "img-src 'self' data: blob: https://www.google.co.za",
     "font-src 'self' data:",
-    "connect-src 'self' https://analytics.google.com https://www.google-analytics.com https://region1.google-analytics.com https://static.cloudflareinsights.com",
+    "connect-src 'self' https://analytics.google.com https://www.google-analytics.com https://region1.google-analytics.com https://stats.g.doubleclick.net https://static.cloudflareinsights.com",
     'upgrade-insecure-requests',
   ].join('; ')
 }

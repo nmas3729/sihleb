@@ -28,14 +28,13 @@ export const expressPageMetadata: Metadata = {
 
 export const organizationSchema = {
   '@context': 'https://schema.org',
-  '@type': ['Organization', 'ProfessionalService', 'LocalBusiness'],
+  '@type': 'Organization',
   '@id': `${siteUrl}/#organization`,
   name: siteName,
   legalName: 'NMAS INNOVATIONS (Pty) Ltd',
   identifier: '2023/727067/07',
   url: siteUrl,
   logo: logoUrl,
-  priceRange: `From ${ESSENTIAL_PRICE.label}`,
   makesOffer: {
     '@type': 'Offer',
     name: 'Essential website package',
@@ -44,11 +43,6 @@ export const organizationSchema = {
     url: `${siteUrl}/pricing`,
   },
   description: 'Web design, development, hosting and support for South African businesses.',
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Johannesburg',
-    addressCountry: 'ZA',
-  },
   areaServed: [
     'South Africa',
     'Southern African Development Community (SADC)',

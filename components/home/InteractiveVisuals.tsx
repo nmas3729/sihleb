@@ -17,7 +17,7 @@ export function HeroInteractive({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  return <section id="top" className="hero dark-section" onMouseMove={(event) => setCursor({ x: event.clientX, y: event.clientY, visible: true })} onMouseLeave={() => setCursor((current) => ({ ...current, visible: false }))}>
+  return <section id="top" tabIndex={-1} className="hero dark-section" onMouseMove={(event) => setCursor({ x: event.clientX, y: event.clientY, visible: true })} onMouseLeave={() => setCursor((current) => ({ ...current, visible: false }))}>
     <div className="hero-grid" /><div className="hero-field-label field-label-a">SOUTH AFRICA / ONLINE</div><div className="hero-field-label field-label-b">SIGNAL / 00{signalStage + 1}</div><div className="hero-marker marker-a" /><div className="hero-marker marker-b" /><div className="hero-orbit orbit-a" /><div className="hero-orbit orbit-b" /><div className="scan-line" /><div className={`signal-cursor ${cursor.visible ? 'is-visible' : ''}`} style={{ left: cursor.x, top: cursor.y }}><span /></div>
     {children}
     <div className="hero-footer"><span>EST. 2023 / SOUTH AFRICA</span><span>SCROLL TO EXPLORE <ArrowDownRight size={15} /></span></div>

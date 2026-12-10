@@ -11,6 +11,7 @@ import {
   HOSTING_OFFER_COPY,
   HOSTING_RENEWAL_COPY,
   PRICING_TIERS,
+  WEBSITE_DELIVERY_TIMELINE_COPY,
 } from '@/lib/site-data'
 
 function packageBudgetOption(plan: { name: string; price: string }) {
@@ -27,7 +28,10 @@ export function PricingSections() {
             <div className="section-kicker">[ WEBSITE INVESTMENT ]</div>
             <h2>BUILT FOR<br /><em>WHAT&apos;S NEXT.</em></h2>
           </div>
-          <p>{CUSTOM_BUILD_PRICING_COPY}</p>
+          <div className="pricing-section-intro">
+            <p>{CUSTOM_BUILD_PRICING_COPY}</p>
+            <p className="delivery-timeline-note">{WEBSITE_DELIVERY_TIMELINE_COPY}</p>
+          </div>
         </div>
         <div className="plan-list editorial-plans">
           {PRICING_TIERS.map((plan, index) => (
@@ -48,7 +52,7 @@ export function PricingSections() {
                 className={`button ${'featured' in plan && plan.featured ? 'button-blue' : 'button-outline'}`}
                 href={`/?budget=${encodeURIComponent(packageBudgetOption(plan))}#contact`}
               >
-                DISCUSS YOUR PROJECT <ArrowUpRight size={15} />
+                START YOUR PROJECT <ArrowUpRight size={15} />
               </Link>
             </article>
           ))}

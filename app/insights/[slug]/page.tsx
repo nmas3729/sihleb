@@ -80,7 +80,7 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
   ]
 
   return (
-    <main id="top" className="landing-page insight-article-page">
+    <main id="top" tabIndex={-1} className="landing-page insight-article-page">
       <Schema data={[breadcrumbSchema(breadcrumbItems), articleSchema]} />
       <ReadingProgress />
       <Header contactHref="/#contact" workHref="/work" />

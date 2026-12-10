@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { getPublishedCaseStudies } from '@/lib/case-studies'
 import { getPublishedInsights } from '@/lib/insights'
 import { siteUrl } from '@/lib/seo'
 
@@ -20,6 +21,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...getPublishedInsights().map(insight => ({
       url: `${siteUrl}/insights/${insight.slug}`,
       lastModified: insight.updated,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
+    ...getPublishedCaseStudies().map(caseStudy => ({
+      url: `${siteUrl}/work/${caseStudy.slug}`,
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),

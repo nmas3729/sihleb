@@ -15,7 +15,7 @@ export const metadata: Metadata = expressPageMetadata
 
 export default function ExpressPage() {
   return (
-    <main id="top" className="landing-page express-page">
+    <main id="top" tabIndex={-1} className="landing-page express-page">
       <Header contactHref="#express-intake" workHref="/work" />
 
       <section className="landing-hero express-hero">

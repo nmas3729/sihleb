@@ -132,6 +132,7 @@ export default function Page() {
             <div className="pricing-preview-item" key={plan.name}>
               <span>{plan.name}</span>
               <strong>{plan.price}</strong>
+              {' '}
               <small>{plan.pageLimit}</small>
               <ul>
                 {plan.deliverables.map(deliverable => <li key={deliverable}>{deliverable}</li>)}

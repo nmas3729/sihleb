@@ -37,6 +37,7 @@ export function PricingSections() {
                 {'featured' in plan && plan.featured && <span className="plan-badge">MOST POPULAR</span>}
               </div>
               <strong className="plan-price">{plan.price}</strong>
+              {' '}
               <div className="plan-page-summary">
                 <strong>{plan.pageLimit}</strong>
               </div>

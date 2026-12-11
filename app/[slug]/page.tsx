@@ -7,6 +7,7 @@ import { Header } from '@/components/home/Header'
 import { AboutSections, ClientWorkSection, ConceptWorkSection, PricingSections } from '@/components/home/SeparatedPageSections'
 import {
   ESSENTIAL_PRICE,
+  BUSINESS_EMAIL_RENEWAL_COPY,
   HOSTING_OFFER_COPY,
   HOSTING_RENEWAL_COPY,
 } from '@/lib/site-data'
@@ -45,7 +46,7 @@ const pages = {
       'SSL certificate and daily backups',
       'Technical support after launch',
       'Three business email accounts for the first 12 months',
-      'Email renewal at R900 per year',
+      BUSINESS_EMAIL_RENEWAL_COPY,
       'Free first-year .co.za domain registration',
       'Domain renewal paid by the client',
       'No hosting lock-in; move to another provider at any time',
@@ -210,9 +211,10 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
       : []),
   ]
 
-  return <main id="top" tabIndex={-1} className="landing-page dark-section">
-    <Schema data={schema} />
+  return <>
     <Header contactHref={contactHref} workHref="/work" />
+    <main id="top" tabIndex={-1} className="landing-page dark-section">
+      <Schema data={schema} />
     <section className="landing-hero"><div className="section-kicker">[ {page.eyebrow} ]</div><h1>{page.heading}</h1><p>{page.intro}</p><div className="landing-actions"><Link href={contactHref} className="button button-blue">{'ctaLabel' in page ? page.ctaLabel : 'GET YOUR WEBSITE'}</Link><Link href="/pricing" className="landing-text-link">VIEW PRICING</Link></div></section>
     <section className="landing-content"><div className="section-kicker">[ WHAT THIS INCLUDES ]</div><div className="landing-points">{page.points.map((point, index) => <div key={point}><span>0{index + 1}</span><h2>{point}</h2></div>)}</div><div className="landing-related"><strong>Explore related pages</strong>{page.related.map(related => {
       const relatedPage = pages[related as Slug]
@@ -224,6 +226,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
     {slug === 'about' && <AboutSections />}
     {slug === 'concept-work' && <ConceptWorkSection />}
     <section className="landing-footer"><div><div className="section-kicker">[ DISCUSS YOUR WEBSITE ]</div><h2>Ready to discuss a project?</h2><p>Tell us what you need, your preferred timeframe and what content is ready. We’ll confirm the scope and quote if we can proceed.</p></div><Link href={contactHref} className="button button-blue">START A PROJECT</Link></section>
+    </main>
     <Footer />
-  </main>
+  </>
 }

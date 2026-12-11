@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
-import { getLocationPageSlugs, locationPages, type LocationPage } from '../lib/location-pages.ts'
+import { getIndexableLocationPageSlugs, getLocationPageRobots, getLocationPageSlugs, isLocationPageIndexable, locationPages, NOINDEX_LOCATION_SLUGS, type LocationPage } from '../lib/location-pages.ts'
 import { clientProjects } from '../lib/client-projects.ts'
 
 const expectedLocationSlugs = [
@@ -61,4 +61,20 @@ test('location pages provide unique metadata and useful local content', () => {
     8,
     'Ekurhuleni should link to its eight city landing pages',
   )
+})
+
+test('selected Ekurhuleni suburb pages are noindex and omitted from the sitemap', () => {
+  const indexedSlugs = new Set(getIndexableLocationPageSlugs())
+
+  assert.equal(NOINDEX_LOCATION_SLUGS.length, 8)
+  for (const slug of NOINDEX_LOCATION_SLUGS) {
+    assert.deepEqual(getLocationPageRobots(slug), { index: false, follow: true })
+    assert.equal(isLocationPageIndexable(slug), false)
+    assert.equal(indexedSlugs.has(slug), false)
+  }
+
+  for (const slug of ['web-design-ekurhuleni', 'web-design-johannesburg', 'web-design-pretoria', 'web-design-cape-town'] as const) {
+    assert.deepEqual(getLocationPageRobots(slug), { index: true, follow: true })
+    assert.equal(indexedSlugs.has(slug), true)
+  }
 })

@@ -1,11 +1,11 @@
 import type { MetadataRoute } from 'next'
 import { getPublishedCaseStudies } from '@/lib/case-studies'
 import { getPublishedInsights } from '@/lib/insights'
-import { getLocationPageSlugs, locationPages } from '@/lib/location-pages'
+import { getIndexableLocationPageSlugs, locationPages } from '@/lib/location-pages'
 import { siteUrl } from '@/lib/seo'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ['', 'web-development-johannesburg', 'ecommerce-website-design-south-africa', 'website-hosting-south-africa', 'website-maintenance', 'seo-web-design', 'custom-software-south-africa', 'pricing', 'express', 'work', 'about', 'concept-work'] as const
+  const routes = ['', 'web-development-johannesburg', 'ecommerce-website-design-south-africa', 'website-hosting-south-africa', 'website-maintenance', 'seo-web-design', 'custom-software-south-africa', 'pricing', 'express', 'work', 'about', 'concept-work', 'privacy-policy', 'terms', 'cookie-policy'] as const
   const staticRouteLastModified: Record<(typeof routes)[number], string> = {
     '': '2026-12-11',
     'web-development-johannesburg': '2026-12-11',
@@ -19,6 +19,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     work: '2026-12-11',
     about: '2026-12-11',
     'concept-work': '2026-12-11',
+    'privacy-policy': '2026-12-12',
+    terms: '2026-12-12',
+    'cookie-policy': '2026-12-12',
   }
   const staticRoutes = routes.map((route, index) => ({
     url: `${siteUrl}/${route}`,
@@ -26,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'monthly' as const,
     priority: index === 0 ? 1 : 0.7,
   }))
-  const locationRoutes = getLocationPageSlugs().map(slug => ({
+  const locationRoutes = getIndexableLocationPageSlugs().map(slug => ({
     url: `${siteUrl}/${slug}`,
     lastModified: new Date(`${locationPages[slug].lastModified}T00:00:00.000Z`),
     changeFrequency: 'monthly' as const,

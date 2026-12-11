@@ -569,6 +569,31 @@ export const locationPages = {
 
 export type LocationSlug = keyof typeof locationPages
 
+export const NOINDEX_LOCATION_SLUGS = [
+  'web-design-benoni',
+  'web-design-boksburg',
+  'web-design-kempton-park',
+  'web-design-germiston',
+  'web-design-springs',
+  'web-design-brakpan',
+  'web-design-edenvale',
+  'web-design-bedfordview',
+] as const satisfies readonly LocationSlug[]
+
+const noindexLocationSlugs = new Set<string>(NOINDEX_LOCATION_SLUGS)
+
+export function isLocationPageIndexable(slug: LocationSlug) {
+  return !noindexLocationSlugs.has(slug)
+}
+
+export function getLocationPageRobots(slug: LocationSlug) {
+  return { index: isLocationPageIndexable(slug), follow: true }
+}
+
 export function getLocationPageSlugs(): LocationSlug[] {
   return Object.keys(locationPages) as LocationSlug[]
+}
+
+export function getIndexableLocationPageSlugs(): LocationSlug[] {
+  return getLocationPageSlugs().filter(isLocationPageIndexable)
 }

@@ -5,9 +5,10 @@ import { Footer } from '@/components/home/Footer'
 import { Header, WhatsAppLink } from '@/components/home/Header'
 import { clientProjects } from '@/lib/client-projects'
 import type { LocationPage, LocationSlug } from '@/lib/location-pages'
-import { locationPages } from '@/lib/location-pages'
+import { getLocationPageRobots, locationPages } from '@/lib/location-pages'
 import {
   CUSTOM_BUILD_PRICING_COPY,
+  BUSINESS_EMAIL_RENEWAL_COPY,
   HOSTING_OFFER_COPY,
   HOSTING_RENEWAL_COPY,
   PRICING_TIERS,
@@ -87,9 +88,10 @@ export function LocationLandingPage({ slug, page }: { slug: LocationSlug; page: 
   ]
 
   return (
-    <main id="top" tabIndex={-1} className="landing-page dark-section">
-      <Schema data={schema} />
+    <>
       <Header contactHref="/#contact" workHref="/work" />
+      <main id="top" tabIndex={-1} className="landing-page dark-section">
+        <Schema data={schema} />
       <section className="landing-hero location-hero">
         <nav className="location-breadcrumbs" aria-label="Breadcrumb">
           <ol>
@@ -254,7 +256,7 @@ export function LocationLandingPage({ slug, page }: { slug: LocationSlug; page: 
         </p>
         <ul className="location-hosting-list">
           <li>SSL and daily backups are included with qualifying packages.</li>
-          <li>Business email and first-year .co.za domain inclusions follow the package terms.</li>
+          <li>Business email and first-year .co.za domain inclusions follow the package terms. {BUSINESS_EMAIL_RENEWAL_COPY}</li>
           <li>Ongoing maintenance and technical support can be discussed for your requirements.</li>
         </ul>
         <Link href="/website-hosting-south-africa">See hosting, renewals and maintenance details <ArrowUpRight size={15} aria-hidden="true" /></Link>
@@ -298,8 +300,9 @@ export function LocationLandingPage({ slug, page }: { slug: LocationSlug; page: 
         </div>
       </section>
 
+      </main>
       <Footer />
-    </main>
+    </>
   )
 }
 
@@ -311,7 +314,7 @@ export function getLocationPageMetadata(page: LocationPage, slug: LocationSlug) 
     title: page.title,
     description: page.description,
     alternates: { canonical },
-    robots: { index: true, follow: true },
+    robots: getLocationPageRobots(slug),
     openGraph: {
       title: page.title,
       description: page.description,

@@ -15,12 +15,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: '*',
-        allow: '/',
+        allow: ['/', '/api/health'],
         disallow: privatePaths,
-      },
-      {
-        userAgent: ['GPTBot', 'ClaudeBot', 'Google-Extended'],
-        disallow: '/',
       },
       {
         userAgent: [

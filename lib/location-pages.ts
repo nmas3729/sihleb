@@ -5,6 +5,7 @@ export type LocationFaq = {
 
 export type LocationPage = {
   location: string
+  lastModified: string
   areaServed: string
   group: 'National' | 'Gauteng metros' | 'Ekurhuleni towns' | 'Western Cape' | 'KwaZulu-Natal' | 'Eastern Cape' | 'Free State'
   parentSlug?: string
@@ -22,6 +23,7 @@ export type LocationPage = {
 export const locationPages = {
   'web-design-south-africa': {
     location: 'South Africa',
+    lastModified: '2026-12-11',
     areaServed: 'South Africa',
     group: 'National',
     title: 'Web Design South Africa | Custom Website Development – SihleB',
@@ -61,6 +63,7 @@ export const locationPages = {
   },
   'web-design-ekurhuleni': {
     location: 'Ekurhuleni',
+    lastModified: '2026-12-11',
     areaServed: 'Ekurhuleni, Gauteng',
     group: 'Gauteng metros',
     parentSlug: 'web-design-south-africa',
@@ -102,6 +105,7 @@ export const locationPages = {
   },
   'web-design-johannesburg': {
     location: 'Johannesburg',
+    lastModified: '2026-12-11',
     areaServed: 'Johannesburg, Gauteng',
     group: 'Gauteng metros',
     parentSlug: 'web-design-south-africa',
@@ -134,6 +138,7 @@ export const locationPages = {
   },
   'web-design-pretoria': {
     location: 'Pretoria',
+    lastModified: '2026-12-11',
     areaServed: 'Pretoria, City of Tshwane, Gauteng',
     group: 'Gauteng metros',
     parentSlug: 'web-design-south-africa',
@@ -166,6 +171,7 @@ export const locationPages = {
   },
   'web-design-benoni': {
     location: 'Benoni',
+    lastModified: '2026-12-11',
     areaServed: 'Benoni, Ekurhuleni, Gauteng',
     group: 'Ekurhuleni towns',
     parentSlug: 'web-design-ekurhuleni',
@@ -198,6 +204,7 @@ export const locationPages = {
   },
   'web-design-boksburg': {
     location: 'Boksburg',
+    lastModified: '2026-12-11',
     areaServed: 'Boksburg, Ekurhuleni, Gauteng',
     group: 'Ekurhuleni towns',
     parentSlug: 'web-design-ekurhuleni',
@@ -230,6 +237,7 @@ export const locationPages = {
   },
   'web-design-kempton-park': {
     location: 'Kempton Park',
+    lastModified: '2026-12-11',
     areaServed: 'Kempton Park, Ekurhuleni, Gauteng',
     group: 'Ekurhuleni towns',
     parentSlug: 'web-design-ekurhuleni',
@@ -262,6 +270,7 @@ export const locationPages = {
   },
   'web-design-germiston': {
     location: 'Germiston',
+    lastModified: '2026-12-11',
     areaServed: 'Germiston, Ekurhuleni, Gauteng',
     group: 'Ekurhuleni towns',
     parentSlug: 'web-design-ekurhuleni',
@@ -294,6 +303,7 @@ export const locationPages = {
   },
   'web-design-springs': {
     location: 'Springs',
+    lastModified: '2026-12-11',
     areaServed: 'Springs, Ekurhuleni, Gauteng',
     group: 'Ekurhuleni towns',
     parentSlug: 'web-design-ekurhuleni',
@@ -326,6 +336,7 @@ export const locationPages = {
   },
   'web-design-brakpan': {
     location: 'Brakpan',
+    lastModified: '2026-12-11',
     areaServed: 'Brakpan, Ekurhuleni, Gauteng',
     group: 'Ekurhuleni towns',
     parentSlug: 'web-design-ekurhuleni',
@@ -358,6 +369,7 @@ export const locationPages = {
   },
   'web-design-edenvale': {
     location: 'Edenvale',
+    lastModified: '2026-12-11',
     areaServed: 'Edenvale, Ekurhuleni, Gauteng',
     group: 'Ekurhuleni towns',
     parentSlug: 'web-design-ekurhuleni',
@@ -390,6 +402,7 @@ export const locationPages = {
   },
   'web-design-bedfordview': {
     location: 'Bedfordview',
+    lastModified: '2026-12-11',
     areaServed: 'Bedfordview, Ekurhuleni, Gauteng',
     group: 'Ekurhuleni towns',
     parentSlug: 'web-design-ekurhuleni',
@@ -422,6 +435,7 @@ export const locationPages = {
   },
   'web-design-cape-town': {
     location: 'Cape Town',
+    lastModified: '2026-12-11',
     areaServed: 'Cape Town, Western Cape',
     group: 'Western Cape',
     parentSlug: 'web-design-south-africa',
@@ -454,6 +468,7 @@ export const locationPages = {
   },
   'web-design-durban': {
     location: 'Durban / eThekwini',
+    lastModified: '2026-12-11',
     areaServed: 'Durban, eThekwini, KwaZulu-Natal',
     group: 'KwaZulu-Natal',
     parentSlug: 'web-design-south-africa',
@@ -486,6 +501,7 @@ export const locationPages = {
   },
   'web-design-gqeberha': {
     location: 'Gqeberha / Nelson Mandela Bay',
+    lastModified: '2026-12-11',
     areaServed: 'Gqeberha, Nelson Mandela Bay, Eastern Cape',
     group: 'Eastern Cape',
     parentSlug: 'web-design-south-africa',
@@ -518,6 +534,7 @@ export const locationPages = {
   },
   'web-design-bloemfontein': {
     location: 'Bloemfontein / Mangaung',
+    lastModified: '2026-12-11',
     areaServed: 'Bloemfontein, Mangaung, Free State',
     group: 'Free State',
     parentSlug: 'web-design-south-africa',

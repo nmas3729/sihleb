@@ -1,67 +1,66 @@
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
-import { clientProjects } from '@/lib/client-projects'
+import { clientProjects, type ClientProject } from '@/lib/client-projects'
 
-type ClientProjectListProps = {
-  variant?: 'cards' | 'rows'
+function publicImageExists(path: string | undefined): path is string {
+  if (!path?.startsWith('/images/work/')) return false
+  return existsSync(join(process.cwd(), 'public', path.slice(1)))
 }
 
-export function ClientProjectList({ variant = 'cards' }: ClientProjectListProps) {
-  const rows = variant === 'rows'
-
+export function ClientProjectList({ projects = clientProjects }: { projects?: readonly ClientProject[] }) {
   return (
-    <div className={`client-project-list${rows ? ' client-project-list-rows' : ''}`}>
-      {clientProjects.map((project, index) => {
-        const cardContent = (
-          <>
-            <div className="client-project-index">
-              <span>{String(index + 1).padStart(2, '0')}</span>
-              <span>{project.industry}</span>
-            </div>
-            <div className="client-project-body">
-              <h3>{project.name}</h3>
-              {project.detail && <p>{project.detail}</p>}
-            </div>
-            {project.url && (
-              <span className="client-project-link">
-                VIEW LIVE WEBSITE <ArrowUpRight size={17} aria-hidden="true" />
-              </span>
+    <div className="client-project-list">
+      {projects.map((project, index) => {
+        const imageExists = publicImageExists(project.image)
+        const mobileImageExists = publicImageExists(project.mobileImage)
+
+        return (
+          <article className={`client-project-card${index < 3 ? ' client-project-card-featured' : ''}`} key={project.name}>
+            {imageExists && project.image ? (
+              <div className="client-project-image">
+                <picture>
+                  {mobileImageExists && (
+                    <source media="(max-width: 700px)" srcSet={project.mobileImage} type="image/webp" />
+                  )}
+                  <Image
+                    src={project.image}
+                    alt={project.imageAlt ?? `${project.name} website screenshot`}
+                    fill
+                    sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1500px) 50vw, 700px"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                  />
+                </picture>
+              </div>
+            ) : (
+              <div className="client-project-image client-project-image-fallback" aria-hidden="true">
+                <span>{project.name}</span>
+                <small>PROJECT PREVIEW</small>
+              </div>
             )}
-          </>
-        )
-
-        const rowContent = (
-          <>
-            <span className="client-project-number">{String(index + 1).padStart(2, '0')}</span>
-            <div className="client-project-body">
+            <div className="client-project-content">
+              <span className="client-project-industry">{project.industry}</span>
               <h3>{project.name}</h3>
-              <span className="client-project-category">{project.industry}</span>
-              {project.detail && <p>{project.detail}</p>}
+              {project.detail && <p className="client-project-detail">{project.detail}</p>}
+              {project.services && project.services.length > 0 && (
+                <ul className="client-project-services" aria-label={`${project.name} services`}>
+                  {project.services.map(service => <li key={service}>{service}</li>)}
+                </ul>
+              )}
+              {project.outcome && <p className="client-project-outcome">{project.outcome}</p>}
+              {project.url && (
+                <a
+                  className="client-project-link"
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View live site <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              )}
             </div>
-            {project.url && (
-              <span className="client-project-link">
-                <ArrowUpRight size={19} aria-hidden="true" />
-              </span>
-            )}
-          </>
-        )
-
-        const content = rows ? rowContent : cardContent
-
-        return project.url ? (
-          <a
-            className="client-project"
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`View ${project.name} website in a new tab`}
-            key={project.name}
-          >
-            {content}
-          </a>
-        ) : (
-          <div className="client-project client-project-static" key={project.name}>
-            {content}
-          </div>
+          </article>
         )
       })}
     </div>

@@ -4,41 +4,48 @@ import test from 'node:test'
 import { getPublishedCaseStudyBySlug } from '../lib/case-studies.ts'
 import { clientProjects } from '../lib/client-projects.ts'
 
-test('public client portfolio has all six projects in the approved order', () => {
+test('public client portfolio features its lead projects first', () => {
   assert.deepEqual(
     clientProjects.map(project => project.name),
     [
       'Travel Class SA',
-      'Siko Mining Services',
       'Eclipse Power Energy',
       'Armstrong SVT',
+      'Siko Mining Services',
       'Lolly Beauty Bar',
       'NMAS Innovations',
     ],
   )
-  assert.equal(clientProjects[1].industry, 'Mining services')
+  assert.equal(clientProjects.find(project => project.name === 'Siko Mining Services')?.industry, 'Mining services')
 })
 
 test('Siko is publicly identified as a client without publishing its case study', () => {
-  assert.deepEqual(
-    clientProjects.find(project => project.name === 'Siko Mining Services'),
-    {
-      name: 'Siko Mining Services',
-      industry: 'Mining services',
-      url: 'https://sikomining.co.za',
-      detail: 'Website introducing Siko Mining Services and its support for the junior mining sector.',
-    },
-  )
+  const project = clientProjects.find(candidate => candidate.name === 'Siko Mining Services')
+  assert.ok(project)
+  assert.equal(project.industry, 'Mining services')
+  assert.equal(project.url, 'https://sikomining.co.za')
+  assert.equal(project.detail, 'Website introducing Siko Mining Services and its support for the junior mining sector.')
   assert.equal(getPublishedCaseStudyBySlug('siko-mining-services'), undefined)
 })
 
+test('Eclipse and Lolly have the verified live links, services and booking descriptions', () => {
+  const eclipse = clientProjects.find(project => project.name === 'Eclipse Power Energy')
+  const lolly = clientProjects.find(project => project.name === 'Lolly Beauty Bar')
+
+  assert.equal(eclipse?.url, 'https://eclipsepower.co.za')
+  assert.equal(eclipse?.detail, 'Solar and battery product website with a free quote request form.')
+  assert.deepEqual(eclipse?.services, ['Web design', 'Quote form', 'Hosting'])
+  assert.equal(lolly?.url, 'https://lollybeautybar.co.za')
+  assert.equal(lolly?.detail, 'Nail studio website where customers book appointments via WhatsApp.')
+  assert.deepEqual(lolly?.services, ['Web design', 'WhatsApp booking', 'Hosting'])
+})
+
 test('NMAS is identified as the parent company and links to its official website', () => {
-  assert.deepEqual(clientProjects[5], {
-    name: 'NMAS Innovations',
-    industry: 'Parent company / Technology partner',
-    url: 'https://nmas.co.za',
-    detail: 'Website presenting the company’s ICT solutions and technology brands.',
-  })
+  const project = clientProjects[5]
+  assert.equal(project.name, 'NMAS Innovations')
+  assert.equal(project.industry, 'Parent company / Technology partner')
+  assert.equal(project.url, 'https://nmas.co.za')
+  assert.equal(project.detail, 'Website presenting the company’s ICT solutions and technology brands.')
 })
 
 test('Armstrong SVT remains in the public client portfolio', () => {

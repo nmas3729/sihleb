@@ -16,13 +16,14 @@ export const metadata: Metadata = expressPageMetadata
 
 export default function ExpressPage() {
   return (
-    <main id="top" tabIndex={-1} className="landing-page express-page">
-      <Schema data={serviceSchema({
-        name: 'SihleB Express one-page website',
-        description: EXPRESS_CONTENT.description,
-        path: '/express',
-      })} />
+    <>
       <Header contactHref="#express-intake" workHref="/work" />
+      <main id="top" tabIndex={-1} className="landing-page express-page">
+        <Schema data={serviceSchema({
+          name: 'SihleB Express one-page website',
+          description: EXPRESS_CONTENT.description,
+          path: '/express',
+        })} />
 
       <section className="landing-hero express-hero">
         <div className="section-kicker">{EXPRESS_CONTENT.eyebrow}</div>
@@ -104,7 +105,8 @@ export default function ExpressPage() {
         <ExpressEnquiryForm />
       </section>
 
+      </main>
       <Footer />
-    </main>
+    </>
   )
 }

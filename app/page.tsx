@@ -84,7 +84,7 @@ const process = [
 
 export default function Page() {
   return (
-    <main className="site-shell">
+    <div className="site-shell">
       <Schema data={[
         organizationSchema,
         websiteSchema,
@@ -96,6 +96,7 @@ export default function Page() {
         }),
       ]} />
       <Header />
+      <main>
 
       <section id="top" tabIndex={-1} className="hero dark-section">
         <div className="hero-grid" />
@@ -130,6 +131,16 @@ export default function Page() {
       </section>
 
       <AudienceSection />
+
+      <section id="work" className="client-portfolio dark-section">
+        <div className="portfolio-head">
+          <div><div className="section-kicker">[ CLIENT WORK ]</div><h2>OUR WORK AND<br /><em>CLIENT PROJECTS.</em></h2></div>
+          <Link className="text-link light-link" href="/work">MORE ABOUT OUR WORK <ArrowUpRight size={15} /></Link>
+        </div>
+        <p className="client-portfolio-intro">Here are some of the projects we&apos;ve worked on, including selected work completed alongside our parent company and technology partner, NMAS Innovations. Concept projects are identified separately.</p>
+        <ClientProjectList />
+        <Link className="button button-blue client-portfolio-cta" href="#contact">DISCUSS YOUR PROJECT <ArrowUpRight size={15} aria-hidden="true" /></Link>
+      </section>
 
       <section id="services" className="services section-light">
         <div className="section-heading">
@@ -170,15 +181,6 @@ export default function Page() {
         </div>
       </section>
 
-      <section id="work" className="client-portfolio dark-section">
-        <div className="portfolio-head">
-          <div><div className="section-kicker">[ CLIENT WORK ]</div><h2>OUR WORK AND<br /><em>CLIENT PROJECTS.</em></h2></div>
-          <Link className="text-link light-link" href="/work">MORE ABOUT OUR WORK <ArrowUpRight size={15} /></Link>
-        </div>
-        <p className="client-portfolio-intro">Here are some of the projects we&apos;ve worked on, including selected work completed alongside our parent company and technology partner, NMAS Innovations. Concept projects are identified separately.</p>
-        <ClientProjectList variant="rows" />
-      </section>
-
       <section className="google-reviews dark-section" aria-labelledby="google-reviews-heading">
         <div className="google-reviews-heading">
           <div>
@@ -191,22 +193,33 @@ export default function Page() {
           <article className="google-review">
             <div className="google-review-meta">
               <div className="google-review-identity">
-                <h3>Mpumelelo Bentley</h3>
-                <span>1 week ago</span>
+                <h3>
+                  <a
+                    className="google-review-profile-link"
+                    href="https://www.google.com/maps/contrib/112822725102216966942/reviews?hl=en-GB"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Cerato Kia
+                  </a>
+                </h3>
+                <span className="google-review-source">Google review</span>
               </div>
               <div className="google-review-rating">
-                <span className="google-review-stars" aria-hidden="true">
+                <span className="google-review-stars google-review-stars-gold" aria-hidden="true">
                   {Array.from({ length: 5 }, (_, index) => <Star key={index} size={15} fill="currentColor" />)}
                 </span>
                 <span>5/5</span>
               </div>
             </div>
+            <blockquote>
+              Big thanks to SihleB Digital Studio for building and hosting my website! The Next.js design makes everything super fast and smooth on mobile, which my customers love. Whenever I need help or have a quick question, their support team gets back to me right away. Great service from start to finish.
+            </blockquote>
           </article>
           <article className="google-review">
             <div className="google-review-meta">
               <div className="google-review-identity">
                 <h3>MR Brown</h3>
-                <span>4 weeks ago</span>
               </div>
               <div className="google-review-rating">
                 <span className="google-review-stars" aria-hidden="true">
@@ -223,7 +236,6 @@ export default function Page() {
             <div className="google-review-meta">
               <div className="google-review-identity">
                 <h3>UsavedMe</h3>
-                <span>35 weeks ago</span>
               </div>
               <div className="google-review-rating">
                 <span className="google-review-stars" aria-hidden="true">
@@ -300,8 +312,9 @@ export default function Page() {
         <ProjectEnquiryForm />
       </section>
 
+      </main>
       <Footer />
       <MobileStickyContactBar />
-    </main>
+    </div>
   )
 }

@@ -36,7 +36,6 @@ export function PricingSections() {
             <article className={`plan editorial-plan ${'featured' in plan && plan.featured ? 'featured' : ''}`} key={plan.name}>
               <div className="plan-top">
                 <span>{String(index).padStart(2, '0')} / {plan.name}</span>
-                {'featured' in plan && plan.featured && <span className="plan-badge">MOST POPULAR</span>}
               </div>
               <strong className="plan-price">{plan.price}</strong>
               {' '}

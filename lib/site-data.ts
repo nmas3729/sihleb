@@ -36,7 +36,7 @@ export const CUSTOM_BUILD_PRICING_COPY =
 export const VAT_STATUS_COPY = 'SihleB is not VAT registered, so VAT is not added.'
 
 export const WEBSITE_DELIVERY_TIMELINE_COPY =
-  'Most eligible business websites can be ready within 7–14 days. The timeline starts once the scope and initial payment are confirmed and the required content is ready. Feedback and approvals need to arrive on time. Larger projects, custom integrations and scope changes may take longer.'
+  'Most eligible websites can be completed within 7–14 days once the project scope, initial payment and required content are confirmed. Larger projects and custom integrations may take longer.'
 
 export const EXPRESS_MAILBOX_YEAR_2_RENEWAL_PRICE = 'TO_BE_CONFIRMED'
 export const EXPRESS_SUBMISSION_TYPE = 'express'
@@ -191,7 +191,7 @@ export const PRICING_TIERS = [
 ] as const
 
 export const SIGN_UP_BONUS_COPY =
-  'Every new website package includes 12 months of managed hosting, one free .co.za domain registration for the first year and three business email accounts for 12 months. The domain offer applies only to .co.za registrations. Other extensions, including .com and regional SADC domains, are quoted at registrar cost. After the first year, hosting renews at R149.99 per month, business email accounts renew at R900 per year and the client pays the applicable annual domain renewal fee. You can move the website to another provider at any time.'
+  'Qualifying website packages include 12 months of managed hosting, one .co.za domain registration for the first year and three business email accounts for 12 months. The domain offer applies only to .co.za registrations; other extensions, including .com and regional SADC domains, are quoted at registrar cost. After the first year, hosting renews at R149.99 per month and the three email accounts renew at R900 per year. The client pays the domain renewal fee. You can move your website to another hosting provider at any time.'
 
 export const PRICING_PAYMENT_NOTE =
   'Quotes are issued in South African rand (ZAR). South African clients can pay by EFT, Ozow or PayFast. Clients elsewhere in the SADC region can pay with an international Visa or Mastercard through PayFast, or by SWIFT transfer. Bank transfer and currency conversion charges are for the sender.'
@@ -199,11 +199,11 @@ export const PRICING_PAYMENT_NOTE =
 export const HOME_FAQS = [
   {
     question: 'How long does it take to build a website?',
-    answer: 'Most eligible business websites can be ready within 7–14 days once the scope, initial payment and required content are confirmed. We confirm the delivery window for each project. Larger websites and custom integrations may take longer.',
+    answer: 'Most eligible websites can be completed within 7–14 days once the project scope, initial payment and required content are confirmed. Larger projects and custom integrations may take longer.',
   },
   {
     question: 'Can my website really be ready in 7–14 days?',
-    answer: 'Yes, if the project qualifies and you provide the required copy, images and access on time. Feedback and approvals should also be consolidated. Larger projects, custom integrations and late changes need more time.',
+    answer: 'That timeframe applies to eligible standard websites. We confirm whether it suits your project after reviewing the scope and requirements. Larger projects and custom integrations may take longer.',
   },
   {
     question: 'What do I need to provide before development starts?',
@@ -215,7 +215,7 @@ export const HOME_FAQS = [
   },
   {
     question: 'Is website hosting included?',
-    answer: 'Every new studio website package includes 12 months of managed hosting. After that, hosting renews at R149.99 per month. You can move the website to another hosting provider at any time.',
+    answer: 'Qualifying studio website packages include 12 months of managed hosting. See our hosting details for renewal rates and what is included.',
   },
   {
     question: 'Will my website work on mobile phones?',
@@ -253,8 +253,8 @@ export const HOSTING_RENEWAL = {
 } as const
 
 export const HOSTING_MONTHLY_PRICE = `${HOSTING_RENEWAL.amount}/${HOSTING_RENEWAL.period}`
-export const HOSTING_OFFER_COPY = `Hosting from ${HOSTING_MONTHLY_PRICE}. Included free for the first 12 months with every website package.`
-export const HOSTING_RENEWAL_COPY = `After the free 12 months, hosting renews at ${HOSTING_MONTHLY_PRICE}.`
+export const HOSTING_OFFER_COPY = 'Managed hosting is included for the first 12 months with eligible website packages.'
+export const HOSTING_RENEWAL_COPY = `After the included 12 months, hosting renews at ${HOSTING_MONTHLY_PRICE}.`
 export const EXPRESS_YEAR_2_COPY =
   `From month 13, hosting is ${HOSTING_MONTHLY_PRICE}; one business mailbox renews at ${EXPRESS_MAILBOX_YEAR_2_RENEWAL_PRICE === 'TO_BE_CONFIRMED' ? 'a price to be confirmed' : EXPRESS_MAILBOX_YEAR_2_RENEWAL_PRICE}; the client covers annual .co.za renewal at standard registrar rates.`
 

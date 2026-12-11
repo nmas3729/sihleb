@@ -93,7 +93,7 @@ export default function Page() {
             <span className="hero-eyebrow-secondary">DESIGN / BUILD / SUPPORT</span>
             <span className="available"><i /> AVAILABLE FOR NEW PROJECTS</span>
           </div>
-          <h1 className="hero-title">Websites That Make Your Business <span>Impossible to Ignore.</span></h1>
+          <h1 className="hero-title">Professional websites for <span>South African businesses.</span></h1>
           <div className="hero-rule"><i /><i /><i /></div>
           <p className="hero-lede">We design and build websites for South African businesses. Whether you’re starting out, updating an existing website or need something more specialised, we’ll help you get it done.</p>
           <aside className="hero-delivery" aria-label="Website delivery timeframe">
@@ -140,7 +140,7 @@ export default function Page() {
 
       <section id="work" className="client-portfolio dark-section">
         <div className="portfolio-head">
-          <div><div className="section-kicker">[ CLIENT WORK ]</div><h2>BUILT FOR REAL<br /><em>BUSINESSES.</em></h2></div>
+          <div><div className="section-kicker">[ CLIENT WORK ]</div><h2>OUR WORK AND<br /><em>CLIENT PROJECTS.</em></h2></div>
           <Link className="text-link light-link" href="/work">MORE ABOUT OUR WORK <ArrowUpRight size={15} /></Link>
         </div>
         <p className="client-portfolio-intro">Here are some of the projects we&apos;ve worked on, including selected work completed alongside our parent company and technology partner, NMAS Innovations. Concept projects are identified separately.</p>
@@ -173,6 +173,23 @@ export default function Page() {
           <article className="google-review">
             <div className="google-review-meta">
               <div className="google-review-identity">
+                <h3>MR Brown</h3>
+                <span>4 weeks ago</span>
+              </div>
+              <div className="google-review-rating">
+                <span className="google-review-stars" aria-hidden="true">
+                  {Array.from({ length: 5 }, (_, index) => <Star key={index} size={15} fill="currentColor" />)}
+                </span>
+                <span>5/5</span>
+              </div>
+            </div>
+            <blockquote>
+              I highly recommend SihleB Digital Studio to anyone looking for affordable, reliable web design and hosting services. Excellent value for money and great customer service!
+            </blockquote>
+          </article>
+          <article className="google-review">
+            <div className="google-review-meta">
+              <div className="google-review-identity">
                 <h3>UsavedMe</h3>
                 <span>35 weeks ago</span>
               </div>
@@ -201,7 +218,6 @@ export default function Page() {
           <div><div className="section-kicker">[ WEBSITE INVESTMENT ]</div><h2>WEBSITE PACKAGES<br /><em>AND PRICING.</em></h2></div>
           <div className="pricing-intro-copy">
             <p>{CUSTOM_BUILD_PRICING_COPY}</p>
-            <p className="delivery-timeline-note">{WEBSITE_DELIVERY_TIMELINE_COPY}</p>
             <p className="express-tax-note">{VAT_STATUS_COPY}</p>
           </div>
         </div>

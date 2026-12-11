@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { ArrowUpRight, ChevronDown } from 'lucide-react'
-import { HOME_FAQS, HOSTING_OFFER_COPY, HOSTING_RENEWAL_COPY, PRICING_PAYMENT_NOTE, SIGN_UP_BONUS_COPY } from '@/lib/site-data'
+import { HOME_FAQS, PRICING_PAYMENT_NOTE, SIGN_UP_BONUS_COPY } from '@/lib/site-data'
 
 const audiences = [
   'Professional service providers',
@@ -42,13 +42,13 @@ export function HostingValueSection() {
       </div>
       <div className="hosting-value-details">
         <dl className="hosting-value-grid">
-          <div><dt>12 MONTHS</dt><dd>Free hosting</dd></div>
-          <div><dt>FREE</dt><dd>.co.za domain</dd></div>
+          <div><dt>12 MONTHS</dt><dd>Managed hosting with qualifying packages</dd></div>
+          <div><dt>.CO.ZA DOMAIN</dt><dd>First-year registration with qualifying packages</dd></div>
           <div><dt>SSL INCLUDED</dt><dd>Secure HTTPS</dd></div>
           <div><dt>DAILY BACKUPS</dt><dd>Regular recovery points</dd></div>
           <div><dt>HUMAN SUPPORT</dt><dd>A real person when needed</dd></div>
         </dl>
-        <p>{HOSTING_OFFER_COPY} {HOSTING_RENEWAL_COPY}</p>
+        <p>For renewal rates and hosting terms, see the website hosting details.</p>
         <Link className="text-link dark-link" href="/website-hosting-south-africa">
           VIEW HOSTING DETAILS <ArrowUpRight size={15} />
         </Link>
@@ -60,7 +60,7 @@ export function HostingValueSection() {
 export function PricingSignUpBonus() {
   return (
     <aside className="sign-up-bonus" aria-label="Sign-up bonus">
-      <strong>SIGN-UP BONUS:</strong>
+      <strong>INCLUDED WITH A WEBSITE PACKAGE:</strong>
       <div>
         <p>{SIGN_UP_BONUS_COPY}</p>
         <p className="pricing-payment-note">{PRICING_PAYMENT_NOTE}</p>

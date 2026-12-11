@@ -5,13 +5,13 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'Web Design South Africa | SihleB Digital Studio',
-  description: 'Web design, development and support for South African businesses. Eligible projects can be ready within 7–14 days after scope, payment and content are confirmed.',
+  description: 'Web design, development and support for South African businesses. Eligible websites can be completed within 7–14 days after scope, initial payment and content are confirmed.',
   metadataBase: new URL('https://sihleb.co.za'),
   alternates: { canonical: 'https://sihleb.co.za' },
   keywords: ['web design South Africa', 'website design', 'web development', 'e-commerce websites', 'website hosting', 'website maintenance', 'website support'],
   openGraph: {
     title: 'Web Design South Africa | SihleB Digital Studio',
-    description: 'Web design, development, SEO foundations, hosting and support for South African businesses. Eligible projects may be ready within 7–14 days.',
+    description: 'Web design, development, SEO foundations, hosting and support for South African businesses. Eligible websites can be completed within 7–14 days after scope, payment and content are confirmed.',
     type: 'website',
     url: 'https://sihleb.co.za',
     siteName: 'SihleB Digital Studio',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Web Design South Africa | SihleB Digital Studio',
-    description: 'Web design, development, SEO foundations, hosting and support for South African businesses. Eligible projects may be ready within 7–14 days.',
+    description: 'Web design, development, SEO foundations, hosting and support for South African businesses. Eligible websites can be completed within 7–14 days after scope, payment and content are confirmed.',
     images: ['https://sihleb.co.za/sihleb-navbar-logo.png'],
   },
   publisher: 'NMAS INNOVATIONS (Pty) Ltd',

@@ -8,8 +8,6 @@ import {
   EXPRESS_PRICING_LINK_COPY,
   EXPRESS_PROMO_CONTENT,
   HOME_FAQS,
-  HOSTING_OFFER_COPY,
-  HOSTING_RENEWAL_COPY,
   PRICING_TIERS,
   WEBSITE_DELIVERY_TIMELINE_COPY,
 } from '@/lib/site-data'
@@ -83,7 +81,7 @@ export function PricingSections() {
             <span key={item}><b>0{index + 1}</b>{item}</span>
           ))}
         </div>
-        <p className="hosting-plan-note">{HOSTING_OFFER_COPY} {HOSTING_RENEWAL_COPY} Website Care plans start from R450/month and include updates and support after launch. <Link href="/website-hosting-south-africa">See hosting and care details.</Link></p>
+        <p className="hosting-plan-note">Website Care plans start at R450/month and cover maintenance updates and support after launch. <Link href="/website-hosting-south-africa">See hosting and care details.</Link></p>
       </section>
 
       <section className="statement section-light" id="express">
@@ -132,7 +130,7 @@ export function ClientWorkSection() {
   return (
     <section className="client-portfolio dark-section">
       <div className="portfolio-head">
-        <div><div className="section-kicker">[ CLIENT WORK ]</div><h2>BUILT FOR REAL<br /><em>BUSINESSES.</em></h2></div>
+        <div><div className="section-kicker">[ CLIENT WORK ]</div><h2>OUR WORK AND<br /><em>CLIENT PROJECTS.</em></h2></div>
         <Link className="text-link light-link" href="/#contact">START A PROJECT <ArrowUpRight size={15} /></Link>
       </div>
       <p className="client-portfolio-intro">Our portfolio includes client projects and NMAS Innovations, SihleB’s parent company and technology partner. Concept work is labelled separately.</p>
@@ -147,18 +145,18 @@ export function AboutSections() {
       <section className="statement section-light">
         <div className="section-kicker">[ ABOUT SIHLEB ]</div>
         <div className="statement-layout">
-          <h2>A CLEAR WEBSITE<br /><em>THAT DOES ITS JOB.</em></h2>
+          <h2>ABOUT<br /><em>SIHLEB.</em></h2>
           <div>
-            <p className="large-copy">A website should explain your services, make key details easy to find and give visitors a clear way to contact you.</p>
-            <p className="muted-copy">We provide planning, design, development, <Link href="/seo-web-design">technical SEO</Link>, <Link href="/website-hosting-south-africa">hosting</Link> and <Link href="/website-maintenance">ongoing support</Link>. You deal with one team throughout the project.</p>
-            <p className="statement-support">CLEAR SERVICE INFORMATION · TECHNICAL SEO · SUPPORT AFTER LAUNCH</p>
+            <p className="large-copy">SihleB Digital Studio is the web design and development division of NMAS INNOVATIONS (Pty) Ltd.</p>
+            <p className="muted-copy">We design and build business websites, online stores and web applications. Our services also include <Link href="/seo-web-design">technical SEO</Link>, <Link href="/website-hosting-south-africa">managed hosting</Link> and <Link href="/website-maintenance">website maintenance</Link>.</p>
+            <p className="statement-support">SERVING SOUTH AFRICA AND THE SADC REGION REMOTELY</p>
           </div>
         </div>
         <div className="blue-dash" />
       </section>
 
       <section className="credibility section-light">
-        <div><div className="section-kicker">[ BUILT FOR ]</div><h2>WEBSITES FOR<br /><em>SOUTH AFRICAN BUSINESSES.</em></h2></div>
+        <div><div className="section-kicker">[ BUILT FOR ]</div><h2>BUSINESSES WE<br /><em>WORK WITH.</em></h2></div>
         <div className="credibility-copy">
           <p className="large-copy">We work with businesses that need a clear website to explain their services and give customers a straightforward way to enquire.</p>
           <div className="audience-list">
@@ -176,17 +174,17 @@ export function AboutSections() {
         </div>
         <div className="why-copy">
           <div className="section-kicker">[ WHY SIHLEB ]</div>
-          <h2>ONE TEAM.<br /><em>FROM DESIGN<br />TO SUPPORT.</em></h2>
-          <p className="large-copy">We handle your website design, development and hosting together, so you have one team to contact when you need help.</p>
-          <p className="why-detail">DESIGN <span>→</span> BUILD <span>→</span> HOST <span>→</span> SUPPORT<br /><strong>ONE TEAM. ONE POINT OF CONTACT.</strong></p>
+          <h2>HOW WE<br /><em>WORK.</em></h2>
+          <p className="large-copy">We discuss your requirements, agree the pages and functionality, then design and build the website. You review the design before development continues.</p>
+          <p className="why-detail">DISCUSS SCOPE <span>→</span> DESIGN <span>→</span> DEVELOP <span>→</span> TEST AND LAUNCH<br /><strong>YOU WORK DIRECTLY WITH OUR TEAM.</strong></p>
           <Link className="text-link dark-link" href="/about">MEET SIHLEB <ArrowUpRight size={15} /></Link>
         </div>
       </section>
 
       <section className="performance section-white">
         <div className="section-heading">
-          <div><div className="section-kicker">[ THE SIHLEB STANDARD ]</div><h2>THE DETAILS<br /><em>THAT MATTER.</em></h2></div>
-          <p>We plan for clear information, mobile layouts, search basics, security and support after launch.</p>
+          <div><div className="section-kicker">[ WEBSITE DELIVERY ]</div><h2>WEBSITE DESIGN<br /><em>AND SUPPORT.</em></h2></div>
+          <p>Our work covers website design and development, technical SEO, security, hosting and support after launch.</p>
         </div>
         <div className="performance-grid">
           {[
@@ -208,10 +206,10 @@ export function AboutSections() {
         <div className="about-mark"><Image src="/removebg.png" alt="SihleB brand mark" width={320} height={320} loading="lazy" /></div>
         <div>
           <div className="section-kicker">[ ABOUT SIHLEB ]</div>
-          <h2>DESIGN.<br />BUILD.<br /><em>HOST.</em></h2>
-          <p className="large-copy">SihleB Digital Studio is a South African web design and development studio. We also provide hosting and support for businesses after launch.</p>
-          <p className="large-copy">We work directly with clients from the first discussion through design, development, launch and ongoing website care.</p>
-          <Link className="text-link dark-link" href="/#contact">MORE ABOUT SIHLEB <ArrowUpRight size={15} /></Link>
+          <h2>SUPPORT<br /><em>AFTER LAUNCH.</em></h2>
+          <p className="large-copy">After launch, we can continue to manage hosting, SSL and daily backups, and help with maintenance and technical support.</p>
+          <p className="large-copy">Managed hosting is included for the first 12 months with eligible website packages. You can move your website to another provider at any time.</p>
+          <Link className="text-link dark-link" href="/website-hosting-south-africa">HOSTING AND MAINTENANCE DETAILS <ArrowUpRight size={15} /></Link>
         </div>
       </section>
     </>

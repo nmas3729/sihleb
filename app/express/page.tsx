@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
+import { Schema } from '@/components/Schema'
 import { Footer } from '@/components/home/Footer'
 import { Header } from '@/components/home/Header'
 import { ExpressEnquiryForm } from '@/components/home/ExpressEnquiryForm'
@@ -9,13 +10,18 @@ import {
   EXPRESS_PAYMENT_OPTIONS,
   EXPRESS_YEAR_2_COPY,
 } from '@/lib/site-data'
-import { expressPageMetadata } from '@/lib/seo'
+import { expressPageMetadata, serviceSchema } from '@/lib/seo'
 
 export const metadata: Metadata = expressPageMetadata
 
 export default function ExpressPage() {
   return (
     <main id="top" tabIndex={-1} className="landing-page express-page">
+      <Schema data={serviceSchema({
+        name: 'SihleB Express one-page website',
+        description: EXPRESS_CONTENT.description,
+        path: '/express',
+      })} />
       <Header contactHref="#express-intake" workHref="/work" />
 
       <section className="landing-hero express-hero">

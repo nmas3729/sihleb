@@ -7,7 +7,6 @@ import { Header } from '@/components/home/Header'
 import { AboutSections, ClientWorkSection, ConceptWorkSection, PricingSections } from '@/components/home/SeparatedPageSections'
 import {
   ESSENTIAL_PRICE,
-  HOSTING_MONTHLY_PRICE,
   HOSTING_OFFER_COPY,
   HOSTING_RENEWAL_COPY,
   WEBSITE_DELIVERY_TIMELINE_COPY,
@@ -17,9 +16,9 @@ import { breadcrumbSchema, organizationSchema, serviceSchema, siteName, siteUrl 
 const pages = {
   'web-design-south-africa': {
     title: 'Web Design South Africa | SihleB',
-    description: 'Web design for South African businesses. Eligible website projects can be ready within 7–14 days once scope, payment and content are confirmed.',
+    description: 'Web design for South African businesses. Eligible websites can be completed within 7–14 days after scope, initial payment and content are confirmed.',
     eyebrow: 'WEB DESIGN / SOUTH AFRICA',
-    heading: 'Websites that explain your services and make contact straightforward.',
+    heading: 'Web design for South African businesses.',
     intro: 'We plan and build websites that present your business clearly and give customers an obvious way to enquire. Hosting and support are available after launch.',
     deliveryNote: WEBSITE_DELIVERY_TIMELINE_COPY,
     points: ['Clear service information and page structure', 'Responsive, maintainable development', 'Technical SEO foundations', 'Hosting and support after launch'],
@@ -27,7 +26,7 @@ const pages = {
   },
   'web-design-johannesburg': {
     title: 'Web Design Johannesburg | SihleB',
-    description: 'Web design for Johannesburg businesses. Eligible website projects can be ready within 7–14 days once scope, payment and content are confirmed.',
+    description: 'Web design for Johannesburg businesses. Eligible websites can be completed within 7–14 days after scope, initial payment and content are confirmed.',
     eyebrow: 'WEB DESIGN / JOHANNESBURG',
     heading: 'Website design for Johannesburg businesses.',
     intro: 'We work with Johannesburg and Gauteng businesses to replace outdated or unclear websites with useful service information, clear navigation and a straightforward enquiry process. One team handles planning, design, development, hosting and support.',
@@ -58,8 +57,18 @@ const pages = {
     description: `${HOSTING_OFFER_COPY} ${HOSTING_RENEWAL_COPY}`,
     eyebrow: 'HOSTING / SOUTH AFRICA',
     heading: 'Website hosting, security and support.',
-    intro: `We look after website hosting, SSL, daily backups and support. ${HOSTING_OFFER_COPY} ${HOSTING_RENEWAL_COPY}`,
-    points: ['Hosting', 'SSL included', 'Daily backups', 'Active security', 'Human support', 'Domain setup and management', 'Business email setup', 'Maintenance and content updates', 'SEO and technical improvements'],
+    intro: 'We provide managed website hosting, SSL, daily backups and technical support after launch.',
+    points: [
+      '12 months of managed hosting with eligible website packages',
+      'R149.99 per month after the included period',
+      'SSL certificate and daily backups',
+      'Technical support after launch',
+      'Three business email accounts for the first 12 months',
+      'Email renewal at R900 per year',
+      'Free first-year .co.za domain registration',
+      'Domain renewal paid by the client',
+      'No hosting lock-in; move to another provider at any time',
+    ],
     related: ['website-maintenance', 'pricing', 'web-design-south-africa'],
   },
   'website-maintenance': {
@@ -100,16 +109,16 @@ const pages = {
   },
   pricing: {
     title: 'Website Design Pricing South Africa | SihleB',
-    description: `Website design pricing in South Africa starts from ${ESSENTIAL_PRICE.label}. Most eligible business websites are ready in 7–14 days; timing depends on scope and readiness.`,
+    description: `Website design starts at ${ESSENTIAL_PRICE.label}. Eligible websites can be completed within 7–14 days after scope, initial payment and required content are confirmed. Larger projects may take longer.`,
     eyebrow: 'PRICING / SOUTH AFRICA',
     heading: 'Website pricing based on the work required.',
     intro: `Studio packages start from ${ESSENTIAL_PRICE.label} for a focused business website. Larger websites, e-commerce, integrations and project-specific planning are quoted according to scope.`,
-    points: [`Essential from ${ESSENTIAL_PRICE.label}`, 'Launch from R13,700', 'Growth from R18,500', 'Signature from R32,000+', `Hosting at ${HOSTING_MONTHLY_PRICE} after the free 12 months`],
+    points: [`Essential from ${ESSENTIAL_PRICE.label}`, 'Launch from R13,700', 'Growth from R18,500', 'Signature from R32,000+'],
     related: ['web-design-south-africa', 'website-maintenance', 'web-development-johannesburg'],
   },
   work: {
     title: 'SihleB Website Design Work | South Africa',
-    description: 'Explore how SihleB approaches website strategy, visual direction, development, launch, hosting and ongoing support for South African businesses.',
+    description: 'View selected websites developed by SihleB for South African businesses, including work for its parent company, NMAS Innovations.',
     eyebrow: 'SELECTED WORK / SIHLEB',
     heading: 'Selected SihleB projects.',
     intro: 'Our portfolio includes client projects and work for NMAS Innovations, SihleB’s parent company and technology partner. Concept work is labelled separately.',
@@ -118,11 +127,11 @@ const pages = {
   },
   about: {
     title: 'About SihleB | Web Design and Hosting South Africa',
-    description: 'Meet SihleB, the web design and hosting division of NMAS INNOVATIONS (Pty) Ltd.',
+    description: 'SihleB Digital Studio is the web design and development division of NMAS INNOVATIONS (Pty) Ltd, serving South Africa and the SADC region.',
     eyebrow: 'ABOUT / SIHLEB',
-    heading: 'Web design, development and support from one team.',
-    intro: 'SihleB is the web design and hosting division of NMAS INNOVATIONS (Pty) Ltd. You deal directly with the team from planning through design, development, launch and ongoing support.',
-    points: ['Direct communication', 'Custom website design', 'Dependable technology', 'One point of contact after launch'],
+    heading: 'About SihleB Digital Studio.',
+    intro: 'SihleB Digital Studio is the web design and development division of NMAS INNOVATIONS (Pty) Ltd. We design and build business websites, online stores and web applications, and provide technical SEO, hosting and support. We work remotely with clients across South Africa and the SADC region.',
+    points: ['Discuss requirements and agree the project scope', 'Design and develop websites and web applications', 'Set up hosting and technical SEO', 'Provide maintenance and support after launch'],
     related: ['web-design-south-africa', 'pricing', 'website-maintenance'],
   },
   'concept-work': {

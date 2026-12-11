@@ -4,6 +4,7 @@ import {
   getTrustedClientIp,
   type EnquiryProtection,
 } from './rate-limit.ts'
+import { leadStore, type LeadStore } from './lead-store.ts'
 
 export type EmailPayload = Parameters<Resend['emails']['send']>[0]
 export type EmailSendResult = Awaited<ReturnType<Resend['emails']['send']>>
@@ -11,12 +12,14 @@ export type EmailSendResult = Awaited<ReturnType<Resend['emails']['send']>>
 export type EnquiryDependencies = {
   getClientIp(request: Request): string | null
   protection: EnquiryProtection
+  leadStore: LeadStore
   sendEmail(apiKey: string, payload: EmailPayload, idempotencyKey: string): Promise<EmailSendResult>
 }
 
 export const defaultEnquiryDependencies: EnquiryDependencies = {
   getClientIp: getTrustedClientIp,
   protection: enquiryProtection,
+  leadStore,
   async sendEmail(apiKey, payload, idempotencyKey) {
     return new Resend(apiKey).emails.send(payload, { idempotencyKey })
   },

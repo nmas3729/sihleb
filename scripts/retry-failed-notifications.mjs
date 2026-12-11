@@ -1,0 +1,73 @@
+import { Resend } from 'resend'
+import { leadStore } from '../lib/lead-store.ts'
+import { isValidResendSender } from '../lib/enquiry-services.ts'
+
+const destination = 'hello@sihleb.co.za'
+
+function escapeHtml(value) {
+  return value.replace(/[&<>\"']/g, character => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  })[character] || character)
+}
+
+async function main() {
+  const apiKey = process.env.RESEND_API_KEY?.trim()
+  const from = process.env.RESEND_FROM_EMAIL?.trim()
+  if (!apiKey || !from || !isValidResendSender(from)) {
+    throw new Error('Resend is not configured')
+  }
+
+  const ids = await leadStore.listIds()
+  const leads = (await Promise.all(ids.map(id => leadStore.get(id)))).filter(
+    lead => lead?.status === 'notify_failed',
+  )
+  const resend = new Resend(apiKey)
+  let retried = 0
+  let failed = 0
+
+  for (const lead of leads) {
+    const isAudit = lead.submissionType === 'audit'
+    const payload = isAudit
+      ? {
+          from,
+          to: destination,
+          replyTo: lead.email,
+          subject: `Retry: Website audit — ${lead.auditUrl || lead.id}`,
+          html: `<p><strong>Website:</strong> ${escapeHtml(lead.auditUrl || 'Not provided')}</p><p><strong>Scores:</strong> ${escapeHtml(lead.auditScores ? JSON.stringify(lead.auditScores) : 'Report pending')}</p>`,
+          text: `SIHLEB\nRETRY: WEBSITE AUDIT\n\nWebsite: ${lead.auditUrl || 'Not provided'}\nVisitor email: ${lead.email}\nScores: ${lead.auditScores ? JSON.stringify(lead.auditScores) : 'Report pending'}`,
+        }
+      : {
+          from,
+          to: destination,
+          replyTo: lead.email,
+          subject: `Retry: Project enquiry — ${(lead.name || lead.id).slice(0, 120)}`,
+          html: `<p><strong>Name:</strong> ${escapeHtml(lead.name)}</p><p><strong>Email:</strong> ${escapeHtml(lead.email)}</p><p><strong>Service:</strong> ${escapeHtml(lead.service)}</p><p><strong>Message:</strong><br />${escapeHtml(lead.message).replace(/\n/g, '<br />')}</p>`,
+          text: `SIHLEB\nRETRY: PROJECT ENQUIRY\n\nName: ${lead.name}\nEmail: ${lead.email}\nPhone: ${lead.phone || 'Not provided'}\nService: ${lead.service}\nWebsite: ${lead.website || 'Not provided'}\nBudget/package: ${lead.budget || lead.package || 'Not provided'}\n\nMessage:\n${lead.message}`,
+        }
+    const result = await resend.emails.send(payload, {
+      idempotencyKey: `sihleb-lead-${lead.id}-retry`,
+    })
+
+    if (result.error) {
+      failed += 1
+      continue
+    }
+
+    await leadStore.updateStatus(lead.id, 'notified')
+    retried += 1
+  }
+
+  console.log(`Retry complete: ${retried} notified, ${failed} failed`)
+}
+
+main().catch(error => {
+  console.error(JSON.stringify({
+    event: 'lead_notification_retry_failed',
+    error: error instanceof Error ? error.name : 'UnknownError',
+  }))
+  process.exitCode = 1
+})

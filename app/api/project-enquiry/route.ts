@@ -5,6 +5,7 @@ import {
   type EnquiryDependencies,
   type EmailPayload,
 } from '../../../lib/enquiry-services.ts'
+import type { LeadRecord } from '../../../lib/lead-store.ts'
 import { readJsonRequestBody } from '../../../lib/request-body.ts'
 import {
   EXPRESS_LAYOUT_OPTIONS,
@@ -12,6 +13,7 @@ import {
   EXPRESS_SERVICE_LABEL,
   EXPRESS_SUBMISSION_TYPE,
   PROJECT_BUDGET_OPTIONS,
+  whatsappUrl,
 } from '../../../lib/site-data.ts'
 
 const destination = 'hello@sihleb.co.za'
@@ -143,8 +145,15 @@ function logProviderFailure(
   }))
 }
 
-function providerFailureStatus(error: unknown) {
-  return typeof asRecord(error).statusCode === 'number' ? 502 : 503
+function logLeadStoreFailure(error: unknown) {
+  const source = asRecord(error)
+  console.error(JSON.stringify({
+    event: 'project_enquiry_lead_store_failed',
+    error: {
+      name: typeof source.name === 'string' ? source.name : 'UnknownError',
+      code: typeof source.code === 'string' ? source.code : undefined,
+    },
+  }))
 }
 
 function enquiryEmail(enquiry: Enquiry) {
@@ -308,6 +317,27 @@ export function createPostHandler(dependencies: EnquiryDependencies = defaultEnq
       return Response.json({ error: 'service_unavailable' }, { status: 503 })
     }
 
+    const lead: LeadRecord = {
+      id: enquiry.requestId,
+      createdAt: new Date().toISOString(),
+      submissionType: isExpress ? 'express' : 'standard',
+      name: enquiry.name,
+      email: enquiry.email,
+      ...(enquiry.phone ? { phone: enquiry.phone } : {}),
+      service: enquiry.service,
+      message: enquiry.message,
+      ...(enquiry.currentWebsite ? { website: enquiry.currentWebsite } : {}),
+      ...(enquiry.budget ? { budget: enquiry.budget } : {}),
+      ...(isExpress && enquiry.paymentOption ? { package: expressPaymentLabels.get(enquiry.paymentOption) ?? enquiry.paymentOption } : {}),
+      status: 'received',
+    }
+
+    try {
+      await dependencies.leadStore.save(lead)
+    } catch (error) {
+      logLeadStoreFailure(error)
+    }
+
     let delivery
     try {
       delivery = await dependencies.sendEmail(
@@ -318,21 +348,45 @@ export function createPostHandler(dependencies: EnquiryDependencies = defaultEnq
     } catch (error) {
       logProviderFailure('resend_project_enquiry_failed', error, enquiry, apiKey)
       try {
-        await dependencies.protection.releaseRequestId('project', enquiry.requestId, claimToken)
-      } catch {
-        console.error(JSON.stringify({ event: 'project_enquiry_idempotency_release_failed' }))
+        await dependencies.leadStore.updateStatus(enquiry.requestId, 'notify_failed')
+      } catch (storeError) {
+        logLeadStoreFailure(storeError)
       }
-      return Response.json({ error: 'email_failed' }, { status: providerFailureStatus(error) })
-    }
-
-    if (delivery.error) {
-      logProviderFailure('resend_project_enquiry_failed', delivery.error, enquiry, apiKey, delivery.headers)
       try {
         await dependencies.protection.releaseRequestId('project', enquiry.requestId, claimToken)
       } catch {
         console.error(JSON.stringify({ event: 'project_enquiry_idempotency_release_failed' }))
       }
-      return Response.json({ error: 'email_failed' }, { status: providerFailureStatus(delivery.error) })
+      return Response.json({
+        ok: true,
+        status: 'enquiry_received_notification_failed',
+        whatsappUrl,
+      })
+    }
+
+    if (delivery.error) {
+      logProviderFailure('resend_project_enquiry_failed', delivery.error, enquiry, apiKey, delivery.headers)
+      try {
+        await dependencies.leadStore.updateStatus(enquiry.requestId, 'notify_failed')
+      } catch (storeError) {
+        logLeadStoreFailure(storeError)
+      }
+      try {
+        await dependencies.protection.releaseRequestId('project', enquiry.requestId, claimToken)
+      } catch {
+        console.error(JSON.stringify({ event: 'project_enquiry_idempotency_release_failed' }))
+      }
+      return Response.json({
+        ok: true,
+        status: 'enquiry_received_notification_failed',
+        whatsappUrl,
+      })
+    }
+
+    try {
+      await dependencies.leadStore.updateStatus(enquiry.requestId, 'notified')
+    } catch (storeError) {
+      logLeadStoreFailure(storeError)
     }
 
     try {

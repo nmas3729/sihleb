@@ -3,7 +3,7 @@ import { isIP } from 'node:net'
 import { Ratelimit } from '@upstash/ratelimit'
 import { Redis } from '@upstash/redis'
 
-export type EnquiryScope = 'project'
+export type EnquiryScope = 'project' | 'audit'
 
 export type RateLimitResult = {
   limited: boolean
@@ -42,7 +42,7 @@ end
 return redis.call('DEL', KEYS[1])
 `
 
-function getRedis() {
+export function getEnquiryRedis() {
   if (redis) return redis
 
   const url = process.env.UPSTASH_REDIS_REST_URL?.trim()
@@ -66,8 +66,10 @@ function getRateLimiter(scope: EnquiryScope) {
   if (existing) return existing
 
   const limiter = new Ratelimit({
-    redis: getRedis(),
-    limiter: Ratelimit.slidingWindow(5, '10 m'),
+    redis: getEnquiryRedis(),
+    limiter: scope === 'audit'
+      ? Ratelimit.slidingWindow(3, '1 h')
+      : Ratelimit.slidingWindow(5, '10 m'),
     prefix: `sihleb:${scope}:rate`,
   })
 
@@ -94,7 +96,7 @@ export const enquiryProtection: EnquiryProtection = {
   async claimRequestId(scope, requestId) {
     const requestHash = createHash('sha256').update(requestId).digest('hex')
     const claimToken = randomUUID()
-    const result = await getRedis().set(
+    const result = await getEnquiryRedis().set(
       `sihleb:${scope}:request:${requestHash}`,
       claimToken,
       { nx: true, ex: requestClaimTtlSeconds },
@@ -103,7 +105,7 @@ export const enquiryProtection: EnquiryProtection = {
   },
   async completeRequestId(scope, requestId, claimToken) {
     const requestHash = createHash('sha256').update(requestId).digest('hex')
-    const result = await getRedis()
+    const result = await getEnquiryRedis()
       .createScript<number>(completeRequestScript)
       .exec(
         [`sihleb:${scope}:request:${requestHash}`],
@@ -113,7 +115,7 @@ export const enquiryProtection: EnquiryProtection = {
   },
   async releaseRequestId(scope, requestId, claimToken) {
     const requestHash = createHash('sha256').update(requestId).digest('hex')
-    await getRedis()
+    await getEnquiryRedis()
       .createScript<number>(releaseRequestScript)
       .exec([`sihleb:${scope}:request:${requestHash}`], [claimToken])
   },

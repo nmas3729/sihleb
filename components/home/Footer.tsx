@@ -9,7 +9,7 @@ export function Footer() {
       <div className="footer-grid">
         <div className="footer-studio">
           <p className="footer-wordmark">SIHLEB DIGITAL STUDIO</p>
-          <p>Custom websites, managed hosting &amp; ongoing support for South African businesses.</p>
+          <p>Website design, development, hosting and support for South African businesses.</p>
           <p className="footer-division">SihleB Digital Studio, a division of {BUSINESS.legalName} (Reg. No. {BUSINESS.registrationNumber})</p>
           <span className="footer-availability"><i /> AVAILABLE FOR NEW PROJECTS</span>
         </div>
@@ -26,8 +26,8 @@ export function Footer() {
           <h2>Resources &amp; Support</h2>
           <nav aria-label="Resources and support">
             <Link href="/insights">Insights</Link>
-            <Link href="/website-hosting-south-africa">Ongoing Support</Link>
-            <Link href="/custom-software-south-africa">Engineering</Link>
+            <Link href="/website-hosting-south-africa">Website hosting and care</Link>
+            <Link href="/custom-software-south-africa">Custom Software</Link>
             <Link href="/concept-work">Concept Work</Link>
             <Link href="/pricing#faq">FAQ</Link>
           </nav>
@@ -35,7 +35,12 @@ export function Footer() {
         <div className="footer-column footer-contact">
           <h2>Direct Contact &amp; Coverage</h2>
           <ProtectedEmailLink variant="inline" />
-          <WhatsAppLink ariaLabel="Chat with SihleB on WhatsApp">WHATSAPP</WhatsAppLink>
+          <WhatsAppLink
+            className="footer-whatsapp-button"
+            ariaLabel="Chat with SihleB on WhatsApp"
+          >
+            WHATSAPP
+          </WhatsAppLink>
           <p>Johannesburg &amp; Cape Town · Serving South Africa &amp; SADC remotely</p>
         </div>
       </div>

@@ -151,8 +151,8 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
       <footer className="landing-footer insight-article-footer">
         <div>
           <div className="section-kicker">[ PLAN YOUR NEXT STEP ]</div>
-          <h2>Ready to make the website work harder?</h2>
-          <p>Explore the available starting points or tell us what you are building.</p>
+          <h2>Planning a website?</h2>
+          <p>Compare the website packages or tell us what you need from your site.</p>
         </div>
         <div className="landing-actions">
           <Link href="/pricing" className="button button-blue">VIEW WEBSITE PRICING</Link>

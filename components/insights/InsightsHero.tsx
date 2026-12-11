@@ -14,8 +14,8 @@ export function InsightsHero({ featuredInsight }: { featuredInsight?: Insight })
             <h1>INSIGHTS<span>.</span></h1>
           </div>
           <p>
-            Clear thinking on websites, search and digital decisions — for South African
-            businesses building what comes next.
+            Articles on website design, SEO, pricing and website care for South African
+            businesses.
           </p>
         </div>
 

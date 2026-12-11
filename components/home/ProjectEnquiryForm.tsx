@@ -3,10 +3,11 @@
 import { FormEvent, useEffect, useRef, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { trackEvent } from '@/lib/analytics'
-import { PROJECT_BUDGET_OPTIONS, WEBSITE_DELIVERY_TIMELINE_COPY } from '@/lib/site-data'
+import { PROJECT_BUDGET_OPTIONS } from '@/lib/site-data'
 import { ProtectedEmailLink } from '@/components/ProtectedEmailLink'
+import { WhatsAppLink } from '@/components/home/Header'
 
-const defaultService = 'Not sure yet — I’d like some guidance.'
+const defaultService = 'Not sure yet — I’d like guidance.'
 const services = [
   'Web Design',
   'Web Development',
@@ -100,15 +101,21 @@ export function ProjectEnquiryForm() {
       </div>
       <div className="hero-actions">
         <button className="button button-blue" type="submit" disabled={status === 'sending'}>
-          {status === 'sending' ? 'SENDING…' : 'REQUEST A QUOTE'} <ArrowUpRight size={16} />
+          {status === 'sending' ? 'SENDING…' : 'GET YOUR WEBSITE'} <ArrowUpRight size={16} />
         </button>
         <ProtectedEmailLink variant="contact" />
+        <WhatsAppLink
+          className="button whatsapp-button"
+          ariaLabel="Chat with SihleB on WhatsApp"
+        >
+          CHAT ON WHATSAPP
+        </WhatsAppLink>
       </div>
-      <p className="form-timeline-note">{WEBSITE_DELIVERY_TIMELINE_COPY}</p>
+      <p className="form-timeline-note">Eligible websites can be completed within 7–14 days, subject to project scope, payment and content readiness.</p>
       {status === 'success' && (
         <div className="form-status form-status-success" role="status" aria-live="polite">
           <strong>ENQUIRY SENT.</strong>
-          <span>Thanks — we&apos;ve received your enquiry. We&apos;ll review your details and get back to you within one business day.</span>
+          <span>Thanks — we&apos;ve received your enquiry. We&apos;ll review your requirements and respond within one business day.</span>
         </div>
       )}
       {status === 'error' && (

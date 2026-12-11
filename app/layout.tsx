@@ -5,24 +5,24 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'Web Design South Africa | SihleB Digital Studio',
-  description: 'Web design and support for South African businesses. Eligible website projects can be ready in 7–14 days after scope, payment, and required content are confirmed.',
+  description: 'Web design, development and support for South African businesses. Eligible projects can be ready within 7–14 days after scope, payment and content are confirmed.',
   metadataBase: new URL('https://sihleb.co.za'),
   alternates: { canonical: 'https://sihleb.co.za' },
   keywords: ['web design South Africa', 'website design', 'web development', 'e-commerce websites', 'website hosting', 'website maintenance', 'website support'],
   openGraph: {
     title: 'Web Design South Africa | SihleB Digital Studio',
-    description: 'Web design, development, SEO foundations, hosting and support for South African businesses. Eligible website projects may be ready within 7–14 days.',
+    description: 'Web design, development, SEO foundations, hosting and support for South African businesses. Eligible projects may be ready within 7–14 days.',
     type: 'website',
     url: 'https://sihleb.co.za',
     siteName: 'SihleB Digital Studio',
     locale: 'en_ZA',
-    images: [{ url: 'https://sihleb.co.za/SihleB-Logo.jpeg', alt: 'SihleB Digital Studio' }],
+    images: [{ url: 'https://sihleb.co.za/sihleb-navbar-logo.png', alt: 'SihleB Digital Studio' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Web Design South Africa | SihleB Digital Studio',
-    description: 'Web design, development, SEO foundations, hosting and support for South African businesses. Eligible website projects may be ready within 7–14 days.',
-    images: ['https://sihleb.co.za/SihleB-Logo.jpeg'],
+    description: 'Web design, development, SEO foundations, hosting and support for South African businesses. Eligible projects may be ready within 7–14 days.',
+    images: ['https://sihleb.co.za/sihleb-navbar-logo.png'],
   },
   publisher: 'NMAS INNOVATIONS (Pty) Ltd',
   other: {

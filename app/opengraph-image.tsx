@@ -27,7 +27,7 @@ export default function OpenGraphImage() {
           WEB DESIGN + HOSTING
         </div>
         <div style={{ display: 'flex', color: '#b9c6d8', fontSize: 28 }}>
-          Thoughtful websites, dependable technology and ongoing support.
+          Website design, development and support for South African businesses.
         </div>
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', color: '#858a91', fontSize: 18, letterSpacing: 3 }}>

@@ -12,8 +12,8 @@ export function InsightsPreviewSection() {
       <div className="insights-container">
         <div className="insights-listing-heading">
           <div>
-            <div className="section-kicker">[ INSIGHTS / PRACTICAL GUIDANCE ]</div>
-            <h2 id="homepage-insights-title">LATEST INSIGHTS</h2>
+            <div className="section-kicker">[ INSIGHTS & RESOURCES ]</div>
+            <h2 id="homepage-insights-title">USEFUL INFORMATION FOR<br />BUSINESS OWNERS.</h2>
           </div>
           <Link className="button button-outline" href="/insights">
             ALL INSIGHTS <ArrowUpRight size={15} />

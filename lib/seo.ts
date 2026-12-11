@@ -3,7 +3,7 @@ import { ESSENTIAL_PRICE, EXPRESS_CONTENT } from './site-data'
 
 export const siteUrl = 'https://sihleb.co.za'
 export const siteName = 'SihleB Digital Studio'
-export const logoUrl = `${siteUrl}/SihleB-Logo.jpeg`
+export const logoUrl = `${siteUrl}/sihleb-navbar-logo.png`
 
 export const expressPageMetadata: Metadata = {
   title: EXPRESS_CONTENT.title,

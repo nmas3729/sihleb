@@ -3,12 +3,12 @@ import { ArrowUpRight, ChevronDown } from 'lucide-react'
 import { HOME_FAQS, HOSTING_OFFER_COPY, HOSTING_RENEWAL_COPY, PRICING_PAYMENT_NOTE, SIGN_UP_BONUS_COPY } from '@/lib/site-data'
 
 const audiences = [
-  'Professional services',
-  'Hospitality',
+  'Professional service providers',
+  'Hospitality businesses',
   'Creative businesses',
-  'Growing companies',
-  'Founders',
-  'Established brands',
+  'Growing businesses',
+  'Entrepreneurs and founders',
+  'Established businesses',
 ] as const
 
 export function AudienceSection() {
@@ -16,17 +16,17 @@ export function AudienceSection() {
     <section className="credibility section-light" aria-labelledby="built-for-heading">
       <div>
         <div className="section-kicker">[ BUILT FOR ]</div>
-        <h2 id="built-for-heading">BUSINESSES<br /><em>THAT MEAN BUSINESS.</em></h2>
+        <h2 id="built-for-heading">A WEBSITE THAT EXPLAINS<br /><em>YOUR BUSINESS.</em></h2>
       </div>
       <div className="credibility-copy">
-        <p className="large-copy">We work with South African businesses that have something worth saying and want their online presence to reflect it.</p>
+        <p className="large-copy">We work with business owners who need a professional website to explain their services, answer common questions and make it easy for customers to get in touch.</p>
         <div className="audience-list">
           {audiences.map(audience => <span key={audience}>{audience}</span>)}
         </div>
       </div>
       <div className="proof-note">
-        <span>REMOTE DELIVERY</span>
-        <strong>Remote delivery across South Africa and SADC, with direct communication and a single point of contact.</strong>
+        <span>WORKING ACROSS SOUTH AFRICA</span>
+        <strong>We work remotely with clients throughout South Africa and the SADC region. You’ll deal directly with our team throughout your project.</strong>
       </div>
     </section>
   )
@@ -37,8 +37,8 @@ export function HostingValueSection() {
     <section className="hosting-value section-light" aria-labelledby="hosting-value-heading">
       <div className="hosting-value-copy">
         <div className="section-kicker">[ HOSTING + SUPPORT ]</div>
-        <h2 id="hosting-value-heading">YOUR WEBSITE.<br /><em>LOOKED AFTER.</em></h2>
-        <p>Launch day is only the beginning. We keep the practical parts handled so your website stays secure, available and useful.</p>
+        <h2 id="hosting-value-heading">WE ALSO LOOK AFTER YOUR WEBSITE<br /><em>AFTER LAUNCH.</em></h2>
+        <p>A website needs attention even after it goes live. We provide managed hosting and ongoing technical support to help keep your website running properly.</p>
       </div>
       <div className="hosting-value-details">
         <dl className="hosting-value-grid">

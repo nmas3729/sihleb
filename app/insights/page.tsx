@@ -18,11 +18,11 @@ import { breadcrumbSchema, siteUrl } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: 'Insights on Web Design, SEO and Digital Strategy | SihleB',
-  description: 'Practical insights on web design, search visibility, conversion and website care for South African businesses.',
+  description: 'Guides on web design, search visibility, website pricing and website care for South African businesses.',
   alternates: { canonical: '/insights' },
   openGraph: {
     title: 'Insights on Web Design, SEO and Digital Strategy | SihleB',
-    description: 'Practical insights on web design, search visibility, conversion and website care for South African businesses.',
+    description: 'Guides on web design, search visibility, website pricing and website care for South African businesses.',
     type: 'website',
     url: `${siteUrl}/insights`,
     siteName: 'SihleB Digital Studio',
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Insights on Web Design, SEO and Digital Strategy | SihleB',
-    description: 'Practical insights on web design, search visibility, conversion and website care for South African businesses.',
+    description: 'Guides on web design, search visibility, website pricing and website care for South African businesses.',
     images: [`${siteUrl}/opengraph-image`],
   },
 }

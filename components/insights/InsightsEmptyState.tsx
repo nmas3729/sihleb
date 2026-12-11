@@ -10,19 +10,19 @@ export function InsightsEmptyState({ hasFilters, hasFeaturedInsight }: InsightsE
   if (hasFeaturedInsight && !hasFilters) {
     return (
       <div className="insights-empty-state" role="status">
-        <h3>More ideas are on the way.</h3>
-        <p>The latest insight is featured above. More articles will appear here as they are published.</p>
+        <h3>More articles coming soon.</h3>
+        <p>The latest article is featured above. New articles will be listed here when published.</p>
       </div>
     )
   }
 
   return (
     <div className="insights-empty-state" role="status">
-      <h3>{hasFilters ? 'No matching insights.' : 'No insights published yet.'}</h3>
+      <h3>{hasFilters ? 'No articles match those filters.' : 'No articles published yet.'}</h3>
       <p>
         {hasFilters
-          ? 'Try another search or clear the filters to see all published articles.'
-          : 'Practical guidance and fresh perspectives will be published here.'}
+          ? 'Try another search or clear the filters to view all published articles.'
+          : 'Published articles will appear here.'}
       </p>
       {hasFilters && (
         <Link className="insights-empty-link" href="/insights">

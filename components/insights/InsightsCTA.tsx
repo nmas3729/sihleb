@@ -6,9 +6,9 @@ export function InsightsCTA() {
     <footer className="insights-cta dark-section">
       <div className="insights-container insights-cta-inner">
         <div>
-          <div className="section-kicker">[ READY WHEN YOU ARE ]</div>
-          <h2>Make your next move<br /><em>with clarity.</em></h2>
-          <p>Tell us what your business needs from its website. We’ll help you plan a practical next step.</p>
+          <div className="section-kicker">[ DISCUSS YOUR WEBSITE ]</div>
+          <h2>Planning a<br /><em>new website?</em></h2>
+          <p>Tell us what you need, when you plan to launch and what you have ready. We’ll discuss a suitable scope and quote.</p>
         </div>
         <Link className="button button-blue" href="/#contact">
           START A PROJECT <ArrowUpRight size={15} aria-hidden="true" />

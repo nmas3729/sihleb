@@ -31,12 +31,12 @@ export const WEBSITE_PAGE_LIMITS = {
 } as const
 
 export const CUSTOM_BUILD_PRICING_COPY =
-  'Every studio package is designed from scratch — no third-party themes.'
+  'Our studio websites are designed and built for the agreed scope. We do not use third-party themes.'
 
-export const VAT_STATUS_COPY = 'Not VAT registered — no VAT added.'
+export const VAT_STATUS_COPY = 'SihleB is not VAT registered, so VAT is not added.'
 
 export const WEBSITE_DELIVERY_TIMELINE_COPY =
-  'Most eligible business websites are ready within 7–14 days. The delivery window starts once the agreed scope and initial payment are confirmed, with required content ready. Timely, consolidated feedback helps keep it on track. Larger projects, custom integrations, or scope changes may take longer.'
+  'Most eligible business websites can be ready within 7–14 days. The timeline starts once the scope and initial payment are confirmed and the required content is ready. Feedback and approvals need to arrive on time. Larger projects, custom integrations and scope changes may take longer.'
 
 export const EXPRESS_MAILBOX_YEAR_2_RENEWAL_PRICE = 'TO_BE_CONFIRMED'
 export const EXPRESS_SUBMISSION_TYPE = 'express'
@@ -45,11 +45,11 @@ export const EXPRESS_TEASER_LINK_COPY = 'Explore SihleB Express.'
 export const EXPRESS_PRICING_LINK_COPY = 'EXPLORE THE OFFER'
 export const EXPRESS_PROMO_CONTENT = {
   eyebrow: '[ SIHLEB EXPRESS / SMALL BUSINESS WEBSITE OFFER ]',
-  heading: ['GET YOUR BUSINESS', 'ONLINE.'],
-  intro: 'A professional online presence, made simpler.',
-  description: 'Quality business websites for small businesses looking for a straightforward, affordable way to establish themselves online.',
-  support: 'Designed for simplicity. Built for your business.',
-  scopeSummary: 'Predefined website structure, standard business functionality and a defined project scope. Customisation is limited; each website is professionally reviewed before launch.',
+  heading: ['A ONE-PAGE WEBSITE', 'WITH CLEAR SCOPE.'],
+  intro: 'A fixed-scope website for businesses that need one page to explain their services and how to get in touch.',
+  description: 'SihleB Express suits businesses that need a single page with standard features and do not require extra pages or custom components.',
+  support: 'One page. A fixed layout. Your supplied content and branding.',
+  scopeSummary: 'One page using a predefined SihleB layout and standard business features. We personalise the supplied branding and content, then review the site before launch. Extra pages and custom components are outside the offer.',
 } as const
 
 export const EXPRESS_PAYMENT_OPTIONS = [
@@ -77,20 +77,20 @@ export const EXPRESS_LAYOUT_OPTIONS = [
 
 export const EXPRESS_CONTENT = {
   title: 'SihleB Express | One-Page Website South Africa',
-  description: 'A focused one-page scrolling website on an in-house SihleB layout, with transparent scope, pricing, and managed hosting for South African businesses.',
+  description: 'A one-page website on an in-house SihleB layout, with clear scope, fixed pricing and managed hosting for South African businesses.',
   eyebrow: '[ SIHLEB EXPRESS / ONE-PAGE WEBSITE ]',
-  heading: ['A clear first step', 'for your business.'],
-  intro: 'A focused, one-page scrolling website for businesses that need a professional online presence with a defined scope and straightforward setup.',
-  template: 'Express uses an in-house SihleB template, written by SihleB—not a third-party theme. It is a separate, tightly scoped offer; SihleB studio packages remain designed from scratch for each project.',
+  heading: ['A ONE-PAGE WEBSITE', 'WITH CLEAR SCOPE.'],
+  intro: 'A fixed-scope, one-page website for businesses that need to explain their services and give customers clear contact details.',
+  template: 'SihleB Express uses an in-house layout, not a third-party theme. The section order, grid and navigation stay fixed while we apply your logo, colours, typography and supplied content. The full studio packages are designed and built for each project.',
   personalizationEyebrow: '[ A DEFINED LAYOUT / YOUR BRAND ]',
-  personalizationHeading: ['PERSONALIZED', 'WHERE IT COUNTS.'],
-  personalizedHeading: 'What we personalize',
+  personalizationHeading: ['PERSONALISED', 'FOR YOUR BUSINESS.'],
+  personalizedHeading: 'What we personalise',
   personalized: ['Your logo', 'Colours', 'Typography pairing', 'Copy you provide', 'Photos you provide', 'WhatsApp + direct email links'],
   fixedHeading: 'What stays fixed',
-  fixed: ['Section order', 'Grid', 'Navigation pattern', 'One page only—no extra pages', 'No custom components'],
+  fixed: ['Section order', 'Grid', 'Navigation pattern', 'One page only, with no extra pages', 'No custom components'],
   pricingHeading: 'Straightforward pricing.',
   pricingEyebrow: '[ SIHLEB EXPRESS / WEBSITE INVESTMENT ]',
-  pricingIntro: 'Both options cover the same fixed one-page scope. Choose the payment arrangement that suits you.',
+  pricingIntro: 'Both options include the same fixed one-page scope. Choose between the once-off payment and the 12-month plan.',
   vatNote: VAT_STATUS_COPY,
   includedHeading: 'Included in the build',
   includedEyebrow: '[ CLEAR SCOPE ]',
@@ -112,14 +112,14 @@ export const EXPRESS_CONTENT = {
     'Discovery calls',
   ],
   guardrailsHeading: 'How the plan works',
-  startClock: 'The 5–7 business day delivery window starts when Month 1 (R450) or the full R4,200 is paid and your final text, logo, and contact details are ready.',
+  startClock: 'The 5–7 business day delivery window starts when Month 1 (R450) or the full R4,200 is paid and your final text, logo and contact details are ready.',
   automatedBilling: 'Automated billing applies to the monthly plan only; there is no manual EFT chasing.',
   handover: 'Full handover and zero-lock-in migration become available after 12 paid months, or earlier with early settlement.',
   nonPayment: 'If a payment is missed, the site pauses after a 7-day reminder.',
   yearTwoHeading: 'Year 2 / Month 13',
   intakeEyebrow: '[ READY TO GET STARTED? ]',
-  intakeHeading: ['YOUR ONE-PAGE', 'WEBSITE STARTS HERE.'],
-  intakeIntro: 'Choose your layout and confirm your launch details are ready.',
+  intakeHeading: ['REQUEST A SIHLEB', 'EXPRESS WEBSITE.'],
+  intakeIntro: 'Choose a layout and confirm your final text, logo and contact details are ready.',
   readinessLabel: 'I confirm my final text, logo, and contact details are ready.',
   responseExpectation: 'We respond within 1 business day. WhatsApp is fastest.',
   backToStudio: 'Explore full studio pricing',
@@ -149,7 +149,7 @@ export const PRICING_TIERS = [
     price: ESSENTIAL_PRICE.label,
     pageLimit: WEBSITE_PAGE_LIMITS.essential,
     deliverables: [
-      'Bespoke design from scratch (no templates)',
+      'Custom design for the agreed scope',
       'Mobile-ready layout',
       'WhatsApp + direct email links',
       'Custom API contact form available as an optional add-on',
@@ -182,7 +182,7 @@ export const PRICING_TIERS = [
     price: 'R32,000+',
     pageLimit: WEBSITE_PAGE_LIMITS.signature,
     deliverables: [
-      'Bespoke UX strategy',
+      'Project-specific UX planning',
       'Custom design system',
       'E-commerce or third-party API integrations',
       'Priority technical support',
@@ -191,31 +191,31 @@ export const PRICING_TIERS = [
 ] as const
 
 export const SIGN_UP_BONUS_COPY =
-  'Every new website build includes 12 months of managed hosting + a free .co.za domain registration (first 12 months) + 3 business email accounts for 12 months when you sign up. The free first-year domain registration covers .co.za only; other extensions (such as .com or regional SADC TLDs) are quoted at registrar cost. After the first 12 months, hosting renews at R149.99/month, business email accounts renew at R900/year, and annual .co.za domain renewal is covered by the client at standard registrar rates (or migrate anytime with zero lock-in).'
+  'Every new website package includes 12 months of managed hosting, one free .co.za domain registration for the first year and three business email accounts for 12 months. The domain offer applies only to .co.za registrations. Other extensions, including .com and regional SADC domains, are quoted at registrar cost. After the first year, hosting renews at R149.99 per month, business email accounts renew at R900 per year and the client pays the applicable annual domain renewal fee. You can move the website to another provider at any time.'
 
 export const PRICING_PAYMENT_NOTE =
-  "Quotes are billed in ZAR. South African clients can pay via EFT, Ozow, or Payfast. Clients elsewhere in SADC can pay by international Visa or Mastercard via Payfast, or by bank transfer (SWIFT), with any bank or FX charges covered on the sender's side."
+  'Quotes are issued in South African rand (ZAR). South African clients can pay by EFT, Ozow or PayFast. Clients elsewhere in the SADC region can pay with an international Visa or Mastercard through PayFast, or by SWIFT transfer. Bank transfer and currency conversion charges are for the sender.'
 
 export const HOME_FAQS = [
   {
     question: 'How long does it take to build a website?',
-    answer: 'Most eligible business websites are ready within 7–14 days once the agreed scope, initial payment, and required content are confirmed. We confirm the delivery window for your project; larger sites and custom integrations may take longer.',
+    answer: 'Most eligible business websites can be ready within 7–14 days once the scope, initial payment and required content are confirmed. We confirm the delivery window for each project. Larger websites and custom integrations may take longer.',
   },
   {
     question: 'Can my website really be ready in 7–14 days?',
-    answer: 'Yes, when the agreed scope is eligible and you can provide the required copy, images, access, and consolidated feedback promptly. Larger projects, custom integrations, or late scope changes need more time.',
+    answer: 'Yes, if the project qualifies and you provide the required copy, images and access on time. Feedback and approvals should also be consolidated. Larger projects, custom integrations and late changes need more time.',
   },
   {
     question: 'What do I need to provide before development starts?',
-    answer: 'Prepare your final service information and copy, logo and approved images, contact details, and any account access needed for the agreed scope. We will confirm the exact checklist and feedback dates before work starts.',
+    answer: 'Prepare final service information, logo and approved images, contact details and any account access needed for the agreed scope. We will confirm the exact requirements before work starts.',
   },
   {
     question: 'How much does a professional website cost?',
-    answer: `Projects start from ${ESSENTIAL_PRICE.label} for a focused business website. Larger websites, ecommerce, integrations and strategy are quoted according to scope.`,
+    answer: `Projects start from ${ESSENTIAL_PRICE.label} for a focused business website. Larger websites, e-commerce, integrations and strategy are quoted according to scope.`,
   },
   {
     question: 'Is website hosting included?',
-    answer: 'Every studio website package includes 12 months of managed hosting. After that, hosting renews at R149.99/month. You can host elsewhere or migrate with zero lock-in.',
+    answer: 'Every new studio website package includes 12 months of managed hosting. After that, hosting renews at R149.99 per month. You can move the website to another hosting provider at any time.',
   },
   {
     question: 'Will my website work on mobile phones?',
@@ -223,7 +223,7 @@ export const HOME_FAQS = [
   },
   {
     question: 'Will my website be optimised for Google?',
-    answer: 'Every build includes technical SEO foundations such as clear page structure and search metadata. Ongoing search growth depends on useful content, authority, and continued optimisation; no ranking position is guaranteed.',
+    answer: 'Every build includes technical SEO foundations such as clear page structure and search metadata. Ongoing SEO depends on useful content, relevant search activity and continued optimisation. No particular ranking position is guaranteed.',
   },
   {
     question: 'Can I request changes after launch?',
@@ -235,7 +235,7 @@ export const HOME_FAQS = [
   },
   {
     question: 'Do you provide ongoing website maintenance?',
-    answer: 'Yes. Hosting and Website Care options are available for updates, maintenance, and practical support after launch.',
+    answer: 'Yes. We offer hosting, maintenance and Website Care plans for updates and support after launch.',
   },
   {
     question: 'Do you provide copywriting?',
@@ -259,7 +259,8 @@ export const EXPRESS_YEAR_2_COPY =
   `From month 13, hosting is ${HOSTING_MONTHLY_PRICE}; one business mailbox renews at ${EXPRESS_MAILBOX_YEAR_2_RENEWAL_PRICE === 'TO_BE_CONFIRMED' ? 'a price to be confirmed' : EXPRESS_MAILBOX_YEAR_2_RENEWAL_PRICE}; the client covers annual .co.za renewal at standard registrar rates.`
 
 export const WHATSAPP_NUMBER = '27714664935'
-export const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}`
+export const WHATSAPP_PREFILL_MESSAGE = "Hi SihleB, I'd like to enquire about your website design services."
+export const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_PREFILL_MESSAGE)}`
 
 export const DOMAIN_RENEWAL_NOTE =
   'Domain renewal fees vary by registrar and change over time. We confirm the current price with you before any renewal is processed.'

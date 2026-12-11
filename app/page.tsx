@@ -21,53 +21,53 @@ import { faqPageSchema, organizationSchema, serviceSchema, websiteSchema } from 
 const services = [
   {
     number: '01',
-    title: 'Website design, redesigns & landing pages',
-    description: 'For South African businesses launching, refreshing, or promoting a service. Clarify what you offer and give the right visitors a clear next step.',
+    title: 'Website Design & Redesign',
+    description: 'Need a new website or want to replace an outdated one? We design websites that present your business properly and help visitors understand what you offer.',
     href: '/web-design-south-africa',
-    action: 'Explore web design',
+    action: 'View website design',
   },
   {
     number: '02',
     title: 'Web Development',
-    description: 'For teams that need reliable functionality, forms, or integrations. Maintainable development keeps the website useful beyond launch.',
+    description: 'For businesses that need more than a standard website. We develop custom functionality, enquiry forms and integrations to suit your requirements.',
     href: '/web-development-johannesburg',
-    action: 'Explore development',
+    action: 'View web development',
   },
   {
     number: '03',
     title: 'E-commerce websites',
-    description: 'For retailers ready to make product discovery and purchase easier, with a store structured around their products and customer journey.',
+    description: 'Looking to sell online? We build online stores that make it easier for customers to browse products, place orders and complete their purchases.',
     href: '/ecommerce-website-design-south-africa',
-    action: 'Explore e-commerce',
+    action: 'View e-commerce',
   },
   {
     number: '04',
     title: 'Hosting, maintenance & business email',
-    description: 'For businesses that want hosting, security, backups, updates, and business email looked after in one place.',
+    description: 'We look after the technical side of your website, including hosting, security, backups, updates and business email.',
     href: '/website-hosting-south-africa',
-    action: 'Explore website care',
+    action: 'View website care',
   },
   {
     number: '05',
     title: 'SEO & website optimisation',
-    description: 'For businesses that need a stronger technical base for search. We build clear structure and SEO foundations; ongoing search growth is separate.',
+    description: 'We set up websites with search engines in mind. This includes page structure, metadata, technical SEO and other important foundations. Ongoing SEO campaigns can be arranged separately.',
     href: '/seo-web-design',
-    action: 'Explore SEO foundations',
+    action: 'View SEO services',
   },
   {
     number: '06',
     title: 'Custom software & web apps',
-    description: 'For businesses outgrowing spreadsheets or repetitive workflows. Practical applications and automation are scoped around how your team works.',
+    description: 'If your business relies on spreadsheets or repetitive manual tasks, we can help develop a suitable web-based solution. Each project is assessed according to your requirements.',
     href: '/custom-software-south-africa',
-    action: 'Explore custom software',
+    action: 'View custom development',
   },
 ]
 
 const process = [
-  { title: 'Discovery', description: 'We understand your business, audience, services, and website requirements.' },
-  { title: 'Design', description: 'We create a professional direction that reflects your brand and communicates your value.' },
-  { title: 'Development', description: 'We build, optimise, and test the agreed experience across desktop, tablet, and mobile.' },
-  { title: 'Launch', description: 'After final approval, we complete the technical checks and take your website live.' },
+  { title: 'Discovery', description: 'We discuss your business, what you offer, who your customers are and what you need your website to achieve.' },
+  { title: 'Design', description: 'We prepare the website design based on your requirements and branding. You’ll have an opportunity to review the direction before development continues.' },
+  { title: 'Development', description: 'We build the website, add the agreed functionality and test it across desktop, tablet and mobile devices.' },
+  { title: 'Launch', description: 'Once you’ve approved the completed website, we carry out the final checks and publish it online.' },
 ]
 
 export default function Page() {
@@ -95,12 +95,12 @@ export default function Page() {
           </div>
           <h1 className="hero-title">Websites That Make Your Business <span>Impossible to Ignore.</span></h1>
           <div className="hero-rule"><i /><i /><i /></div>
-          <p className="hero-lede">Professional websites for South African businesses — designed to build trust, attract customers, and turn visitors into enquiries.</p>
+          <p className="hero-lede">We design and build websites for South African businesses. Whether you’re starting out, updating an existing website or need something more specialised, we’ll help you get it done.</p>
           <aside className="hero-delivery" aria-label="Website delivery timeframe">
             <strong>7–14</strong>
             <div>
-              <span>DAY DELIVERY FOR ELIGIBLE WEBSITES</span>
-              <p>The clock starts once scope, initial payment, and content are confirmed. Timely feedback keeps it on track; larger projects and custom integrations may take longer.</p>
+              <span>day delivery for eligible websites.</span>
+              <p>The timeline starts once the project scope, initial payment and required content are confirmed. Larger projects and custom integrations may take longer.</p>
             </div>
           </aside>
           <div className="hero-actions">
@@ -120,8 +120,8 @@ export default function Page() {
 
       <section id="services" className="services section-light">
         <div className="section-heading">
-          <div><div className="section-kicker">[ WHAT WE DO ]</div><h2>THE RIGHT THINGS.<br /><em>DONE WELL.</em></h2></div>
-          <p>Strategy, design, development, search foundations and ongoing care — scoped to your goals and delivered by one team.</p>
+          <div><div className="section-kicker">[ WHAT WE DO ]</div><h2>DESIGN, DEVELOPMENT<br /><em>AND WEBSITE CARE.</em></h2></div>
+          <p>We design and build websites, set up technical SEO foundations, and provide hosting and support after launch.</p>
         </div>
         <div className="service-cards">
           {services.map(service => (
@@ -143,7 +143,7 @@ export default function Page() {
           <div><div className="section-kicker">[ CLIENT WORK ]</div><h2>BUILT FOR REAL<br /><em>BUSINESSES.</em></h2></div>
           <Link className="text-link light-link" href="/work">MORE ABOUT OUR WORK <ArrowUpRight size={15} /></Link>
         </div>
-        <p className="client-portfolio-intro">Selected client projects alongside our parent company and technology partner, NMAS Innovations. Concept work is labelled separately.</p>
+        <p className="client-portfolio-intro">Here are some of the projects we&apos;ve worked on, including selected work completed alongside our parent company and technology partner, NMAS Innovations. Concept projects are identified separately.</p>
         <ClientProjectList variant="rows" />
       </section>
 
@@ -151,9 +151,9 @@ export default function Page() {
         <div className="google-reviews-heading">
           <div>
             <div className="section-kicker">[ GOOGLE REVIEWS ]</div>
-            <h2 id="google-reviews-heading">TRUST BUILT THROUGH GOOD WORK.</h2>
+            <h2 id="google-reviews-heading">WHAT OUR CLIENTS SAY.</h2>
           </div>
-          <p>Good relationships. Practical solutions. Feedback from people who have experienced working with SihleB.</p>
+          <p>We value the relationships we build with our clients. Here&apos;s some feedback from people who have worked with us.</p>
         </div>
         <div className="google-review-list">
           <article className="google-review">
@@ -198,7 +198,7 @@ export default function Page() {
 
       <section id="pricing-preview" className="pricing-preview section-light">
         <div className="section-heading">
-          <div><div className="section-kicker">[ WEBSITE INVESTMENT ]</div><h2>BUILT FOR<br /><em>WHAT&apos;S NEXT.</em></h2></div>
+          <div><div className="section-kicker">[ WEBSITE INVESTMENT ]</div><h2>WEBSITE PACKAGES<br /><em>AND PRICING.</em></h2></div>
           <div className="pricing-intro-copy">
             <p>{CUSTOM_BUILD_PRICING_COPY}</p>
             <p className="delivery-timeline-note">{WEBSITE_DELIVERY_TIMELINE_COPY}</p>
@@ -219,7 +219,7 @@ export default function Page() {
           ))}
         </div>
         <PricingSignUpBonus />
-        <p className="express-teaser">Final quotes depend on content readiness, custom functionality (such as bookings, e-commerce, or API integrations), and design complexity.</p>
+        <p className="express-teaser">Your final quote depends on the agreed scope, content readiness, custom functionality (such as bookings, e-commerce or API integrations) and design complexity.</p>
         <p className="express-teaser"><Link href="/express">{EXPRESS_TEASER_LINK_COPY}</Link></p>
         <Link className="button button-blue" href="/pricing">See full pricing <ArrowUpRight size={15} /></Link>
       </section>
@@ -229,8 +229,8 @@ export default function Page() {
       <section className="process process-short section-white">
         <div className="section-kicker">[ HOW IT WORKS ]</div>
         <div className="process-intro">
-          <h2>FROM “WE SHOULD”<br /><em>TO “WE’RE LIVE.”</em></h2>
-          <p className="large-copy">No drawn-out process. No mystery. Just good work, in a straight line.</p>
+          <h2>FROM PLANNING<br /><em>TO LAUNCH.</em></h2>
+          <p className="large-copy">A clear process keeps the project moving from the first discussion to launch.</p>
         </div>
         <div className="process-list">
           {process.map((step, index) => (
@@ -246,9 +246,9 @@ export default function Page() {
 
       <section id="contact" className="final-cta dark-section">
         <div className="cta-lines" />
-        <div className="section-kicker">[ LET’S MAKE SOMETHING GOOD ]</div>
-        <h2>READY FOR A<br /><em>BETTER WEBSITE?</em></h2>
-        <p>Tell us what your website needs to do, when you want to launch, and what you have ready. We’ll recommend the right next step.</p>
+        <div className="section-kicker">[ TELL US ABOUT YOUR WEBSITE ]</div>
+        <h2>NEED A NEW WEBSITE?<br /><em>LET’S TALK.</em></h2>
+        <p>Tell us a little about your business and what you need. We’ll review your requirements and get back to you with the next steps.</p>
         <ProjectEnquiryForm />
       </section>
 

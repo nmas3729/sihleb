@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { trackEvent } from '@/lib/analytics'
 import { whatsappUrl } from '@/lib/site-data'
+import { WhatsAppIcon } from '@/components/home/Header'
 
 export function MobileStickyContactBar() {
   const [hidden, setHidden] = useState(false)
@@ -56,6 +57,7 @@ export function MobileStickyContactBar() {
         rel="noreferrer"
         onClick={() => trackEvent('whatsapp_click')}
       >
+        <WhatsAppIcon size={17} />
         WhatsApp
       </a>
     </nav>

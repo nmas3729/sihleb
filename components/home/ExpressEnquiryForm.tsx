@@ -1,6 +1,7 @@
 'use client'
 
 import { FormEvent, useState } from 'react'
+import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { ProtectedEmailLink } from '@/components/ProtectedEmailLink'
 import { WhatsAppLink } from '@/components/home/Header'
@@ -14,6 +15,7 @@ import {
 
 export function ExpressEnquiryForm() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
+  const [notificationFallbackUrl, setNotificationFallbackUrl] = useState<string | null>(null)
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -34,7 +36,13 @@ export function ExpressEnquiryForm() {
       })
 
       if (!response.ok) throw new Error('Express enquiry failed')
+      const result = await response.json() as { status?: string; whatsappUrl?: string }
       setStatus('success')
+      setNotificationFallbackUrl(
+        result.status === 'enquiry_received_notification_failed' && result.whatsappUrl
+          ? result.whatsappUrl
+          : null,
+      )
       form.reset()
     } catch {
       setStatus('error')
@@ -91,11 +99,17 @@ export function ExpressEnquiryForm() {
         </button>
         <WhatsAppLink ariaLabel={EXPRESS_CONTENT.whatsappLabel}>{EXPRESS_CONTENT.whatsappLabel}</WhatsAppLink>
       </div>
+      <p className="form-privacy-notice">
+        We use your details only to respond to your enquiry. Read our <Link href="/privacy-policy">privacy policy</Link>.
+      </p>
       <p className="express-response">{EXPRESS_CONTENT.responseExpectation} <WhatsAppLink ariaLabel={EXPRESS_CONTENT.messageOnWhatsApp}>{EXPRESS_CONTENT.messageOnWhatsApp}</WhatsAppLink>.</p>
       {status === 'success' && (
         <div className="form-status form-status-success" role="status" aria-live="polite">
           <strong>{EXPRESS_CONTENT.successTitle}</strong>
           <span>{EXPRESS_CONTENT.successMessage}</span>
+          {notificationFallbackUrl && (
+            <span>Our email service is unavailable right now. Please <a href={notificationFallbackUrl} target="_blank" rel="noopener noreferrer">contact us on WhatsApp</a> so we can respond.</span>
+          )}
         </div>
       )}
       {status === 'error' && (

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { headers } from 'next/headers'
-import Script from 'next/script'
+import { ConsentBanner } from '@/components/ConsentBanner'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -44,16 +44,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     <html lang="en-ZA" className="bg-[#f4f3ee]" suppressHydrationWarning>
       <body className="antialiased" suppressHydrationWarning>
         {children}
-        <Script
-          src="/analytics-init.js"
-          strategy="afterInteractive"
-          nonce={nonce}
-        />
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-6FX0L2L9GN"
-          strategy="afterInteractive"
-          nonce={nonce}
-        />
+        <ConsentBanner nonce={nonce} />
       </body>
     </html>
   )

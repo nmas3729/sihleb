@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ProtectedEmailLink } from '@/components/ProtectedEmailLink'
 import { WhatsAppLink } from '@/components/home/Header'
 import { BUSINESS, LEGAL_FOOTER_COPY } from '@/lib/site-data'
+import { CookieSettingsButton } from '@/components/ConsentBanner'
 
 export function Footer() {
   return (
@@ -30,6 +31,16 @@ export function Footer() {
             <Link href="/custom-software-south-africa">Custom Software</Link>
             <Link href="/concept-work">Concept Work</Link>
             <Link href="/pricing#faq">FAQ</Link>
+            <Link href="/free-website-audit">Free website check</Link>
+          </nav>
+        </div>
+        <div className="footer-column">
+          <h2>Legal</h2>
+          <nav aria-label="Legal">
+            <Link href="/privacy-policy">Privacy Policy</Link>
+            <Link href="/terms">Terms</Link>
+            <Link href="/cookie-policy">Cookie Policy</Link>
+            <CookieSettingsButton />
           </nav>
         </div>
         <div className="footer-column footer-contact">

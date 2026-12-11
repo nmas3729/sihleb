@@ -1,3 +1,5 @@
+import { hasAnalyticsConsent } from './analytics-consent'
+
 export type AnalyticsEventName =
   | 'enquiry_started'
   | 'enquiry_submitted'
@@ -9,6 +11,9 @@ export type AnalyticsEventName =
   | 'portfolio_project_view'
   | 'pricing_package_click'
   | 'hosting_click'
+  | 'audit_started'
+  | 'audit_completed'
+  | 'audit_failed'
 
 type AnalyticsWindow = Window & {
   dataLayer?: unknown[]
@@ -16,7 +21,7 @@ type AnalyticsWindow = Window & {
 }
 
 export function trackEvent(eventName: AnalyticsEventName, parameters?: Record<string, string>) {
-  if (typeof window === 'undefined') return
+  if (typeof window === 'undefined' || !hasAnalyticsConsent()) return
 
   const analyticsWindow = window as AnalyticsWindow
   analyticsWindow.dataLayer ??= []

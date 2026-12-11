@@ -1,6 +1,7 @@
 'use client'
 
 import { FormEvent, useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { trackEvent } from '@/lib/analytics'
 import { PROJECT_BUDGET_OPTIONS } from '@/lib/site-data'
@@ -23,6 +24,7 @@ const budgets = PROJECT_BUDGET_OPTIONS
 export function ProjectEnquiryForm() {
   const formRef = useRef<HTMLFormElement>(null)
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
+  const [notificationFallbackUrl, setNotificationFallbackUrl] = useState<string | null>(null)
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -55,7 +57,13 @@ export function ProjectEnquiryForm() {
       })
 
       if (!response.ok) throw new Error('Project enquiry failed')
+      const result = await response.json() as { status?: string; whatsappUrl?: string }
       setStatus('success')
+      setNotificationFallbackUrl(
+        result.status === 'enquiry_received_notification_failed' && result.whatsappUrl
+          ? result.whatsappUrl
+          : null,
+      )
       trackEvent('enquiry_submitted', { service_name: String(data.service || 'Not specified') })
       form.reset()
     } catch {
@@ -111,11 +119,17 @@ export function ProjectEnquiryForm() {
           CHAT ON WHATSAPP
         </WhatsAppLink>
       </div>
+      <p className="form-privacy-notice">
+        We use your details only to respond to your enquiry. Read our <Link href="/privacy-policy">privacy policy</Link>.
+      </p>
       <p className="form-timeline-note">Eligible websites can be completed within 7–14 days, subject to project scope, payment and content readiness.</p>
       {status === 'success' && (
         <div className="form-status form-status-success" role="status" aria-live="polite">
           <strong>ENQUIRY SENT.</strong>
           <span>Thanks — we&apos;ve received your enquiry. We&apos;ll review your requirements and respond within one business day.</span>
+          {notificationFallbackUrl && (
+            <span>Our email service is unavailable right now. Please <a href={notificationFallbackUrl} target="_blank" rel="noopener noreferrer">contact us on WhatsApp</a> so we can respond.</span>
+          )}
         </div>
       )}
       {status === 'error' && (

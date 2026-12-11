@@ -25,8 +25,8 @@ export function AudienceSection() {
         </div>
       </div>
       <div className="proof-note">
-        <span>WORKING ACROSS SOUTH AFRICA</span>
-        <strong>We work remotely with clients throughout South Africa and the SADC region. You’ll deal directly with our team throughout your project.</strong>
+        <span>BASED IN GAUTENG / WORKING NATIONWIDE</span>
+        <strong>We work remotely with businesses throughout South Africa. You’ll deal directly with our team throughout your project.</strong>
       </div>
     </section>
   )

@@ -26,6 +26,7 @@ test('Siko is publicly identified as a client without publishing its case study'
       name: 'Siko Mining Services',
       industry: 'Mining services',
       url: 'https://sikomining.co.za',
+      detail: 'Website introducing Siko Mining Services and its support for the junior mining sector.',
     },
   )
   assert.equal(getPublishedCaseStudyBySlug('siko-mining-services'), undefined)
@@ -36,6 +37,7 @@ test('NMAS is identified as the parent company and links to its official website
     name: 'NMAS Innovations',
     industry: 'Parent company / Technology partner',
     url: 'https://nmas.co.za',
+    detail: 'Website presenting the company’s ICT solutions and technology brands.',
   })
 })
 

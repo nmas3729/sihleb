@@ -299,6 +299,15 @@ export function createPostHandler(dependencies: EnquiryDependencies = defaultEnq
       text: `SIHLEB\nNEW PROJECT ENQUIRY\n\nCONTACT\nName: ${enquiry.name}\nBusiness: ${enquiry.business}\nEmail: ${enquiry.email}\nTelephone Number: ${enquiry.phone}\nCurrent website: ${enquiry.currentWebsite || 'Not provided'}\n\nPROJECT\nService: ${enquiry.service}\nSubmission type: ${isExpress ? EXPRESS_SERVICE_LABEL : 'Studio enquiry'}\nPayment option: ${expressPaymentLabels.get(enquiry.paymentOption) || enquiry.paymentOption || 'Not specified'}\nLayout: ${enquiry.layout || 'Not specified'}\nFinal details ready: ${enquiry.detailsReady === 'on' ? 'Yes' : 'No'}\nBudget: ${enquiry.budget}\nTimeframe: ${enquiry.timeframe || 'Not sure yet'}\n\nMessage:\n${enquiry.message || 'Express intake submission.'}\n\nSubmitted via: sihleb.co.za`,
     }
 
+    let claimToken: string | null
+    try {
+      claimToken = await dependencies.protection.claimRequestId('project', enquiry.requestId)
+      if (!claimToken) return Response.json({ error: 'duplicate_request' }, { status: 409 })
+    } catch {
+      console.error(JSON.stringify({ event: 'project_enquiry_idempotency_unavailable' }))
+      return Response.json({ error: 'service_unavailable' }, { status: 503 })
+    }
+
     let delivery
     try {
       delivery = await dependencies.sendEmail(
@@ -308,17 +317,34 @@ export function createPostHandler(dependencies: EnquiryDependencies = defaultEnq
       )
     } catch (error) {
       logProviderFailure('resend_project_enquiry_failed', error, enquiry, apiKey)
+      try {
+        await dependencies.protection.releaseRequestId('project', enquiry.requestId, claimToken)
+      } catch {
+        console.error(JSON.stringify({ event: 'project_enquiry_idempotency_release_failed' }))
+      }
       return Response.json({ error: 'email_failed' }, { status: providerFailureStatus(error) })
     }
 
     if (delivery.error) {
       logProviderFailure('resend_project_enquiry_failed', delivery.error, enquiry, apiKey, delivery.headers)
+      try {
+        await dependencies.protection.releaseRequestId('project', enquiry.requestId, claimToken)
+      } catch {
+        console.error(JSON.stringify({ event: 'project_enquiry_idempotency_release_failed' }))
+      }
       return Response.json({ error: 'email_failed' }, { status: providerFailureStatus(delivery.error) })
     }
 
     try {
-      const claimed = await dependencies.protection.claimRequestId('project', enquiry.requestId)
-      if (!claimed) return Response.json({ error: 'duplicate_request' }, { status: 409 })
+      const completed = await dependencies.protection.completeRequestId(
+        'project',
+        enquiry.requestId,
+        claimToken,
+      )
+      if (!completed) {
+        console.error(JSON.stringify({ event: 'project_enquiry_idempotency_claim_lost' }))
+        return Response.json({ error: 'service_unavailable' }, { status: 503 })
+      }
     } catch {
       console.error(JSON.stringify({ event: 'project_enquiry_idempotency_unavailable' }))
       return Response.json({ error: 'service_unavailable' }, { status: 503 })

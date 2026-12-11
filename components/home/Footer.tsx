@@ -41,7 +41,7 @@ export function Footer() {
           >
             WHATSAPP
           </WhatsAppLink>
-          <p>Johannesburg &amp; Cape Town · Serving South Africa &amp; SADC remotely</p>
+          <p>Based in Gauteng · Serving South Africa remotely</p>
         </div>
       </div>
       <div className="footer-bottom">

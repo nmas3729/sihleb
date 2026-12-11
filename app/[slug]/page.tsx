@@ -9,31 +9,12 @@ import {
   ESSENTIAL_PRICE,
   HOSTING_OFFER_COPY,
   HOSTING_RENEWAL_COPY,
-  WEBSITE_DELIVERY_TIMELINE_COPY,
 } from '@/lib/site-data'
 import { breadcrumbSchema, organizationSchema, serviceSchema, siteName, siteUrl } from '@/lib/seo'
+import { LocationLandingPage, getLocationPageMetadata } from '@/components/home/LocationLandingPage'
+import { getLocationPageSlugs, locationPages, type LocationSlug } from '@/lib/location-pages'
 
 const pages = {
-  'web-design-south-africa': {
-    title: 'Web Design South Africa | SihleB',
-    description: 'Web design for South African businesses. Eligible websites can be completed within 7–14 days after scope, initial payment and content are confirmed.',
-    eyebrow: 'WEB DESIGN / SOUTH AFRICA',
-    heading: 'Web design for South African businesses.',
-    intro: 'We plan and build websites that present your business clearly and give customers an obvious way to enquire. Hosting and support are available after launch.',
-    deliveryNote: WEBSITE_DELIVERY_TIMELINE_COPY,
-    points: ['Clear service information and page structure', 'Responsive, maintainable development', 'Technical SEO foundations', 'Hosting and support after launch'],
-    related: ['web-design-johannesburg', 'pricing', 'website-maintenance'],
-  },
-  'web-design-johannesburg': {
-    title: 'Web Design Johannesburg | SihleB',
-    description: 'Web design for Johannesburg businesses. Eligible websites can be completed within 7–14 days after scope, initial payment and content are confirmed.',
-    eyebrow: 'WEB DESIGN / JOHANNESBURG',
-    heading: 'Website design for Johannesburg businesses.',
-    intro: 'We work with Johannesburg and Gauteng businesses to replace outdated or unclear websites with useful service information, clear navigation and a straightforward enquiry process. One team handles planning, design, development, hosting and support.',
-    deliveryNote: WEBSITE_DELIVERY_TIMELINE_COPY,
-    points: ['Suitable for professional services and growing businesses', 'Layouts planned for mobile screens', 'Page structure for local search', 'One team from design to support'],
-    related: ['web-design-south-africa', 'web-design-johannesburg', 'pricing'],
-  },
   'web-development-johannesburg': {
     title: 'Web Development Johannesburg | SihleB',
     description: 'Maintainable web development for Johannesburg businesses that need working forms, integrations and custom website features.',
@@ -156,8 +137,6 @@ const pages = {
 
 type Slug = keyof typeof pages
 const contactServiceBySlug: Partial<Record<Slug, string>> = {
-  'web-design-south-africa': 'Web Design',
-  'web-design-johannesburg': 'Web Design',
   'web-development-johannesburg': 'Web Development',
   'ecommerce-website-design-south-africa': 'E-commerce',
   'website-hosting-south-africa': 'Hosting',
@@ -166,8 +145,6 @@ const contactServiceBySlug: Partial<Record<Slug, string>> = {
   'custom-software-south-africa': 'Custom software',
 }
 const serviceSlugs: Slug[] = [
-  'web-design-south-africa',
-  'web-design-johannesburg',
   'web-development-johannesburg',
   'ecommerce-website-design-south-africa',
   'website-hosting-south-africa',
@@ -177,11 +154,14 @@ const serviceSlugs: Slug[] = [
 ]
 
 export function generateStaticParams() {
-  return Object.keys(pages).map(slug => ({ slug }))
+  return [...Object.keys(pages), ...getLocationPageSlugs()].map(slug => ({ slug }))
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
+  const locationPage = locationPages[slug as LocationSlug]
+  if (locationPage) return getLocationPageMetadata(locationPage, slug as LocationSlug)
+
   const page = pages[slug as Slug]
   if (!page) return {}
 
@@ -212,6 +192,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function LandingPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
+  const locationPage = locationPages[slug as LocationSlug]
+  if (locationPage) {
+    return <LocationLandingPage slug={slug as LocationSlug} page={locationPage} />
+  }
+
   const page = pages[slug as Slug]
   if (!page) notFound()
   const serviceContext = contactServiceBySlug[slug as Slug]
@@ -228,8 +213,12 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
   return <main id="top" tabIndex={-1} className="landing-page dark-section">
     <Schema data={schema} />
     <Header contactHref={contactHref} workHref="/work" />
-    <section className="landing-hero"><div className="section-kicker">[ {page.eyebrow} ]</div><h1>{page.heading}</h1><p>{page.intro}</p>{'deliveryNote' in page && <aside className="delivery-note" aria-label="Website delivery timeframe"><strong>7–14 DAYS</strong><p>{page.deliveryNote}</p></aside>}<div className="landing-actions"><Link href={contactHref} className="button button-blue">{'ctaLabel' in page ? page.ctaLabel : 'GET YOUR WEBSITE'}</Link><Link href="/pricing" className="landing-text-link">VIEW PRICING</Link></div></section>
-    <section className="landing-content"><div className="section-kicker">[ WHAT THIS INCLUDES ]</div><div className="landing-points">{page.points.map((point, index) => <div key={point}><span>0{index + 1}</span><h2>{point}</h2></div>)}</div><div className="landing-related"><strong>Explore related pages</strong>{page.related.map(related => <Link key={related} href={`/${related}`}>{pages[related as Slug].title}</Link>)}</div></section>
+    <section className="landing-hero"><div className="section-kicker">[ {page.eyebrow} ]</div><h1>{page.heading}</h1><p>{page.intro}</p><div className="landing-actions"><Link href={contactHref} className="button button-blue">{'ctaLabel' in page ? page.ctaLabel : 'GET YOUR WEBSITE'}</Link><Link href="/pricing" className="landing-text-link">VIEW PRICING</Link></div></section>
+    <section className="landing-content"><div className="section-kicker">[ WHAT THIS INCLUDES ]</div><div className="landing-points">{page.points.map((point, index) => <div key={point}><span>0{index + 1}</span><h2>{point}</h2></div>)}</div><div className="landing-related"><strong>Explore related pages</strong>{page.related.map(related => {
+      const relatedPage = pages[related as Slug]
+      const relatedLocationPage = locationPages[related as LocationSlug]
+      return <Link key={related} href={`/${related}`}>{relatedPage?.title ?? relatedLocationPage?.title ?? related}</Link>
+    })}</div></section>
     {slug === 'pricing' && <PricingSections />}
     {slug === 'work' && <ClientWorkSection />}
     {slug === 'about' && <AboutSections />}

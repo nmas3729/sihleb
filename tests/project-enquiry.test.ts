@@ -34,7 +34,8 @@ function createTestHandler(options: {
   checkRateLimit?: EnquiryDependencies['protection']['checkRateLimit']
 } = {}) {
   const sentEmails: Array<{ payload: EmailPayload; idempotencyKey: string }> = []
-  const claims = new Set<string>()
+  const claims = new Map<string, string>()
+  let nextClaimToken = 0
   const dependencies: EnquiryDependencies = {
     getClientIp: () => '203.0.113.10',
     protection: {
@@ -46,9 +47,20 @@ function createTestHandler(options: {
       async claimRequestId(scope, requestId) {
         if (options.claimRequestId) return options.claimRequestId(scope, requestId)
         const key = `${scope}:${requestId}`
-        if (claims.has(key)) return false
-        claims.add(key)
+        if (claims.has(key)) return null
+        const token = `claim-${++nextClaimToken}`
+        claims.set(key, token)
+        return token
+      },
+      async completeRequestId(scope, requestId, claimToken) {
+        const key = `${scope}:${requestId}`
+        if (claims.get(key) !== claimToken) return false
+        claims.set(key, 'completed')
         return true
+      },
+      async releaseRequestId(scope, requestId, claimToken) {
+        const key = `${scope}:${requestId}`
+        if (claims.get(key) === claimToken) claims.delete(key)
       },
     },
     async sendEmail(apiKey, payload, idempotencyKey) {
@@ -168,6 +180,80 @@ test('project endpoint rejects rate-limited and duplicate submissions', async ()
     assert.equal(first.status, 200)
     assert.equal(second.status, 409)
     assert.equal((await second.json()).error, 'duplicate_request')
+  })
+})
+
+test('ambiguous Redis claim timeout fails closed and blocks the same ID until its lease expires', async () => {
+  await withResendConfiguration(async () => {
+    let redisAppliedClaim = false
+    const handler = createTestHandler({
+      async claimRequestId() {
+        if (!redisAppliedClaim) {
+          redisAppliedClaim = true
+          throw new Error('Redis timed out after applying the reservation')
+        }
+        return null
+      },
+    })
+
+    const timedOut = await handler.POST(createRequest(validProjectEnquiry))
+    const retried = await handler.POST(createRequest(validProjectEnquiry))
+
+    assert.equal(timedOut.status, 503)
+    assert.equal(retried.status, 409)
+    assert.equal(handler.sentEmails.length, 0)
+  })
+})
+
+test('failed internal delivery releases its claim so the same request can retry', async () => {
+  await withResendConfiguration(async () => {
+    let sendCount = 0
+    const handler = createTestHandler({
+      async sendEmail() {
+        sendCount += 1
+        if (sendCount === 1) throw new Error('temporary provider failure')
+        return { data: { id: 'test-email-id' }, error: null, headers: {} }
+      },
+    })
+
+    const failed = await handler.POST(createRequest(validProjectEnquiry))
+    const retried = await handler.POST(createRequest(validProjectEnquiry))
+
+    assert.equal(failed.status, 503)
+    assert.equal(retried.status, 200)
+    assert.equal(sendCount, 3)
+    assert.equal(handler.sentEmails[0].idempotencyKey, handler.sentEmails[1].idempotencyKey)
+  })
+})
+
+test('concurrent requests with the same request ID cannot both send the enquiry', async () => {
+  await withResendConfiguration(async () => {
+    let markDeliveryStarted!: () => void
+    let finishDelivery!: () => void
+    const deliveryStarted = new Promise<void>(resolve => { markDeliveryStarted = resolve })
+    const deliveryGate = new Promise<void>(resolve => { finishDelivery = resolve })
+    let sendCount = 0
+    const handler = createTestHandler({
+      async sendEmail() {
+        sendCount += 1
+        if (sendCount === 1) {
+          markDeliveryStarted()
+          await deliveryGate
+        }
+        return { data: { id: 'test-email-id' }, error: null, headers: {} }
+      },
+    })
+
+    const firstRequest = handler.POST(createRequest(validProjectEnquiry))
+    await deliveryStarted
+    const concurrentResponse = await handler.POST(createRequest(validProjectEnquiry))
+    finishDelivery()
+    const firstResponse = await firstRequest
+
+    assert.equal(concurrentResponse.status, 409)
+    assert.equal((await concurrentResponse.json()).error, 'duplicate_request')
+    assert.equal(firstResponse.status, 200)
+    assert.equal(sendCount, 2)
   })
 })
 

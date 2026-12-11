@@ -242,8 +242,8 @@ export const HOME_FAQS = [
     answer: 'We can help structure and refine your content. Full copywriting and photography can be added where needed and quoted as part of the project scope.',
   },
   {
-    question: 'Do you work outside Johannesburg and Cape Town?',
-    answer: 'Yes. We work remotely across South Africa and the wider SADC region, with direct communication and one point of contact from kickoff to launch.',
+    question: 'Do you work outside Gauteng?',
+    answer: 'Yes. Based in Gauteng, we work remotely with businesses throughout South Africa, with direct communication and one point of contact from kickoff to launch.',
   },
 ] as const
 

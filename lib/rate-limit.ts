@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { isIP } from 'node:net'
 import { Ratelimit } from '@upstash/ratelimit'
 import { Redis } from '@upstash/redis'
@@ -12,7 +12,9 @@ export type RateLimitResult = {
 
 export interface EnquiryProtection {
   checkRateLimit(scope: EnquiryScope, clientIp: string): Promise<RateLimitResult>
-  claimRequestId(scope: EnquiryScope, requestId: string): Promise<boolean>
+  claimRequestId(scope: EnquiryScope, requestId: string): Promise<string | null>
+  completeRequestId(scope: EnquiryScope, requestId: string, claimToken: string): Promise<boolean>
+  releaseRequestId(scope: EnquiryScope, requestId: string, claimToken: string): Promise<void>
 }
 
 export class EnquiryProtectionUnavailableError extends Error {
@@ -24,6 +26,21 @@ export class EnquiryProtectionUnavailableError extends Error {
 
 let redis: Redis | undefined
 const limiters = new Map<EnquiryScope, Ratelimit>()
+const requestClaimTtlSeconds = 10 * 60
+const requestCompletionTtlSeconds = 24 * 60 * 60
+const completeRequestScript = `
+if redis.call('GET', KEYS[1]) ~= ARGV[1] then
+  return 0
+end
+redis.call('SET', KEYS[1], 'completed', 'EX', ARGV[2])
+return 1
+`
+const releaseRequestScript = `
+if redis.call('GET', KEYS[1]) ~= ARGV[1] then
+  return 0
+end
+return redis.call('DEL', KEYS[1])
+`
 
 function getRedis() {
   if (redis) return redis
@@ -76,11 +93,28 @@ export const enquiryProtection: EnquiryProtection = {
   },
   async claimRequestId(scope, requestId) {
     const requestHash = createHash('sha256').update(requestId).digest('hex')
+    const claimToken = randomUUID()
     const result = await getRedis().set(
       `sihleb:${scope}:request:${requestHash}`,
-      '1',
-      { nx: true, ex: 60 * 60 * 24 },
+      claimToken,
+      { nx: true, ex: requestClaimTtlSeconds },
     )
-    return result === 'OK'
+    return result === 'OK' ? claimToken : null
+  },
+  async completeRequestId(scope, requestId, claimToken) {
+    const requestHash = createHash('sha256').update(requestId).digest('hex')
+    const result = await getRedis()
+      .createScript<number>(completeRequestScript)
+      .exec(
+        [`sihleb:${scope}:request:${requestHash}`],
+        [claimToken, String(requestCompletionTtlSeconds)],
+      )
+    return result === 1
+  },
+  async releaseRequestId(scope, requestId, claimToken) {
+    const requestHash = createHash('sha256').update(requestId).digest('hex')
+    await getRedis()
+      .createScript<number>(releaseRequestScript)
+      .exec([`sihleb:${scope}:request:${requestHash}`], [claimToken])
   },
 }

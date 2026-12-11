@@ -17,6 +17,7 @@ import {
   WEBSITE_DELIVERY_TIMELINE_COPY,
 } from '@/lib/site-data'
 import { faqPageSchema, organizationSchema, serviceSchema, websiteSchema } from '@/lib/seo'
+import { locationPages, type LocationSlug } from '@/lib/location-pages'
 
 const services = [
   {
@@ -63,6 +64,17 @@ const services = [
   },
 ]
 
+const serviceAreaGroups: { name: string; slugs: LocationSlug[] }[] = [
+  {
+    name: 'Gauteng metros',
+    slugs: ['web-design-ekurhuleni', 'web-design-johannesburg', 'web-design-pretoria'],
+  },
+  {
+    name: 'Other South African metros',
+    slugs: ['web-design-cape-town', 'web-design-durban', 'web-design-gqeberha', 'web-design-bloemfontein'],
+  },
+]
+
 const process = [
   { title: 'Discovery', description: 'We discuss your business, what you offer, who your customers are and what you need your website to achieve.' },
   { title: 'Design', description: 'We prepare the website design based on your requirements and branding. You’ll have an opportunity to review the direction before development continues.' },
@@ -94,8 +106,9 @@ export default function Page() {
             <span className="available"><i /> AVAILABLE FOR NEW PROJECTS</span>
           </div>
           <h1 className="hero-title">Professional websites for <span>South African businesses.</span></h1>
+          <p className="hero-positioning">Your Website Should Make You Money. Not Just Look Pretty.</p>
           <div className="hero-rule"><i /><i /><i /></div>
-          <p className="hero-lede">We design and build websites for South African businesses. Whether you’re starting out, updating an existing website or need something more specialised, we’ll help you get it done.</p>
+          <p className="hero-lede">Based in Gauteng, SihleB Digital Studio designs and builds custom websites, web applications and online stores for businesses across South Africa, with hosting and technical support available after launch.</p>
           <aside className="hero-delivery" aria-label="Website delivery timeframe">
             <strong>7–14</strong>
             <div>
@@ -135,6 +148,25 @@ export default function Page() {
               <ArrowUpRight className="service-card-arrow" size={18} aria-hidden="true" />
             </Link>
           ))}
+        </div>
+        <div className="service-area-links">
+          <div className="section-kicker">[ BASED IN GAUTENG / SERVING SOUTH AFRICA ]</div>
+          <p>We work remotely with businesses nationwide. Explore website design services for your area.</p>
+          <nav aria-label="Website design service areas">
+            {serviceAreaGroups.map(group => (
+              <div className="service-area-group" key={group.name}>
+                <h3>{group.name}</h3>
+                <ul>
+                  {group.slugs.map(slug => (
+                    <li key={slug}><Link href={`/${slug}`}>{locationPages[slug].location}</Link></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+          <Link className="service-area-national-link" href="/web-design-south-africa">
+            View web design across South Africa <ArrowUpRight size={14} aria-hidden="true" />
+          </Link>
         </div>
       </section>
 

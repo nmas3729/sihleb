@@ -50,17 +50,28 @@ export const organizationSchema = {
     'Johannesburg',
     'Ekurhuleni',
     'Benoni',
+    'Boksburg',
+    'Kempton Park',
+    'Germiston',
+    'Springs',
+    'Brakpan',
+    'Edenvale',
+    'Bedfordview',
     'Cape Town',
     'Pretoria',
     'Tshwane',
+    'Western Cape',
     'Durban',
     'eThekwini',
+    'KwaZulu-Natal',
     'Gqeberha',
     'Nelson Mandela Bay',
+    'Eastern Cape',
     'East London',
     'Buffalo City',
     'Bloemfontein',
     'Mangaung',
+    'Free State',
   ],
   contactPoint: {
     '@type': 'ContactPoint',
@@ -112,7 +123,17 @@ export function breadcrumbSchema(items: Array<{ name: string; path: string }>) {
   }
 }
 
-export function serviceSchema({ name, description, path }: { name: string; description: string; path: string }) {
+export function serviceSchema({
+  name,
+  description,
+  path,
+  areaServed,
+}: {
+  name: string
+  description: string
+  path: string
+  areaServed?: string | string[]
+}) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -121,6 +142,6 @@ export function serviceSchema({ name, description, path }: { name: string; descr
     description,
     url: `${siteUrl}${path}`,
     provider: { '@id': `${siteUrl}/#organization` },
-    areaServed: ['South Africa', 'Southern African Development Community (SADC)', 'Johannesburg', 'Gauteng'],
+    areaServed: areaServed ?? ['South Africa', 'Southern African Development Community (SADC)', 'Johannesburg', 'Gauteng'],
   }
 }

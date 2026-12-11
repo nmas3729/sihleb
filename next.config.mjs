@@ -4,9 +4,6 @@ import createMDX from '@next/mdx'
 const nextConfig = {
   pageExtensions: ['js', 'jsx', 'mdx', 'ts', 'tsx'],
   poweredByHeader: false,
-  images: {
-    unoptimized: true,
-  },
   outputFileTracingIncludes: {
     '/': ['./content/insights/**/*'],
     '/insights': ['./content/insights/**/*'],

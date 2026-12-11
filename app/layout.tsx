@@ -4,25 +4,25 @@ import Script from 'next/script'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'SihleB Digital Studio',
-  description: 'Professional website design and development in South Africa. We build custom business websites with hosting, technical SEO and ongoing support.',
+  title: 'Web Design South Africa | Custom Website Development – SihleB',
+  description: 'Professional website design, custom web development, hosting and maintenance for South African businesses. Based in Gauteng, serving clients nationwide.',
   metadataBase: new URL('https://sihleb.co.za'),
   alternates: { canonical: 'https://sihleb.co.za' },
   keywords: ['web design South Africa', 'website design', 'web development', 'e-commerce websites', 'website hosting', 'website maintenance', 'website support'],
   openGraph: {
-    title: 'SihleB Digital Studio',
-    description: 'Professional website design and development in South Africa. We build custom business websites with hosting, technical SEO and ongoing support.',
+    title: 'Web Design South Africa | Custom Website Development – SihleB',
+    description: 'Professional website design, custom web development, hosting and maintenance for South African businesses. Based in Gauteng, serving clients nationwide.',
     type: 'website',
     url: 'https://sihleb.co.za',
     siteName: 'SihleB Digital Studio',
     locale: 'en_ZA',
-    images: [{ url: 'https://sihleb.co.za/sihleb-navbar-logo.png', alt: 'SihleB Digital Studio' }],
+    images: [{ url: 'https://sihleb.co.za/opengraph-image', alt: 'SihleB Digital Studio' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SihleB Digital Studio',
-    description: 'Professional website design and development in South Africa. We build custom business websites with hosting, technical SEO and ongoing support.',
-    images: ['https://sihleb.co.za/sihleb-navbar-logo.png'],
+    title: 'Web Design South Africa | Custom Website Development – SihleB',
+    description: 'Professional website design, custom web development, hosting and maintenance for South African businesses. Based in Gauteng, serving clients nationwide.',
+    images: ['https://sihleb.co.za/opengraph-image'],
   },
   publisher: 'NMAS INNOVATIONS (Pty) Ltd',
   other: {

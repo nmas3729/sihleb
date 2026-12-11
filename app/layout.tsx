@@ -4,14 +4,14 @@ import Script from 'next/script'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Web Design South Africa | SihleB Digital Studio',
-  description: 'Web design, development and support for South African businesses. Eligible websites can be completed within 7–14 days after scope, initial payment and content are confirmed.',
+  title: 'SihleB Digital Studio',
+  description: 'Professional website design and development in South Africa. We build custom business websites with hosting, technical SEO and ongoing support.',
   metadataBase: new URL('https://sihleb.co.za'),
   alternates: { canonical: 'https://sihleb.co.za' },
   keywords: ['web design South Africa', 'website design', 'web development', 'e-commerce websites', 'website hosting', 'website maintenance', 'website support'],
   openGraph: {
-    title: 'Web Design South Africa | SihleB Digital Studio',
-    description: 'Web design, development, SEO foundations, hosting and support for South African businesses. Eligible websites can be completed within 7–14 days after scope, payment and content are confirmed.',
+    title: 'SihleB Digital Studio',
+    description: 'Professional website design and development in South Africa. We build custom business websites with hosting, technical SEO and ongoing support.',
     type: 'website',
     url: 'https://sihleb.co.za',
     siteName: 'SihleB Digital Studio',
@@ -20,8 +20,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Web Design South Africa | SihleB Digital Studio',
-    description: 'Web design, development, SEO foundations, hosting and support for South African businesses. Eligible websites can be completed within 7–14 days after scope, payment and content are confirmed.',
+    title: 'SihleB Digital Studio',
+    description: 'Professional website design and development in South Africa. We build custom business websites with hosting, technical SEO and ongoing support.',
     images: ['https://sihleb.co.za/sihleb-navbar-logo.png'],
   },
   publisher: 'NMAS INNOVATIONS (Pty) Ltd',

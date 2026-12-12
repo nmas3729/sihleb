@@ -2,6 +2,7 @@ import { getEnquiryRedis } from './rate-limit.ts'
 
 export type LeadSubmissionType = 'standard' | 'express' | 'audit'
 export type LeadStatus = 'received' | 'notified' | 'notify_failed'
+export type LeadVerificationStatus = 'verified' | 'unverified'
 
 export type AuditScores = {
   performance: number
@@ -28,6 +29,7 @@ export type LeadRecord = {
   package?: string
   auditUrl?: string
   auditScores?: AuditScores
+  verificationStatus?: LeadVerificationStatus
   status: LeadStatus
 }
 
@@ -79,6 +81,10 @@ function toLeadRecord(value: Record<string, unknown>): LeadRecord | null {
     auditScores: typeof value.auditScores === 'string'
       ? parseAuditScores(value.auditScores)
       : undefined,
+    verificationStatus:
+      value.verificationStatus === 'verified' || value.verificationStatus === 'unverified'
+        ? value.verificationStatus
+        : undefined,
     status: value.status,
   }
 
@@ -119,6 +125,7 @@ export const leadStore: LeadStore = {
       ...(lead.package ? { package: lead.package } : {}),
       ...(lead.auditUrl ? { auditUrl: lead.auditUrl } : {}),
       ...(lead.auditScores ? { auditScores: JSON.stringify(lead.auditScores) } : {}),
+      ...(lead.verificationStatus ? { verificationStatus: lead.verificationStatus } : {}),
       status: lead.status,
     }
     const timestamp = Date.parse(lead.createdAt)

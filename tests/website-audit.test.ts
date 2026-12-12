@@ -7,6 +7,7 @@ import type { AuditScores, LeadRecord } from '../lib/lead-store.ts'
 import type { EmailPayload, EnquiryDependencies } from '../lib/enquiry-services.ts'
 import { trackEvent } from '../lib/analytics.ts'
 import { validateAuditUrl, type AuditResult } from '../lib/website-audit.ts'
+import { createTurnstileVerifier } from '../lib/turnstile.ts'
 
 const auditResult: AuditResult = {
   performance: 72,
@@ -30,6 +31,7 @@ const validAudit = {
   website: '',
   website_url: '',
   requestId: 'audit-test-001',
+  turnstileToken: 'test-turnstile-token',
 }
 
 function createRequest(payload: unknown) {
@@ -44,6 +46,7 @@ function createTestHandler(options: {
   limited?: boolean
   pageSpeed?: (url: string, apiKey?: string) => Promise<AuditResult>
   saveLead?: (lead: LeadRecord) => Promise<void>
+  verifyTurnstile?: WebsiteAuditDependencies['verifyTurnstile']
   sendEmail?: EnquiryDependencies['sendEmail']
 } = {}) {
   const leads = new Map<string, LeadRecord>()
@@ -107,6 +110,7 @@ function createTestHandler(options: {
     async validateUrl(value) {
       return value === validAudit.url ? validAudit.url : null
     },
+    verifyTurnstile: options.verifyTurnstile ?? (async () => ({ status: 'verified' })),
     async fetchPageSpeed(url, apiKey) {
       events.push('pagespeed')
       if (options.pageSpeed) return options.pageSpeed(url, apiKey)
@@ -235,4 +239,53 @@ test('audit route and sitemap entry exist', () => {
   assert.match(readFileSync('app/api/website-audit/route.ts', 'utf8'), /export const runtime = 'nodejs'/)
   assert.match(readFileSync('app/sitemap.ts', 'utf8'), /'free-website-audit'/)
   assert.match(readFileSync('app/free-website-audit/page.tsx', 'utf8'), /Free website speed and SEO check/)
+})
+
+test('invalid and missing Turnstile tokens reject audit requests without storage or email', async () => {
+  await withResendConfiguration(async () => {
+    const invalidHandler = createTestHandler({
+      verifyTurnstile: async () => ({ status: 'invalid' }),
+    })
+    const invalid = await invalidHandler.POST(createRequest(validAudit))
+    assert.equal(invalid.status, 400)
+    assert.equal(invalidHandler.leads.size, 0)
+    assert.equal(invalidHandler.sentEmails.length, 0)
+
+    const missingHandler = createTestHandler()
+    const missing = await missingHandler.POST(createRequest({
+      ...validAudit,
+      turnstileToken: '',
+    }))
+    assert.equal(missing.status, 400)
+    assert.equal(missingHandler.leads.size, 0)
+    assert.equal(missingHandler.sentEmails.length, 0)
+  })
+})
+
+test('Turnstile timeout rejects audit requests without saving or emailing', async () => {
+  await withResendConfiguration(async () => {
+    const previousSecret = process.env.TURNSTILE_SECRET_KEY
+    process.env.TURNSTILE_SECRET_KEY = 'test-turnstile-secret'
+    const verifyTurnstile = createTurnstileVerifier(async () => {
+      throw new DOMException('The operation was aborted', 'AbortError')
+    })
+    const handler = createTestHandler({
+      verifyTurnstile,
+    })
+    try {
+      const response = await handler.POST(createRequest(validAudit))
+
+      assert.equal(response.status, 503)
+      assert.deepEqual(await response.json(), {
+        ok: false,
+        error: 'verification_failed',
+        message: 'Please complete the security check and try again.',
+      })
+      assert.equal(handler.leads.size, 0)
+      assert.equal(handler.sentEmails.length, 0)
+    } finally {
+      if (previousSecret === undefined) delete process.env.TURNSTILE_SECRET_KEY
+      else process.env.TURNSTILE_SECRET_KEY = previousSecret
+    }
+  })
 })

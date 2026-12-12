@@ -9,12 +9,13 @@ function createContentSecurityPolicy(nonce: string) {
     "object-src 'none'",
     "frame-ancestors 'self'",
     "form-action 'self'",
-    `script-src 'self' 'nonce-${nonce}' https://www.googletagmanager.com https://static.cloudflareinsights.com${developmentScriptSource}`,
+    `script-src 'self' 'nonce-${nonce}' https://www.googletagmanager.com https://static.cloudflareinsights.com https://challenges.cloudflare.com${developmentScriptSource}`,
     `style-src 'self' 'nonce-${nonce}'`,
     "style-src-attr 'unsafe-inline'",
     "img-src 'self' data: blob: https://www.google.co.za",
     "font-src 'self' data:",
-    "connect-src 'self' https://analytics.google.com https://www.google-analytics.com https://region1.google-analytics.com https://stats.g.doubleclick.net https://static.cloudflareinsights.com",
+    "frame-src 'self' https://challenges.cloudflare.com",
+    "connect-src 'self' https://analytics.google.com https://www.google-analytics.com https://region1.google-analytics.com https://stats.g.doubleclick.net https://static.cloudflareinsights.com https://challenges.cloudflare.com",
     'upgrade-insecure-requests',
   ].join('; ')
 }

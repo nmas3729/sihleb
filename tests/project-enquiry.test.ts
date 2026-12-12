@@ -5,6 +5,7 @@ import { createPostHandler } from '../app/api/project-enquiry/route.ts'
 import type { EnquiryDependencies, EmailPayload } from '../lib/enquiry-services.ts'
 import type { AuditScores, LeadRecord, LeadStatus } from '../lib/lead-store.ts'
 import { whatsappUrl } from '../lib/site-data.ts'
+import { createTurnstileVerifier } from '../lib/turnstile.ts'
 
 const validProjectEnquiry = {
   name: 'Jane Doe',
@@ -19,6 +20,7 @@ const validProjectEnquiry = {
   website: '',
   website_url: '',
   requestId: 'project-test-001',
+  turnstileToken: 'test-turnstile-token',
 }
 
 function createRequest(payload: unknown) {
@@ -36,6 +38,7 @@ function createTestHandler(options: {
   checkRateLimit?: EnquiryDependencies['protection']['checkRateLimit']
   saveLead?: (lead: LeadRecord) => Promise<void>
   updateLeadStatus?: (id: string, status: LeadStatus) => Promise<void>
+  verifyTurnstile?: EnquiryDependencies['verifyTurnstile']
 } = {}) {
   const sentEmails: Array<{ payload: EmailPayload; idempotencyKey: string }> = []
   const storedLeads = new Map<string, LeadRecord>()
@@ -101,6 +104,7 @@ function createTestHandler(options: {
         storedLeads.delete(id)
       },
     },
+    verifyTurnstile: options.verifyTurnstile ?? (async () => ({ status: 'verified' })),
     async sendEmail(apiKey, payload, idempotencyKey) {
       events.push('email')
       sentEmails.push({ payload, idempotencyKey })
@@ -160,6 +164,7 @@ test('valid Express enquiry is tagged and includes its payment and layout choice
       website: '',
       website_url: '',
       requestId: 'express-test-001',
+      turnstileToken: 'test-turnstile-token',
     }))
 
     assert.equal(response.status, 200)
@@ -371,4 +376,52 @@ test('invalid sender configuration fails closed without sending email', async ()
     if (previousFrom === undefined) delete process.env.RESEND_FROM_EMAIL
     else process.env.RESEND_FROM_EMAIL = previousFrom
   }
+})
+
+test('invalid and missing Turnstile tokens are rejected without storing a lead', async () => {
+  await withResendConfiguration(async () => {
+    const invalidHandler = createTestHandler({
+      verifyTurnstile: async () => ({ status: 'invalid' }),
+    })
+    const invalid = await invalidHandler.POST(createRequest(validProjectEnquiry))
+    assert.equal(invalid.status, 400)
+    assert.deepEqual(await invalid.json(), { error: 'verification_failed' })
+
+    const missingHandler = createTestHandler()
+    const missing = await missingHandler.POST(createRequest({
+      ...validProjectEnquiry,
+      turnstileToken: '',
+    }))
+    assert.equal(missing.status, 400)
+    assert.equal(missingHandler.storedLeads.size, 0)
+    assert.equal(missingHandler.sentEmails.length, 0)
+  })
+})
+
+test('Turnstile outage accepts the enquiry as unverified and sends only the internal notification', async () => {
+  await withResendConfiguration(async () => {
+    const previousSecret = process.env.TURNSTILE_SECRET_KEY
+    process.env.TURNSTILE_SECRET_KEY = 'test-turnstile-secret'
+    const verifyTurnstile = createTurnstileVerifier(async () => {
+      throw new DOMException('The operation was aborted', 'AbortError')
+    })
+    const handler = createTestHandler({
+      verifyTurnstile,
+    })
+    try {
+      const response = await handler.POST(createRequest(validProjectEnquiry))
+
+      assert.equal(response.status, 200)
+      assert.deepEqual(await response.json(), {
+        ok: true,
+        status: 'enquiry_received_unverified',
+      })
+      assert.equal(handler.storedLeads.get(validProjectEnquiry.requestId)?.verificationStatus, 'unverified')
+      assert.equal(handler.sentEmails.length, 1)
+      assert.equal(handler.sentEmails[0].payload.to, 'hello@sihleb.co.za')
+    } finally {
+      if (previousSecret === undefined) delete process.env.TURNSTILE_SECRET_KEY
+      else process.env.TURNSTILE_SECRET_KEY = previousSecret
+    }
+  })
 })

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { headers } from 'next/headers'
 import Link from 'next/link'
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
 import { Schema } from '@/components/Schema'
@@ -14,7 +15,8 @@ import { expressPageMetadata, serviceSchema } from '@/lib/seo'
 
 export const metadata: Metadata = expressPageMetadata
 
-export default function ExpressPage() {
+export default async function ExpressPage() {
+  const nonce = (await headers()).get('x-nonce') ?? undefined
   return (
     <>
       <Header contactHref="#express-intake" workHref="/work" />
@@ -102,7 +104,7 @@ export default function ExpressPage() {
         <div className="section-kicker">{EXPRESS_CONTENT.intakeEyebrow}</div>
         <h2>{EXPRESS_CONTENT.intakeHeading[0]}<br /><em>{EXPRESS_CONTENT.intakeHeading[1]}</em></h2>
         <p>{EXPRESS_CONTENT.intakeIntro}</p>
-        <ExpressEnquiryForm />
+        <ExpressEnquiryForm nonce={nonce} />
       </section>
 
       </main>

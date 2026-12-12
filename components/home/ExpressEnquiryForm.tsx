@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { ProtectedEmailLink } from '@/components/ProtectedEmailLink'
 import { WhatsAppLink } from '@/components/home/Header'
+import { TurnstileWidget } from '@/components/TurnstileWidget'
 import {
   EXPRESS_CONTENT,
   EXPRESS_LAYOUT_OPTIONS,
@@ -13,14 +14,20 @@ import {
   EXPRESS_SUBMISSION_TYPE,
 } from '@/lib/site-data'
 
-export function ExpressEnquiryForm() {
+export function ExpressEnquiryForm({ nonce }: { nonce?: string }) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
   const [notificationFallbackUrl, setNotificationFallbackUrl] = useState<string | null>(null)
+  const [turnstileToken, setTurnstileToken] = useState('')
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0)
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const form = event.currentTarget
     const data = Object.fromEntries(new FormData(form).entries())
+    if (!turnstileToken) {
+      setStatus('error')
+      return
+    }
     setStatus('sending')
 
     try {
@@ -32,6 +39,7 @@ export function ExpressEnquiryForm() {
           service: EXPRESS_SERVICE_LABEL,
           submissionType: EXPRESS_SUBMISSION_TYPE,
           requestId: crypto.randomUUID(),
+          turnstileToken,
         }),
       })
 
@@ -44,6 +52,8 @@ export function ExpressEnquiryForm() {
           : null,
       )
       form.reset()
+      setTurnstileToken('')
+      setTurnstileResetKey(key => key + 1)
     } catch {
       setStatus('error')
     }
@@ -93,6 +103,7 @@ export function ExpressEnquiryForm() {
           <label>Website URL<input name="website_url" type="text" tabIndex={-1} autoComplete="off" /></label>
         </div>
       </div>
+      <TurnstileWidget nonce={nonce} resetKey={turnstileResetKey} onTokenChange={setTurnstileToken} />
       <div className="hero-actions">
         <button className="button button-blue" type="submit" disabled={status === 'sending'}>
           {status === 'sending' ? EXPRESS_CONTENT.sendingLabel : EXPRESS_CONTENT.submitLabel} <ArrowUpRight size={16} />
@@ -115,7 +126,11 @@ export function ExpressEnquiryForm() {
       {status === 'error' && (
         <div className="form-status form-status-error" role="alert">
           <strong>{EXPRESS_CONTENT.errorTitle}</strong>
-          <span>{EXPRESS_CONTENT.errorMessage} <ProtectedEmailLink variant="inline" />.</span>
+          <span>
+            {turnstileToken
+              ? <>{EXPRESS_CONTENT.errorMessage} <ProtectedEmailLink variant="inline" />.</>
+              : 'Please complete the security check and try again.'}
+          </span>
         </div>
       )}
     </form>

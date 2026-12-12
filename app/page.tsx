@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { headers } from 'next/headers'
 import { ArrowDownRight, ArrowUpRight, Star } from 'lucide-react'
 import { Schema } from '@/components/Schema'
 import { Header } from '@/components/home/Header'
@@ -82,7 +83,8 @@ const process = [
   { title: 'Launch', description: 'Once you’ve approved the completed website, we carry out the final checks and publish it online.' },
 ]
 
-export default function Page() {
+export default async function Page() {
+  const nonce = (await headers()).get('x-nonce') ?? undefined
   return (
     <div className="site-shell">
       <Schema data={[
@@ -310,7 +312,7 @@ export default function Page() {
         <div className="section-kicker">[ TELL US ABOUT YOUR WEBSITE ]</div>
         <h2>NEED A NEW WEBSITE?<br /><em>LET’S TALK.</em></h2>
         <p>Tell us a little about your business and what you need. We’ll review your requirements and get back to you with the next steps.</p>
-        <ProjectEnquiryForm />
+        <ProjectEnquiryForm nonce={nonce} />
       </section>
 
       </main>

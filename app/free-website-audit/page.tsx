@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { headers } from 'next/headers'
 import { Header } from '@/components/home/Header'
 import { Footer } from '@/components/home/Footer'
 import { WebsiteAuditForm } from '@/components/home/WebsiteAuditForm'
@@ -15,7 +16,8 @@ export const metadata: Metadata = {
   },
 }
 
-export default function FreeWebsiteAuditPage() {
+export default async function FreeWebsiteAuditPage() {
+  const nonce = (await headers()).get('x-nonce') ?? undefined
   return (
     <>
       <Header contactHref="/#contact" workHref="/work" />
@@ -24,7 +26,7 @@ export default function FreeWebsiteAuditPage() {
           <p className="section-kicker">[ FREE WEBSITE CHECK ]</p>
           <h1>Free website speed and SEO check</h1>
           <p>See how your website performs on mobile, including accessibility, best practices, SEO, loading speed and the biggest improvement opportunities.</p>
-          <WebsiteAuditForm />
+          <WebsiteAuditForm nonce={nonce} />
         </section>
       </main>
       <Footer />

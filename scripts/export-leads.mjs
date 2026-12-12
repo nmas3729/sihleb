@@ -15,6 +15,7 @@ const fields = [
   'package',
   'auditUrl',
   'auditScores',
+  'verificationStatus',
   'status',
 ]
 

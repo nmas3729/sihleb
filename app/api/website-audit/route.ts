@@ -27,6 +27,7 @@ type AuditRequest = {
   website: string
   website_url: string
   requestId: string
+  turnstileToken: string
 }
 
 export type WebsiteAuditDependencies = EnquiryDependencies & {
@@ -150,6 +151,7 @@ export function createWebsiteAuditHandler(
       website: clean(fields.website),
       website_url: clean(fields.website_url),
       requestId: clean(fields.requestId),
+      turnstileToken: clean(fields.turnstileToken),
     }
 
     if (auditRequest.website || auditRequest.website_url) {
@@ -167,6 +169,37 @@ export function createWebsiteAuditHandler(
       auditRequest.requestId.length > 100
 
     if (invalid) return Response.json({ error: 'invalid_fields' }, { status: 400 })
+
+    if (!auditRequest.turnstileToken) {
+      return Response.json(
+        {
+          ok: false,
+          error: 'verification_failed',
+          message: 'Please complete the security check and try again.',
+        },
+        { status: 400 },
+      )
+    }
+
+    let turnstileVerification
+    try {
+      turnstileVerification = await dependencies.verifyTurnstile(
+        auditRequest.turnstileToken,
+        clientIp,
+      )
+    } catch {
+      turnstileVerification = { status: 'unavailable' as const }
+    }
+    if (turnstileVerification.status !== 'verified') {
+      return Response.json(
+        {
+          ok: false,
+          error: 'verification_failed',
+          message: 'Please complete the security check and try again.',
+        },
+        { status: turnstileVerification.status === 'unavailable' ? 503 : 400 },
+      )
+    }
 
     const requestHash = createHash('sha256').update(auditRequest.requestId).digest('hex')
     let claimToken: string | null
@@ -187,6 +220,7 @@ export function createWebsiteAuditHandler(
       service: 'Free website audit',
       message: `Audit request for ${normalizedUrl}`,
       auditUrl: normalizedUrl,
+      verificationStatus: 'verified',
       status: 'received',
     }
 

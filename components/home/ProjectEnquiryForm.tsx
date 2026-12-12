@@ -7,6 +7,7 @@ import { trackEvent } from '@/lib/analytics'
 import { PROJECT_BUDGET_OPTIONS } from '@/lib/site-data'
 import { ProtectedEmailLink } from '@/components/ProtectedEmailLink'
 import { WhatsAppLink } from '@/components/home/Header'
+import { TurnstileWidget } from '@/components/TurnstileWidget'
 
 const defaultService = 'Not sure yet — I’d like guidance.'
 const services = [
@@ -21,10 +22,12 @@ const services = [
 ]
 const budgets = PROJECT_BUDGET_OPTIONS
 
-export function ProjectEnquiryForm() {
+export function ProjectEnquiryForm({ nonce }: { nonce?: string }) {
   const formRef = useRef<HTMLFormElement>(null)
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
   const [notificationFallbackUrl, setNotificationFallbackUrl] = useState<string | null>(null)
+  const [turnstileToken, setTurnstileToken] = useState('')
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0)
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -46,6 +49,10 @@ export function ProjectEnquiryForm() {
     event.preventDefault()
     const form = event.currentTarget
     const data = Object.fromEntries(new FormData(form).entries())
+    if (!turnstileToken) {
+      setStatus('error')
+      return
+    }
     setStatus('sending')
     trackEvent('enquiry_started')
 
@@ -53,7 +60,7 @@ export function ProjectEnquiryForm() {
       const response = await fetch('/api/project-enquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, requestId: crypto.randomUUID() }),
+        body: JSON.stringify({ ...data, requestId: crypto.randomUUID(), turnstileToken }),
       })
 
       if (!response.ok) throw new Error('Project enquiry failed')
@@ -66,6 +73,8 @@ export function ProjectEnquiryForm() {
       )
       trackEvent('enquiry_submitted', { service_name: String(data.service || 'Not specified') })
       form.reset()
+      setTurnstileToken('')
+      setTurnstileResetKey(key => key + 1)
     } catch {
       setStatus('error')
       trackEvent('enquiry_failed')
@@ -107,6 +116,7 @@ export function ProjectEnquiryForm() {
           <label>Website URL<input name="website_url" type="text" tabIndex={-1} autoComplete="off" /></label>
         </div>
       </div>
+      <TurnstileWidget nonce={nonce} resetKey={turnstileResetKey} onTokenChange={setTurnstileToken} />
       <div className="hero-actions">
         <button className="button button-blue" type="submit" disabled={status === 'sending'}>
           {status === 'sending' ? 'SENDING…' : 'GET YOUR WEBSITE'} <ArrowUpRight size={16} />
@@ -135,7 +145,11 @@ export function ProjectEnquiryForm() {
       {status === 'error' && (
         <div className="form-status form-status-error" role="alert">
           <strong>SOMETHING WENT WRONG.</strong>
-          <span>We couldn&apos;t send your enquiry right now. Please try again or email <ProtectedEmailLink variant="inline" />.</span>
+          <span>
+            {turnstileToken
+              ? <>We couldn&apos;t send your enquiry right now. Please try again or email <ProtectedEmailLink variant="inline" />.</>
+              : 'Please complete the security check and try again.'}
+          </span>
         </div>
       )}
     </form>

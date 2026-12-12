@@ -43,6 +43,7 @@ type Enquiry = {
   paymentOption: string
   layout: string
   detailsReady: string
+  turnstileToken: string
 }
 
 function clean(value: unknown) {
@@ -245,6 +246,7 @@ export function createPostHandler(dependencies: EnquiryDependencies = defaultEnq
       paymentOption: clean(fields.paymentOption),
       layout: clean(fields.layout),
       detailsReady: clean(fields.detailsReady),
+      turnstileToken: clean(fields.turnstileToken),
     }
 
     if (enquiry.website || enquiry.website_url) {
@@ -282,6 +284,24 @@ export function createPostHandler(dependencies: EnquiryDependencies = defaultEnq
     if (requiredMissing || emailInvalid || serviceInvalid || budgetInvalid || phoneInvalid || expressInvalid || tooLong) {
       return Response.json({ error: 'invalid_fields' }, { status: 400 })
     }
+
+    if (!enquiry.turnstileToken) {
+      return Response.json({ error: 'verification_failed' }, { status: 400 })
+    }
+
+    let turnstileVerification
+    try {
+      turnstileVerification = await dependencies.verifyTurnstile(
+        enquiry.turnstileToken,
+        clientIp,
+      )
+    } catch {
+      turnstileVerification = { status: 'unavailable' as const }
+    }
+    if (turnstileVerification.status === 'invalid') {
+      return Response.json({ error: 'verification_failed' }, { status: 400 })
+    }
+    const verificationUnavailable = turnstileVerification.status === 'unavailable'
 
     const apiKey = process.env.RESEND_API_KEY?.trim()
     const from = process.env.RESEND_FROM_EMAIL?.trim()
@@ -329,6 +349,7 @@ export function createPostHandler(dependencies: EnquiryDependencies = defaultEnq
       ...(enquiry.currentWebsite ? { website: enquiry.currentWebsite } : {}),
       ...(enquiry.budget ? { budget: enquiry.budget } : {}),
       ...(isExpress && enquiry.paymentOption ? { package: expressPaymentLabels.get(enquiry.paymentOption) ?? enquiry.paymentOption } : {}),
+      verificationStatus: verificationUnavailable ? 'unverified' : 'verified',
       status: 'received',
     }
 
@@ -404,7 +425,8 @@ export function createPostHandler(dependencies: EnquiryDependencies = defaultEnq
       return Response.json({ error: 'service_unavailable' }, { status: 503 })
     }
 
-    try {
+    if (!verificationUnavailable) {
+      try {
       const confirmation = await dependencies.sendEmail(
         apiKey,
         {
@@ -421,12 +443,16 @@ export function createPostHandler(dependencies: EnquiryDependencies = defaultEnq
         logProviderFailure('resend_confirmation_email_failed', confirmation.error, enquiry, apiKey, confirmation.headers)
         return Response.json({ ok: true, status: 'enquiry_received_confirmation_failed' })
       }
-    } catch (error) {
-      logProviderFailure('resend_confirmation_email_failed', error, enquiry, apiKey)
-      return Response.json({ ok: true, status: 'enquiry_received_confirmation_failed' })
+      } catch (error) {
+        logProviderFailure('resend_confirmation_email_failed', error, enquiry, apiKey)
+        return Response.json({ ok: true, status: 'enquiry_received_confirmation_failed' })
+      }
     }
 
-    return Response.json({ ok: true, status: 'enquiry_received' })
+    return Response.json({
+      ok: true,
+      status: verificationUnavailable ? 'enquiry_received_unverified' : 'enquiry_received',
+    })
   }
 }
 

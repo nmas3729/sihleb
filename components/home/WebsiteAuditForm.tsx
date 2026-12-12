@@ -5,6 +5,7 @@ import { FormEvent, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { trackEvent } from '@/lib/analytics'
 import { WhatsAppLink } from '@/components/home/Header'
+import { TurnstileWidget } from '@/components/TurnstileWidget'
 
 type AuditResult = {
   performance: number
@@ -72,15 +73,21 @@ function AuditResults({ result }: { result: AuditResult }) {
   )
 }
 
-export function WebsiteAuditForm() {
+export function WebsiteAuditForm({ nonce }: { nonce?: string }) {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'pending' | 'error'>('idle')
   const [result, setResult] = useState<AuditResult | null>(null)
   const [pendingMessage, setPendingMessage] = useState('')
+  const [turnstileToken, setTurnstileToken] = useState('')
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0)
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const form = event.currentTarget
     const data = Object.fromEntries(new FormData(form).entries())
+    if (!turnstileToken) {
+      setStatus('error')
+      return
+    }
     setStatus('loading')
     setResult(null)
     setPendingMessage('')
@@ -90,7 +97,7 @@ export function WebsiteAuditForm() {
       const response = await fetch('/api/website-audit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, requestId: crypto.randomUUID() }),
+        body: JSON.stringify({ ...data, requestId: crypto.randomUUID(), turnstileToken }),
       })
       const payload = await response.json() as AuditResponse
       if (!response.ok || !payload.ok) throw new Error('Audit request failed')
@@ -105,6 +112,8 @@ export function WebsiteAuditForm() {
         trackEvent('audit_failed')
       }
       form.reset()
+      setTurnstileToken('')
+      setTurnstileResetKey(key => key + 1)
     } catch {
       setStatus('error')
       trackEvent('audit_failed')
@@ -132,6 +141,7 @@ export function WebsiteAuditForm() {
             <label>Website URL<input name="website_url" type="text" tabIndex={-1} autoComplete="off" /></label>
           </div>
         </div>
+        <TurnstileWidget nonce={nonce} resetKey={turnstileResetKey} onTokenChange={setTurnstileToken} />
         <button className="button button-blue audit-submit" type="submit" disabled={status === 'loading'}>
           {status === 'loading' ? 'CHECKING YOUR WEBSITE…' : 'GET MY FREE CHECK'} <ArrowUpRight size={16} />
         </button>
@@ -147,7 +157,11 @@ export function WebsiteAuditForm() {
         {status === 'error' && (
           <div className="form-status form-status-error" role="alert">
             <strong>CHECK UNAVAILABLE.</strong>
-            <span>We could not complete the request. Please try again or <Link href="/#contact">contact SihleB</Link>.</span>
+            <span>
+              {turnstileToken
+                ? <>We could not complete the request. Please try again or <Link href="/#contact">contact SihleB</Link>.</>
+                : 'Please complete the security check and try again.'}
+            </span>
           </div>
         )}
       </form>

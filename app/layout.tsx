@@ -1,7 +1,29 @@
 import type { Metadata, Viewport } from 'next'
 import { headers } from 'next/headers'
+import { Inter, JetBrains_Mono, Space_Grotesk } from 'next/font/google'
 import { ConsentBanner } from '@/components/ConsentBanner'
 import './globals.css'
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  display: 'swap',
+  variable: '--font-inter',
+})
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  weight: ['500', '700'],
+  display: 'swap',
+  variable: '--font-space-grotesk',
+})
+
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400'],
+  display: 'swap',
+  variable: '--font-jetbrains-mono',
+})
 
 export const metadata: Metadata = {
   title: 'Web Design South Africa | Custom Website Development – SihleB',
@@ -41,7 +63,11 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const nonce = (await headers()).get('x-nonce') ?? undefined
 
   return (
-    <html lang="en-ZA" className="bg-[#f4f3ee]" suppressHydrationWarning>
+    <html
+      lang="en-ZA"
+      className={`bg-[#f4f3ee] ${inter.variable} ${spaceGrotesk.variable} ${jetBrainsMono.variable}`}
+      suppressHydrationWarning
+    >
       <body className="antialiased" suppressHydrationWarning>
         {children}
         <ConsentBanner nonce={nonce} />

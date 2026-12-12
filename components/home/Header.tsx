@@ -24,6 +24,7 @@ export function Header({ contactHref = '#contact', workHref = '#work' }: HeaderP
   const menuToggleRef = useRef<HTMLButtonElement>(null)
   const mobileMenuRef = useRef<HTMLDivElement>(null)
   const restoreMenuFocus = useRef(true)
+  const progressRef = useRef<HTMLDivElement>(null)
 
   const closeMenu = useCallback((shouldRestoreFocus = true) => {
     restoreMenuFocus.current = shouldRestoreFocus
@@ -79,13 +80,27 @@ export function Header({ contactHref = '#contact', workHref = '#work' }: HeaderP
   }, [closeMenu, menuOpen])
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 32)
+    let frame = 0
+    const onScroll = () => {
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight
+        const progress = maxScroll > 0 ? Math.min(1, window.scrollY / maxScroll) : 0
+        progressRef.current?.style.setProperty('transform', `scaleX(${progress})`)
+        setScrolled(window.scrollY > 32)
+        frame = 0
+      })
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (frame) cancelAnimationFrame(frame)
+    }
   }, [])
 
   return <>
+    <div ref={progressRef} className="header-progress" aria-hidden="true" />
     <Link
       href="#top"
       className="skip-link"

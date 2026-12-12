@@ -13,7 +13,7 @@ export function GoogleReviews() {
       </div>
       <div className="google-review-list">
         {approvedReviews.map(review => (
-          <article className="google-review" key={review.id}>
+          <article className="google-review glass-panel" key={review.id}>
             <div className="google-review-meta">
               <div className="google-review-identity">
                 <h3>

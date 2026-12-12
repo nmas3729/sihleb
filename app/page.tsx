@@ -8,6 +8,9 @@ import { ProjectEnquiryForm } from '@/components/home/ProjectEnquiryForm'
 import { ClientProjectList } from '@/components/home/ClientProjectList'
 import { Footer } from '@/components/home/Footer'
 import { GoogleReviews } from '@/components/GoogleReviews'
+import { HeroDeviceVisual } from '@/components/home/HeroDeviceVisual'
+import { ScrollReveal } from '@/components/ScrollReveal'
+import { SpotlightCards } from '@/components/SpotlightCards'
 import { InsightsPreviewSection } from '@/components/home/InsightsPreviewSection'
 import { AudienceSection, HomepageFaqSection, HostingValueSection, PricingSignUpBonus } from '@/components/home/HomepageSections'
 import {
@@ -99,9 +102,10 @@ export default async function Page() {
         }),
       ]} />
       <Header />
+      <SpotlightCards />
       <main>
 
-      <section id="top" tabIndex={-1} className="hero dark-section">
+      <section id="top" tabIndex={-1} className="hero dark-section depth-section">
         <div className="hero-grid" />
         <div className="hero-copy">
           <div className="eyebrow">
@@ -126,17 +130,20 @@ export default async function Page() {
             <Link className="text-link" href="/free-website-audit">GET A FREE WEBSITE CHECK <ArrowUpRight size={16} /></Link>
           </div>
         </div>
+        <HeroDeviceVisual />
         <div className="hero-footer"><span>EST. 2023 / SOUTH AFRICA</span><span>SCROLL TO EXPLORE <ArrowDownRight size={15} /></span></div>
       </section>
 
-      <section className="proof-strip section-light" aria-label="SihleB at a glance">
-        <span>DESIGN</span><i /><span>DEVELOPMENT</span><i /><span>HOSTING</span><i /><span>SUPPORT</span>
-        <strong>ONE TEAM. ONE POINT OF CONTACT.</strong>
-      </section>
+      <div className="service-marquee" aria-label="Design, development, hosting and support">
+        <div>
+          <span>DESIGN</span><i /><span>DEVELOPMENT</span><i /><span>HOSTING</span><i /><span>SUPPORT</span>
+          <span aria-hidden="true">DESIGN</span><i aria-hidden="true" /><span aria-hidden="true">DEVELOPMENT</span><i aria-hidden="true" /><span aria-hidden="true">HOSTING</span><i aria-hidden="true" /><span aria-hidden="true">SUPPORT</span>
+        </div>
+      </div>
 
-      <AudienceSection />
+      <ScrollReveal><AudienceSection /></ScrollReveal>
 
-      <section id="work" className="client-portfolio dark-section">
+      <ScrollReveal><section id="work" className="client-portfolio dark-section depth-section">
         <div className="portfolio-head">
           <div><div className="section-kicker">[ CLIENT WORK ]</div><h2>OUR WORK AND<br /><em>CLIENT PROJECTS.</em></h2></div>
           <Link className="text-link light-link" href="/work">MORE ABOUT OUR WORK <ArrowUpRight size={15} /></Link>
@@ -145,16 +152,16 @@ export default async function Page() {
         <ClientProjectList />
         <Link className="button button-blue client-portfolio-cta" href="#contact">DISCUSS YOUR PROJECT <ArrowUpRight size={15} aria-hidden="true" /></Link>
         <Link className="client-portfolio-hosting-link" href="/website-hosting-south-africa">See how our hosting works <ArrowUpRight size={15} aria-hidden="true" /></Link>
-      </section>
+      </section></ScrollReveal>
 
-      <section id="services" className="services section-light">
+      <ScrollReveal><section id="services" className="services section-light">
         <div className="section-heading">
           <div><div className="section-kicker">[ WHAT WE DO ]</div><h2>DESIGN, DEVELOPMENT<br /><em>AND WEBSITE CARE.</em></h2></div>
           <p>We design and build websites, set up technical SEO foundations, and provide hosting and support after launch.</p>
         </div>
         <div className="service-cards">
           {services.map(service => (
-            <Link className="service-card" href={service.href} key={service.number}>
+            <Link className="service-card glass-panel" href={service.href} key={service.number}>
               <span className="service-num">{service.number}</span>
               <div className="service-card-copy">
                 <h3>{service.title}</h3>
@@ -184,11 +191,11 @@ export default async function Page() {
             View web design across South Africa <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
         </div>
-      </section>
+      </section></ScrollReveal>
 
-      <GoogleReviews />
+      <ScrollReveal><GoogleReviews /></ScrollReveal>
 
-      <section id="pricing-preview" className="pricing-preview section-light">
+      <ScrollReveal><section id="pricing-preview" className="pricing-preview section-light">
         <div className="section-heading">
           <div><div className="section-kicker">[ WEBSITE INVESTMENT ]</div><h2>WEBSITE PACKAGES<br /><em>AND PRICING.</em></h2></div>
           <div className="pricing-intro-copy">
@@ -198,7 +205,7 @@ export default async function Page() {
         </div>
         <div className="pricing-preview-grid">
           {PRICING_TIERS.map(plan => (
-            <div className="pricing-preview-item" key={plan.name}>
+            <div className="pricing-preview-item glass-panel" key={plan.name}>
               <span>{plan.name}</span>
               <strong>{plan.price}</strong>
               {' '}
@@ -213,11 +220,11 @@ export default async function Page() {
         <p className="express-teaser">Your final quote depends on the agreed scope, content readiness, custom functionality (such as bookings, e-commerce or API integrations) and design complexity.</p>
         <p className="express-teaser"><Link href="/express">{EXPRESS_TEASER_LINK_COPY}</Link></p>
         <Link className="button button-blue" href="/pricing">See full pricing <ArrowUpRight size={15} /></Link>
-      </section>
+      </section></ScrollReveal>
 
-      <HostingValueSection />
+      <ScrollReveal><HostingValueSection /></ScrollReveal>
 
-      <section className="process process-short section-white">
+      <ScrollReveal><section className="process process-short section-white">
         <div className="section-kicker">[ HOW IT WORKS ]</div>
         <div className="process-intro">
           <h2>FROM PLANNING<br /><em>TO LAUNCH.</em></h2>
@@ -225,23 +232,23 @@ export default async function Page() {
         </div>
         <div className="process-list">
           {process.map((step, index) => (
-            <div className="process-step" key={step.title}>
+            <div className="process-step glass-panel" key={step.title}>
               <span>0{index + 1}</span><i /><h3>{step.title}</h3><p>{step.description}</p>
             </div>
           ))}
         </div>
-      </section>
+      </section></ScrollReveal>
 
-      <InsightsPreviewSection />
-      <HomepageFaqSection />
+      <ScrollReveal><InsightsPreviewSection /></ScrollReveal>
+      <ScrollReveal><HomepageFaqSection /></ScrollReveal>
 
-      <section id="contact" className="final-cta dark-section">
+      <ScrollReveal><section id="contact" className="final-cta dark-section depth-section">
         <div className="cta-lines" />
         <div className="section-kicker">[ TELL US ABOUT YOUR WEBSITE ]</div>
         <h2>NEED A NEW WEBSITE?<br /><em>LET’S TALK.</em></h2>
         <p>Tell us a little about your business and what you need. We’ll review your requirements and get back to you with the next steps.</p>
         <ProjectEnquiryForm nonce={nonce} />
-      </section>
+      </section></ScrollReveal>
 
       </main>
       <Footer />

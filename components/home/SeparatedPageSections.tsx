@@ -34,7 +34,7 @@ export function PricingSections() {
         </div>
         <div className="plan-list editorial-plans">
           {PRICING_TIERS.map((plan, index) => (
-            <article className={`plan editorial-plan ${'featured' in plan && plan.featured ? 'featured' : ''}`} key={plan.name}>
+            <article className={`plan editorial-plan glass-panel ${'featured' in plan && plan.featured ? 'featured' : ''}`} key={plan.name}>
               <div className="plan-top">
                 <span>{String(index).padStart(2, '0')} / {plan.name}</span>
               </div>

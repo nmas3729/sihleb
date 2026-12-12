@@ -17,7 +17,7 @@ test('exactly five approved Google reviews render in the required order', () => 
   assert.ok(reviews.every(review => review.rating === 5 && review.source === 'google' && review.approved))
 
   const html = renderToStaticMarkup(createElement(GoogleReviews))
-  assert.equal((html.match(/<article class="google-review"/g) ?? []).length, 5)
+  assert.equal((html.match(/<article class="google-review glass-panel"/g) ?? []).length, 5)
   assert.ok(html.includes(ceratoText))
   assert.doesNotMatch(html, /Mpumelelo Bentley/)
   assert.doesNotMatch(html, /\b(?:week|weeks|day|days|month|months) ago\b/i)

@@ -1,5 +1,5 @@
 {
-  "name": "my-project",
+  "name": "sihleb",
   "version": "0.1.0",
   "private": true,
   "packageManager": "pnpm@10.33.0",
@@ -11,7 +11,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test": "tsx --test tests/*.test.ts"
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "export-leads": "tsx scripts/export-leads.mjs",
+    "retry-leads": "tsx scripts/retry-failed-notifications.mjs",
+    "purge-leads": "tsx scripts/purge-old-leads.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",

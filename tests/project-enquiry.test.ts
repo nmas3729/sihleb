@@ -3,6 +3,8 @@ import test from 'node:test'
 
 import { createPostHandler } from '../app/api/project-enquiry/route.ts'
 import type { EnquiryDependencies, EmailPayload } from '../lib/enquiry-services.ts'
+import type { AuditScores, LeadRecord, LeadStatus } from '../lib/lead-store.ts'
+import { whatsappUrl } from '../lib/site-data.ts'
 
 const validProjectEnquiry = {
   name: 'Jane Doe',
@@ -32,8 +34,12 @@ function createTestHandler(options: {
   sendEmail?: EnquiryDependencies['sendEmail']
   claimRequestId?: EnquiryDependencies['protection']['claimRequestId']
   checkRateLimit?: EnquiryDependencies['protection']['checkRateLimit']
+  saveLead?: (lead: LeadRecord) => Promise<void>
+  updateLeadStatus?: (id: string, status: LeadStatus) => Promise<void>
 } = {}) {
   const sentEmails: Array<{ payload: EmailPayload; idempotencyKey: string }> = []
+  const storedLeads = new Map<string, LeadRecord>()
+  const events: string[] = []
   const claims = new Map<string, string>()
   let nextClaimToken = 0
   const dependencies: EnquiryDependencies = {
@@ -63,14 +69,47 @@ function createTestHandler(options: {
         if (claims.get(key) === claimToken) claims.delete(key)
       },
     },
+    leadStore: {
+      async save(lead) {
+        events.push('lead-save')
+        if (options.saveLead) await options.saveLead(lead)
+        storedLeads.set(lead.id, lead)
+      },
+      async updateStatus(id, status) {
+        events.push(`lead-status:${status}`)
+        if (options.updateLeadStatus) await options.updateLeadStatus(id, status)
+        const lead = storedLeads.get(id)
+        if (lead) storedLeads.set(id, { ...lead, status })
+      },
+      async updateAuditResult(id, auditUrl, auditScores) {
+        const lead = storedLeads.get(id)
+        if (lead) storedLeads.set(id, { ...lead, auditUrl, auditScores: auditScores as AuditScores })
+      },
+      async get(id) {
+        return storedLeads.get(id) ?? null
+      },
+      async listIds() {
+        return [...storedLeads.keys()]
+      },
+      async listEntries() {
+        return [...storedLeads.values()].map(lead => ({
+          id: lead.id,
+          score: Date.parse(lead.createdAt),
+        }))
+      },
+      async delete(id) {
+        storedLeads.delete(id)
+      },
+    },
     async sendEmail(apiKey, payload, idempotencyKey) {
+      events.push('email')
       sentEmails.push({ payload, idempotencyKey })
       if (options.sendEmail) return options.sendEmail(apiKey, payload, idempotencyKey)
       return { data: { id: 'test-email-id' }, error: null, headers: {} }
     },
   }
 
-  return { POST: createPostHandler(dependencies), sentEmails }
+  return { POST: createPostHandler(dependencies), sentEmails, storedLeads, events }
 }
 
 async function withResendConfiguration<T>(callback: () => Promise<T>) {
@@ -100,6 +139,8 @@ test('valid project enquiry sends internal and confirmation messages with distin
     assert.notEqual(handler.sentEmails[0].idempotencyKey, handler.sentEmails[1].idempotencyKey)
     assert.equal(handler.sentEmails[0].payload.to, 'hello@sihleb.co.za')
     assert.equal(handler.sentEmails[1].payload.to, validProjectEnquiry.email)
+    assert.equal(handler.storedLeads.get(validProjectEnquiry.requestId)?.status, 'notified')
+    assert.deepEqual(handler.events.slice(0, 2), ['lead-save', 'email'])
   })
 })
 
@@ -180,6 +221,7 @@ test('project endpoint rejects rate-limited and duplicate submissions', async ()
     assert.equal(first.status, 200)
     assert.equal(second.status, 409)
     assert.equal((await second.json()).error, 'duplicate_request')
+    assert.equal(handler.storedLeads.size, 1)
   })
 })
 
@@ -205,7 +247,7 @@ test('ambiguous Redis claim timeout fails closed and blocks the same ID until it
   })
 })
 
-test('failed internal delivery releases its claim so the same request can retry', async () => {
+test('failed internal delivery leaves a failed lead and a successful visitor response', async () => {
   await withResendConfiguration(async () => {
     let sendCount = 0
     const handler = createTestHandler({
@@ -217,13 +259,49 @@ test('failed internal delivery releases its claim so the same request can retry'
     })
 
     const failed = await handler.POST(createRequest(validProjectEnquiry))
-    const retried = await handler.POST(createRequest(validProjectEnquiry))
 
-    assert.equal(failed.status, 503)
+    assert.equal(failed.status, 200)
+    assert.deepEqual(await failed.json(), {
+      ok: true,
+      status: 'enquiry_received_notification_failed',
+      whatsappUrl,
+    })
+    assert.equal(handler.storedLeads.get(validProjectEnquiry.requestId)?.status, 'notify_failed')
+
+    const retried = await handler.POST(createRequest(validProjectEnquiry))
     assert.equal(retried.status, 200)
     assert.equal(sendCount, 3)
     assert.equal(handler.sentEmails[0].idempotencyKey, handler.sentEmails[1].idempotencyKey)
+    assert.equal(handler.storedLeads.get(validProjectEnquiry.requestId)?.status, 'notified')
   })
+})
+
+test('lead store failure does not block email delivery', async () => {
+  await withResendConfiguration(async () => {
+    const handler = createTestHandler({
+      async saveLead() {
+        throw new Error('Redis unavailable')
+      },
+    })
+
+    const response = await handler.POST(createRequest(validProjectEnquiry))
+
+    assert.equal(response.status, 200)
+    assert.equal(handler.sentEmails.length, 2)
+  })
+})
+
+test('honeypot submissions are ignored without storing a lead', async () => {
+  const handler = createTestHandler()
+  const response = await handler.POST(createRequest({
+    ...validProjectEnquiry,
+    website: 'spam.example',
+  }))
+
+  assert.equal(response.status, 200)
+  assert.deepEqual(await response.json(), { ok: true, status: 'ignored_honeypot' })
+  assert.equal(handler.storedLeads.size, 0)
+  assert.equal(handler.sentEmails.length, 0)
 })
 
 test('concurrent requests with the same request ID cannot both send the enquiry', async () => {

@@ -10,7 +10,8 @@ The public legal pages contain draft text and must be reviewed by a qualified So
 - `app/terms/page.tsx`: `[PENDING: refund policy]`
 - `app/terms/page.tsx`: `[PENDING: liability limits]`
 - `app/terms/page.tsx`: `[PENDING: governing law details]`
-- `app/privacy-policy/page.tsx`: `[PENDING: confirm wording]`
+- `app/privacy-policy/page.tsx`: `[PENDING: confirm wording]` for PageSpeed and Cloudflare Turnstile processing
+- `app/cookie-policy/page.tsx`: `[PENDING: confirm wording with legal adviser]`
 
 ## Review checklist
 

@@ -10,7 +10,7 @@
 
 ## Server-only environment
 
-The project-enquiry API requires:
+The server-side APIs require:
 
 - `RESEND_API_KEY`
 - `RESEND_FROM_EMAIL`
@@ -18,8 +18,15 @@ The project-enquiry API requires:
 - `UPSTASH_REDIS_REST_TOKEN`
 - `TRUST_CLOUDFLARE_PROXY`
 - `PAGESPEED_API_KEY` (optional)
+- `TURNSTILE_SECRET_KEY`
 
-Never expose these values with a `NEXT_PUBLIC_` prefix.
+The browser requires:
+
+- `NEXT_PUBLIC_TURNSTILE_SITE_KEY`
+
+Never expose server-only values with a `NEXT_PUBLIC_` prefix. The Turnstile site key is public by design.
+
+`NEXT_PUBLIC_TURNSTILE_SITE_KEY` is public by design and is used by the browser widget. `TURNSTILE_SECRET_KEY` is server-only and must never be exposed to client code. Turnstile verification uses a five-second timeout and includes the trusted client IP.
 
 Configure `TRUST_CLOUDFLARE_PROXY=true` only when the origin cannot be reached directly and Cloudflare overwrites `CF-Connecting-IP`. Otherwise, leave it unset so the enquiry API fails closed and cannot trust caller-supplied forwarding headers.
 

@@ -39,7 +39,7 @@ export default function PrivacyPolicyPage() {
 
       <section>
         <h2>Service providers</h2>
-        <p>We use Resend to deliver emails, Upstash to apply rate limits and securely store enquiries, Google Analytics when you accept analytics cookies, Cloudflare for security and delivery, our hosting provider, and Google PageSpeed Insights when you submit a website for a free audit. PageSpeed processes the submitted public website URL to produce the speed and SEO report. <strong>[PENDING: confirm wording]</strong></p>
+        <p>We use Resend to deliver emails, Upstash to apply rate limits and securely store enquiries, Google Analytics when you accept analytics cookies, Cloudflare for security, delivery and Turnstile security checks, our hosting provider, and Google PageSpeed Insights when you submit a website for a free audit. PageSpeed processes the submitted public website URL to produce the speed and SEO report. <strong>[PENDING: confirm wording]</strong></p>
       </section>
 
       <section>

@@ -3,7 +3,10 @@ import { getEnquiryRedis } from '../../../lib/rate-limit.ts'
 type HealthDependencies = {
   pingRedis(): Promise<boolean>
   resendConfigured(): boolean
+  turnstileConfigured(): boolean
+  pagespeedKeyConfigured(): boolean
   trustProxy(): boolean
+  production?: boolean
 }
 
 export function createHealthHandler(dependencies: HealthDependencies) {
@@ -16,9 +19,12 @@ export function createHealthHandler(dependencies: HealthDependencies) {
     }
 
     const resend = dependencies.resendConfigured() ? 'configured' : 'missing'
-    const ok = redis && resend === 'configured'
+    const turnstile = dependencies.turnstileConfigured() ? 'configured' : 'missing'
+    const pagespeedKey = dependencies.pagespeedKeyConfigured() ? 'configured' : 'missing'
+    const turnstileRequired = dependencies.production ?? process.env.NODE_ENV === 'production'
+    const ok = redis && resend === 'configured' && (!turnstileRequired || turnstile === 'configured')
     return Response.json(
-      { ok, redis, resend, trustProxy: dependencies.trustProxy() },
+      { ok, redis, resend, turnstile, pagespeedKey, trustProxy: dependencies.trustProxy() },
       { status: ok ? 200 : 503 },
     )
   }
@@ -32,6 +38,14 @@ export const GET = createHealthHandler({
     const apiKey = process.env.RESEND_API_KEY?.trim()
     const from = process.env.RESEND_FROM_EMAIL?.trim()
     return Boolean(apiKey && from)
+  },
+  turnstileConfigured() {
+    const secret = process.env.TURNSTILE_SECRET_KEY?.trim()
+    const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim()
+    return Boolean(secret && siteKey)
+  },
+  pagespeedKeyConfigured() {
+    return Boolean(process.env.PAGESPEED_API_KEY?.trim())
   },
   trustProxy() {
     return process.env.TRUST_CLOUDFLARE_PROXY === 'true'

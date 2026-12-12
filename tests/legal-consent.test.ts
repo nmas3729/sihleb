@@ -105,3 +105,12 @@ test('legal pages render without unresolved markers and keep one H1 and a last-u
     assert.match(html, /Last updated: 12 December 2026/)
   }
 })
+
+test('privacy policy contains the registered Information Officer details', () => {
+  const html = renderToStaticMarkup(createElement(PrivacyPolicyPage))
+  assert.match(html, /Mzoxolo Beqezi/)
+  assert.match(html, /2026-069307/)
+  assert.doesNotMatch(html, /\[PENDING/)
+  assert.equal((html.match(/<h1(?:\s[^>]*)?>/g) ?? []).length, 1)
+  assert.match(html, /Last updated: 12 December 2026/)
+})

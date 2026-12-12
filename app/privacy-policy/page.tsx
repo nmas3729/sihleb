@@ -22,7 +22,7 @@ export default function PrivacyPolicyPage() {
       <section>
         <h2>Who we are</h2>
         <p>SihleB Digital Studio is a division of NMAS INNOVATIONS (Pty) Ltd, registration number 2023/727067/07. You can contact us at <a href="mailto:hello@sihleb.co.za">hello@sihleb.co.za</a>.</p>
-        <p>Information Officer: Mzoxolo Beqezi, contact mzoxolo@sihleb.co.za.</p>
+        <p>Our Information Officer is Mzoxolo Beqezi, appointed on 10 May 2023 and registered with the Information Regulator of South Africa (registration number 2026-069307) for NMAS Innovations (Pty) Ltd, of which SihleB Digital Studio is a division. You can contact the Information Officer at mzoxolo@sihleb.co.za.</p>
         <p>Registered address: 1601 Senzo Crescent, Etwatwa Ext 2, Daveyton.</p>
       </section>
 

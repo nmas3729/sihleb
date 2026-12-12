@@ -9,6 +9,7 @@ export type ClientProject = {
   outcome?: string
   services?: string[]
   hostedBySihleB?: boolean
+  caseStudySlug?: string
 }
 
 export const clientProjects: ClientProject[] = [
@@ -22,6 +23,7 @@ export const clientProjects: ClientProject[] = [
     imageAlt: 'Travel Class SA website screenshot',
     services: ['Web design', 'Hosting'],
     hostedBySihleB: true,
+    caseStudySlug: 'eclipse-power-energy',
   },
   {
     name: 'Eclipse Power Energy',
@@ -33,6 +35,7 @@ export const clientProjects: ClientProject[] = [
     mobileImage: '/images/work/eclipse-power-energy-mobile.webp',
     imageAlt: 'Eclipse Power Energy website screenshot',
     hostedBySihleB: true,
+    caseStudySlug: 'lollys-nail-bar',
   },
   {
     name: 'Armstrong SVT',

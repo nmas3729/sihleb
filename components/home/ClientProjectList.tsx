@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
 import { clientProjects, type ClientProject } from '@/lib/client-projects'
+import { getPublishedCaseStudyBySlug } from '@/lib/case-studies'
 
 function publicImageExists(path: string | undefined): path is string {
   if (!path?.startsWith('/images/work/')) return false
@@ -60,6 +61,11 @@ export function ClientProjectList({ projects = clientProjects }: { projects?: re
                   rel="noopener noreferrer"
                 >
                   View live site <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              )}
+              {project.caseStudySlug && getPublishedCaseStudyBySlug(project.caseStudySlug) && (
+                <a className="client-project-case-study-link" href={`/work/${project.caseStudySlug}`}>
+                  View case study <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
               )}
             </div>

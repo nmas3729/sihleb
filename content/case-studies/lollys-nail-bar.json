@@ -1,0 +1,22 @@
+{
+  "slug": "lollys-nail-bar",
+  "title": "Lolly's Nail Bar",
+  "industry": "Beauty",
+  "liveUrl": "https://lollybeautybar.co.za",
+  "summary": "A nail studio website built around WhatsApp booking, services, a work gallery and clear studio policies.",
+  "overview": "Lolly's Nail Bar offers gel manicures and acrylic sculpt services. We designed and built its website to explain the services, show the studio's work and let customers book an appointment in one tap through WhatsApp.",
+  "delivered": [
+    "Custom website design and build",
+    "Services section for gel manicures and acrylic sculpt",
+    "Work gallery",
+    "WhatsApp booking with a prefilled message",
+    "FAQ and policies page",
+    "Search-friendly page metadata and social previews",
+    "Mobile-ready layout",
+    "Managed hosting by SihleB Digital Studio"
+  ],
+  "hostedBySihleB": true,
+  "results": [],
+  "consent": false,
+  "consentNote": "Set consent to true only after the client agrees in writing to a case-study page"
+}

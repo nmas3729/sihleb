@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Schema } from '@/components/Schema'
+import { CaseStudyContent } from '@/components/CaseStudyContent'
 import { Header } from '@/components/home/Header'
 import { Footer } from '@/components/home/Footer'
 import { getPublishedCaseStudies, getPublishedCaseStudyBySlug } from '@/lib/case-studies'
@@ -21,7 +22,7 @@ export async function generateMetadata({
   const caseStudy = getPublishedCaseStudyBySlug(slug)
   if (!caseStudy) notFound()
 
-  const descriptionText = `${caseStudy.client}: ${caseStudy.result}`.replace(/\s+/g, ' ').trim()
+  const descriptionText = caseStudy.summary.replace(/\s+/g, ' ').trim()
   const description = descriptionText.length > 160
     ? `${descriptionText.slice(0, 157).trimEnd()}...`
     : descriptionText
@@ -62,37 +63,20 @@ export default async function CaseStudyPage({
   if (!caseStudy) notFound()
 
   return (
-    <main id="top" tabIndex={-1} className="landing-page dark-section">
-      <Schema data={[
-        organizationSchema,
-        breadcrumbSchema([
-          { name: 'SihleB', path: '/' },
-          { name: 'Work', path: '/work' },
-          { name: caseStudy.title, path: `/work/${slug}` },
-        ]),
-      ]} />
+    <>
       <Header contactHref="/#contact" workHref="/work" />
-      <article>
-        <header className="landing-hero">
-          <div className="section-kicker">[ CASE STUDY / {caseStudy.client} ]</div>
-          <h1>{caseStudy.title}</h1>
-        </header>
-        <div className="landing-content">
-          <section>
-            <div className="section-kicker">[ THE CHALLENGE ]</div>
-            <p>{caseStudy.problem}</p>
-          </section>
-          <section>
-            <div className="section-kicker">[ THE SOLUTION ]</div>
-            <p>{caseStudy.solution}</p>
-          </section>
-          <section>
-            <div className="section-kicker">[ THE RESULT ]</div>
-            <p>{caseStudy.result}</p>
-          </section>
-        </div>
-      </article>
+      <main id="top" tabIndex={-1} className="landing-page dark-section case-study-page">
+        <Schema data={[
+          organizationSchema,
+          breadcrumbSchema([
+            { name: 'SihleB', path: '/' },
+            { name: 'Work', path: '/work' },
+            { name: caseStudy.title, path: `/work/${slug}` },
+          ]),
+        ]} />
+        <CaseStudyContent caseStudy={caseStudy} />
+      </main>
       <Footer />
-    </main>
+    </>
   )
 }

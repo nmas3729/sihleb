@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight, Check, ChevronDown } from 'lucide-react'
 import { ClientProjectList } from '@/components/home/ClientProjectList'
+import { getPublishedCaseStudies } from '@/lib/case-studies'
 import { PricingSignUpBonus } from '@/components/home/HomepageSections'
 import {
   CUSTOM_BUILD_PRICING_COPY,
@@ -126,6 +127,7 @@ export function PricingSections() {
 }
 
 export function ClientWorkSection() {
+  const publishedCaseStudies = getPublishedCaseStudies()
   return (
     <section className="client-portfolio dark-section">
       <div className="portfolio-head">
@@ -134,6 +136,9 @@ export function ClientWorkSection() {
       </div>
       <p className="client-portfolio-intro">Our portfolio includes client projects and NMAS Innovations, SihleB’s parent company and technology partner. Concept work is labelled separately.</p>
       <ClientProjectList />
+      {publishedCaseStudies.length > 0 && (
+        <p className="portfolio-note">Published case studies are linked from the projects above.</p>
+      )}
     </section>
   )
 }

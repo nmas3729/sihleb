@@ -40,6 +40,9 @@ export function ClientProjectList({ projects = clientProjects }: { projects?: re
               </div>
             )}
             <div className="client-project-content">
+              {project.hostedBySihleB && (
+                <span className="client-project-hosting-badge">Hosted by SihleB</span>
+              )}
               <span className="client-project-industry">{project.industry}</span>
               <h3>{project.name}</h3>
               {project.detail && <p className="client-project-detail">{project.detail}</p>}

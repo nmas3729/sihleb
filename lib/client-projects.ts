@@ -8,6 +8,7 @@ export type ClientProject = {
   imageAlt?: string
   outcome?: string
   services?: string[]
+  hostedBySihleB?: boolean
 }
 
 export const clientProjects: ClientProject[] = [
@@ -19,6 +20,8 @@ export const clientProjects: ClientProject[] = [
     image: '/images/work/travel-class-sa-desktop.webp',
     mobileImage: '/images/work/travel-class-sa-mobile.webp',
     imageAlt: 'Travel Class SA website screenshot',
+    services: ['Web design', 'Hosting'],
+    hostedBySihleB: true,
   },
   {
     name: 'Eclipse Power Energy',
@@ -29,6 +32,7 @@ export const clientProjects: ClientProject[] = [
     image: '/images/work/eclipse-power-energy-desktop.webp',
     mobileImage: '/images/work/eclipse-power-energy-mobile.webp',
     imageAlt: 'Eclipse Power Energy website screenshot',
+    hostedBySihleB: true,
   },
   {
     name: 'Armstrong SVT',
@@ -38,6 +42,8 @@ export const clientProjects: ClientProject[] = [
     image: '/images/work/armstrong-svt-desktop.webp',
     mobileImage: '/images/work/armstrong-svt-mobile.webp',
     imageAlt: 'Armstrong SVT website screenshot',
+    services: ['Web design', 'Hosting'],
+    hostedBySihleB: true,
   },
   {
     name: 'Siko Mining Services',
@@ -47,6 +53,8 @@ export const clientProjects: ClientProject[] = [
     image: '/images/work/siko-mining-services-desktop.webp',
     mobileImage: '/images/work/siko-mining-services-mobile.webp',
     imageAlt: 'Siko Mining Services website screenshot',
+    services: ['Web design', 'Hosting'],
+    hostedBySihleB: true,
   },
   {
     name: 'Lolly Beauty Bar',
@@ -57,6 +65,7 @@ export const clientProjects: ClientProject[] = [
     image: '/images/work/lolly-beauty-bar-desktop.webp',
     mobileImage: '/images/work/lolly-beauty-bar-mobile.webp',
     imageAlt: 'Lolly Beauty Bar website screenshot',
+    hostedBySihleB: true,
   },
   {
     name: 'NMAS Innovations',
@@ -66,5 +75,7 @@ export const clientProjects: ClientProject[] = [
     image: '/images/work/nmas-innovations-desktop.webp',
     mobileImage: '/images/work/nmas-innovations-mobile.webp',
     imageAlt: 'NMAS Innovations website screenshot',
+    services: ['Web design', 'Hosting'],
+    hostedBySihleB: true,
   },
 ]

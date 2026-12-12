@@ -216,6 +216,7 @@ export function LocationLandingPage({ slug, page }: { slug: LocationSlug; page: 
           These selected project examples from our wider portfolio illustrate different ways a website can present services, products and enquiries.
           They are not represented as clients based in {page.location}.
         </p>
+        <p className="location-section-intro">Every website listed here is hosted and supported by SihleB Digital Studio.</p>
         <div className="location-project-grid">
           {projects.map(project => (
             <article key={project.name}>

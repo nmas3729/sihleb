@@ -51,3 +51,11 @@ test('NMAS is identified as the parent company and links to its official website
 test('Armstrong SVT remains in the public client portfolio', () => {
   assert.equal(clientProjects.some(project => project.name === 'Armstrong SVT'), true)
 })
+
+test('all listed projects are hosted by SihleB and include hosting in their services', () => {
+  assert.equal(clientProjects.length, 6)
+  for (const project of clientProjects) {
+    assert.equal(project.hostedBySihleB, true, `${project.name} should be hosted by SihleB`)
+    assert.ok(project.services?.includes('Hosting'), `${project.name} should include Hosting`)
+  }
+})

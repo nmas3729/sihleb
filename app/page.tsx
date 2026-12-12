@@ -140,9 +140,10 @@ export default async function Page() {
           <div><div className="section-kicker">[ CLIENT WORK ]</div><h2>OUR WORK AND<br /><em>CLIENT PROJECTS.</em></h2></div>
           <Link className="text-link light-link" href="/work">MORE ABOUT OUR WORK <ArrowUpRight size={15} /></Link>
         </div>
-        <p className="client-portfolio-intro">Here are some of the projects we&apos;ve worked on, including selected work completed alongside our parent company and technology partner, NMAS Innovations. Concept projects are identified separately.</p>
+        <p className="client-portfolio-intro">Here are some of the projects we&apos;ve worked on, including selected work completed alongside our parent company and technology partner, NMAS Innovations. Concept projects are identified separately. Every website listed here is hosted and supported by SihleB Digital Studio.</p>
         <ClientProjectList />
         <Link className="button button-blue client-portfolio-cta" href="#contact">DISCUSS YOUR PROJECT <ArrowUpRight size={15} aria-hidden="true" /></Link>
+        <Link className="client-portfolio-hosting-link" href="/website-hosting-south-africa">See how our hosting works <ArrowUpRight size={15} aria-hidden="true" /></Link>
       </section>
 
       <section id="services" className="services section-light">

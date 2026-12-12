@@ -70,7 +70,7 @@ function AuditResults({ result }: { result: AuditResult }) {
       )}
       <div className="audit-cta">
         <Link className="button button-blue" href="/#contact">Want these fixed? Talk to SihleB <ArrowUpRight size={16} /></Link>
-        <WhatsAppLink className="button whatsapp-button" ariaLabel="Talk to SihleB on WhatsApp">WHATSAPP</WhatsAppLink>
+        <WhatsAppLink className="button whatsapp-button" ariaLabel="WhatsApp with SihleB">WHATSAPP</WhatsAppLink>
       </div>
     </section>
   )

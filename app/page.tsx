@@ -8,7 +8,7 @@ import { ProjectEnquiryForm } from '@/components/home/ProjectEnquiryForm'
 import { ClientProjectList } from '@/components/home/ClientProjectList'
 import { Footer } from '@/components/home/Footer'
 import { GoogleReviews } from '@/components/GoogleReviews'
-import { HeroDeviceVisual } from '@/components/home/HeroDeviceVisual'
+import { HeroShowcase } from '@/components/HeroShowcase'
 import { ScrollReveal } from '@/components/ScrollReveal'
 import { SpotlightCards } from '@/components/SpotlightCards'
 import { InsightsPreviewSection } from '@/components/home/InsightsPreviewSection'
@@ -117,6 +117,11 @@ export default async function Page() {
           <p className="hero-positioning">Your Website Should Make You Money. Not Just Look Pretty.</p>
           <div className="hero-rule"><i /><i /><i /></div>
           <p className="hero-lede">Based in Gauteng, SihleB Digital Studio designs and builds custom websites, web applications and online stores for businesses across South Africa, with hosting and technical support available after launch.</p>
+          <div className="hero-actions">
+            <a className="button button-blue" href="#contact">GET YOUR WEBSITE <ArrowUpRight size={16} /></a>
+            <a className="text-link" href="#work">EXPLORE OUR WORK <ArrowDownRight size={16} /></a>
+            <Link className="text-link" href="/free-website-audit">GET A FREE WEBSITE CHECK <ArrowUpRight size={16} /></Link>
+          </div>
           <aside className="hero-delivery" aria-label="Website delivery timeframe">
             <strong>7–14</strong>
             <div>
@@ -124,13 +129,8 @@ export default async function Page() {
               <p>The timeline starts once the project scope, initial payment and required content are confirmed. Larger projects and custom integrations may take longer.</p>
             </div>
           </aside>
-          <div className="hero-actions">
-            <a className="button button-blue" href="#contact">GET YOUR WEBSITE <ArrowUpRight size={16} /></a>
-            <a className="text-link" href="#work">EXPLORE OUR WORK <ArrowDownRight size={16} /></a>
-            <Link className="text-link" href="/free-website-audit">GET A FREE WEBSITE CHECK <ArrowUpRight size={16} /></Link>
-          </div>
         </div>
-        <HeroDeviceVisual />
+        <HeroShowcase variant="full" />
         <div className="hero-footer"><span>EST. 2023 / SOUTH AFRICA</span><span>SCROLL TO EXPLORE <ArrowDownRight size={15} /></span></div>
       </section>
 

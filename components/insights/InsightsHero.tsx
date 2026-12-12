@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { HeroShowcase } from '@/components/HeroShowcase'
 import { ArrowUpRight } from 'lucide-react'
 import type { Insight } from '@/lib/insights'
 import { formatInsightDate } from './format-date'
@@ -18,6 +19,7 @@ export function InsightsHero({ featuredInsight }: { featuredInsight?: Insight })
             businesses.
           </p>
         </div>
+        <HeroShowcase variant="compact" />
 
         {featuredInsight && (
           <Link className="insights-featured" href={`/insights/${featuredInsight.slug}`}>

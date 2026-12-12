@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { Schema } from '@/components/Schema'
 import { Footer } from '@/components/home/Footer'
 import { Header } from '@/components/home/Header'
+import { HeroShowcase } from '@/components/HeroShowcase'
 import { AboutSections, ClientWorkSection, ConceptWorkSection, PricingSections } from '@/components/home/SeparatedPageSections'
 import {
   ESSENTIAL_PRICE,
@@ -215,7 +216,7 @@ export default async function LandingPage({ params }: { params: Promise<{ slug: 
     <Header contactHref={contactHref} workHref="/work" />
     <main id="top" tabIndex={-1} className="landing-page dark-section">
       <Schema data={schema} />
-    <section className="landing-hero"><div className="section-kicker">[ {page.eyebrow} ]</div><h1>{page.heading}</h1><p>{page.intro}</p><div className="landing-actions"><Link href={contactHref} className="button button-blue">{'ctaLabel' in page ? page.ctaLabel : 'GET YOUR WEBSITE'}</Link><Link href="/pricing" className="landing-text-link">VIEW PRICING</Link></div></section>
+    <section className="landing-hero"><div className="section-kicker">[ {page.eyebrow} ]</div><h1>{page.heading}</h1><p>{page.intro}</p><div className="landing-actions"><Link href={contactHref} className="button button-blue">{'ctaLabel' in page ? page.ctaLabel : 'GET YOUR WEBSITE'}</Link><Link href="/pricing" className="landing-text-link">VIEW PRICING</Link></div><HeroShowcase variant="compact" /></section>
     <section className="landing-content"><div className="section-kicker">[ WHAT THIS INCLUDES ]</div><div className="landing-points">{page.points.map((point, index) => <div key={point}><span>0{index + 1}</span><h2>{point}</h2></div>)}</div><div className="landing-related"><strong>Explore related pages</strong>{page.related.map(related => {
       const relatedPage = pages[related as Slug]
       const relatedLocationPage = locationPages[related as LocationSlug]

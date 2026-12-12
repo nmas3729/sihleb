@@ -38,6 +38,7 @@ yarn-error.log*
 # audit outputs
 AUDIT.md
 AUDIT/
+.ui-audit/
 
 # vercel
 .vercel

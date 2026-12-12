@@ -9,7 +9,7 @@ export function FormContactOptions() {
         <ProtectedEmailLink variant="contact" />
         <WhatsAppLink
           className="button button-outline"
-          ariaLabel="Chat with SihleB on WhatsApp"
+          ariaLabel="Chat on WhatsApp with SihleB"
         >
           CHAT ON WHATSAPP
         </WhatsAppLink>

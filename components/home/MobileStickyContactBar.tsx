@@ -11,20 +11,27 @@ export function MobileStickyContactBar() {
 
   useEffect(() => {
     const footer = document.querySelector('.site-footer')
-    const contact = document.querySelector('.final-cta')
+    const primaryActions = [...document.querySelectorAll<HTMLElement>(
+      '.landing-actions, .hero-actions, .audit-hero .button, .final-cta .button',
+    )]
     let footerVisible = false
-    let contactVisible = false
     let formFocused = false
-    const updateVisibility = () => setHidden(footerVisible || contactVisible || formFocused)
+    const visiblePrimaryActions = new Set<Element>()
+    const updateVisibility = () => setHidden(
+      footerVisible || visiblePrimaryActions.size > 0 || formFocused,
+    )
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (entry.target === footer) footerVisible = entry.isIntersecting
-        if (entry.target === contact) contactVisible = entry.isIntersecting
+        if (entry.target instanceof HTMLElement && primaryActions.includes(entry.target)) {
+          if (entry.isIntersecting) visiblePrimaryActions.add(entry.target)
+          else visiblePrimaryActions.delete(entry.target)
+        }
       }
       updateVisibility()
     })
     if (footer) observer.observe(footer)
-    if (contact) observer.observe(contact)
+    for (const action of primaryActions) observer.observe(action)
 
     const onFocusIn = (event: FocusEvent) => {
       formFocused = event.target instanceof Element && Boolean(event.target.closest('.project-form'))

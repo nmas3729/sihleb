@@ -107,7 +107,7 @@ export function CaseStudyContent({ caseStudy }: { caseStudy: CaseStudy }) {
         <h2>Ready to discuss a project?</h2>
         <div>
           <Link className="button button-blue" href="/#contact">Talk to SihleB <ArrowUpRight size={16} /></Link>
-          <WhatsAppLink className="button whatsapp-button" ariaLabel="Chat with SihleB on WhatsApp">WHATSAPP</WhatsAppLink>
+          <WhatsAppLink className="button whatsapp-button" ariaLabel="WhatsApp with SihleB">WHATSAPP</WhatsAppLink>
         </div>
       </section>
     </article>

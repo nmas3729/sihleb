@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { Schema } from '@/components/Schema'
 import { Footer } from '@/components/home/Footer'
 import { Header, WhatsAppLink } from '@/components/home/Header'
+import { HeroShowcase } from '@/components/HeroShowcase'
 import { clientProjects } from '@/lib/client-projects'
 import type { LocationPage, LocationSlug } from '@/lib/location-pages'
 import { getLocationPageRobots, locationPages } from '@/lib/location-pages'
@@ -109,19 +110,20 @@ export function LocationLandingPage({ slug, page }: { slug: LocationSlug; page: 
         <p className="location-brand-line">Your Website Should Make You Money. Not Just Look Pretty.</p>
         <p>{page.intro}</p>
         <p className="location-base-note">Based in Gauteng · Serving businesses remotely across South Africa</p>
-        <aside className="delivery-note" aria-label="Website delivery timeframe">
-          <strong>7–14 DAYS</strong>
-          <p>{WEBSITE_DELIVERY_TIMELINE_COPY}</p>
-        </aside>
         <div className="landing-actions">
           <Link href="/#contact" className="button button-blue">
             REQUEST A WEBSITE QUOTE <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
           <Link href="/pricing" className="landing-text-link">VIEW WEBSITE PACKAGES</Link>
-          <WhatsAppLink className="location-whatsapp" ariaLabel={`Chat with SihleB about a ${page.location} website project`}>
+          <WhatsAppLink className="location-whatsapp" ariaLabel={`Chat on WhatsApp with SihleB about a ${page.location} website project`}>
             CHAT ON WHATSAPP
           </WhatsAppLink>
         </div>
+        <aside className="delivery-note" aria-label="Website delivery timeframe">
+          <strong>7–14 DAYS</strong>
+          <p>{WEBSITE_DELIVERY_TIMELINE_COPY}</p>
+        </aside>
+        <HeroShowcase variant="compact" locationDisclaimer={page.location} />
       </section>
 
       <section className="landing-content location-services" aria-labelledby="location-services-heading">
@@ -295,7 +297,7 @@ export function LocationLandingPage({ slug, page }: { slug: LocationSlug; page: 
         </div>
         <div className="location-final-actions">
           <Link href="/#contact" className="button button-blue">DISCUSS YOUR PROJECT <ArrowUpRight size={16} aria-hidden="true" /></Link>
-          <WhatsAppLink className="location-whatsapp" ariaLabel={`Chat with SihleB about a ${page.location} website project`}>
+          <WhatsAppLink className="location-whatsapp" ariaLabel={`Chat on WhatsApp with SihleB about a ${page.location} website project`}>
             CHAT ON WHATSAPP
           </WhatsAppLink>
         </div>

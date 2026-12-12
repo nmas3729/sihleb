@@ -3,6 +3,7 @@ import { headers } from 'next/headers'
 import { Header } from '@/components/home/Header'
 import { Footer } from '@/components/home/Footer'
 import { WebsiteAuditForm } from '@/components/home/WebsiteAuditForm'
+import { HeroShowcase } from '@/components/HeroShowcase'
 
 export const metadata: Metadata = {
   title: 'Free Website Speed and SEO Check | SihleB',
@@ -26,6 +27,7 @@ export default async function FreeWebsiteAuditPage() {
           <p className="section-kicker">[ FREE WEBSITE CHECK ]</p>
           <h1>Free website speed and SEO check</h1>
           <p>See how your website performs on mobile, including accessibility, best practices, SEO, loading speed and the biggest improvement opportunities.</p>
+          <HeroShowcase variant="compact" />
           <WebsiteAuditForm nonce={nonce} />
         </section>
       </main>

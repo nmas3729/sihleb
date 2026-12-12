@@ -6,6 +6,7 @@ import { Schema } from '@/components/Schema'
 import { Footer } from '@/components/home/Footer'
 import { Header } from '@/components/home/Header'
 import { ExpressEnquiryForm } from '@/components/home/ExpressEnquiryForm'
+import { HeroShowcase } from '@/components/HeroShowcase'
 import {
   EXPRESS_CONTENT,
   EXPRESS_PAYMENT_OPTIONS,
@@ -36,6 +37,7 @@ export default async function ExpressPage() {
           <a className="button button-blue" href="#express-pricing">{EXPRESS_CONTENT.continueLabel} <ArrowDownRight size={16} /></a>
           <a className="landing-text-link" href="#express-intake">{EXPRESS_CONTENT.startLabel} <ArrowUpRight size={15} /></a>
         </div>
+        <HeroShowcase variant="compact" />
       </section>
 
       <section className="express-personalization section-light" aria-labelledby="express-personalization-heading">

@@ -229,15 +229,15 @@ export function ConceptWorkSection() {
       </div>
       <p className="portfolio-note">These are visual concepts created to show possible design directions. They are not client projects or claims of business results.</p>
       <div className="project-grid">
-        <Link className="project project-main" href="/#contact" aria-label="Discuss an After Dark hospitality concept">
+        <Link className="project project-main" href="/#contact">
           <div className="project-art art-one"><span>AFTER<br />DARK</span><b>AD</b></div>
           <div className="project-meta"><span>CONCEPT DIRECTION / HOSPITALITY</span><ArrowUpRight size={19} /></div>
         </Link>
-        <Link className="project project-side" href="/#contact" aria-label="Discuss a Field Notes consulting concept">
+        <Link className="project project-side" href="/#contact">
           <div className="project-art art-two"><span>FIELD<br />NOTES</span><div className="grid-mark">{'///'}</div></div>
           <div className="project-meta"><span>CONCEPT DIRECTION / CONSULTING</span><ArrowUpRight size={19} /></div>
         </Link>
-        <Link className="project project-wide" href="/#contact" aria-label="Discuss a Good Work creative studio concept">
+        <Link className="project project-wide" href="/#contact">
           <div className="project-art art-three"><span>THE<br />GOOD<br /><i>WORK</i></span><div className="circle-mark">TGW</div></div>
           <div className="project-meta"><span>CONCEPT DIRECTION / CREATIVE STUDIO</span><ArrowUpRight size={19} /></div>
         </Link>

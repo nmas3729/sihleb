@@ -143,6 +143,14 @@ export function Header({ contactHref = '#contact', workHref = '#work' }: HeaderP
         {menuOpen ? <X /> : <Menu />}
       </button>
     </nav>
+    <noscript>
+      <nav className="noscript-mobile-nav" aria-label="Primary navigation">
+        <Link href="/web-design-south-africa">Services</Link>
+        <Link href={workHref}>Work</Link>
+        <Link href="/pricing">Pricing</Link>
+        <Link href="/about">About</Link>
+      </nav>
+    </noscript>
     {menuOpen && (
       <div ref={mobileMenuRef} id="home-mobile-navigation" className="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
         <Link href="/web-design-south-africa" onClick={() => closeMenu(false)}>Services</Link>

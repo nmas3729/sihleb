@@ -48,7 +48,7 @@ export function Footer() {
           <ProtectedEmailLink variant="inline" />
           <WhatsAppLink
             className="footer-whatsapp-button"
-            ariaLabel="Chat with SihleB on WhatsApp"
+            ariaLabel="WhatsApp"
           >
             WHATSAPP
           </WhatsAppLink>

@@ -120,6 +120,7 @@ export default function Page() {
           <div className="hero-actions">
             <a className="button button-blue" href="#contact">GET YOUR WEBSITE <ArrowUpRight size={16} /></a>
             <a className="text-link" href="#work">EXPLORE OUR WORK <ArrowDownRight size={16} /></a>
+            <Link className="text-link" href="/free-website-audit">GET A FREE WEBSITE CHECK <ArrowUpRight size={16} /></Link>
           </div>
         </div>
         <div className="hero-footer"><span>EST. 2023 / SOUTH AFRICA</span><span>SCROLL TO EXPLORE <ArrowDownRight size={15} /></span></div>

@@ -5,7 +5,7 @@ import { getIndexableLocationPageSlugs, locationPages } from '@/lib/location-pag
 import { siteUrl } from '@/lib/seo'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ['', 'web-development-johannesburg', 'ecommerce-website-design-south-africa', 'website-hosting-south-africa', 'website-maintenance', 'seo-web-design', 'custom-software-south-africa', 'pricing', 'express', 'work', 'about', 'concept-work', 'privacy-policy', 'terms', 'cookie-policy'] as const
+  const routes = ['', 'web-development-johannesburg', 'ecommerce-website-design-south-africa', 'website-hosting-south-africa', 'website-maintenance', 'seo-web-design', 'custom-software-south-africa', 'pricing', 'express', 'work', 'about', 'concept-work', 'free-website-audit', 'privacy-policy', 'terms', 'cookie-policy'] as const
   const staticRouteLastModified: Record<(typeof routes)[number], string> = {
     '': '2026-12-11',
     'web-development-johannesburg': '2026-12-11',
@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     work: '2026-12-11',
     about: '2026-12-11',
     'concept-work': '2026-12-11',
+    'free-website-audit': '2026-12-12',
     'privacy-policy': '2026-12-12',
     terms: '2026-12-12',
     'cookie-policy': '2026-12-12',

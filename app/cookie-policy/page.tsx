@@ -31,7 +31,7 @@ export default function CookiePolicyPage() {
 
       <section>
         <h2>Security checks</h2>
-        <p>Cloudflare Turnstile is used as a security measure on enquiry and website audit forms. It may process technical information needed to assess automated abuse. <strong>[PENDING: confirm wording with legal adviser]</strong></p>
+        <p>Cloudflare Turnstile is used as a security measure on enquiry and website audit forms. It may process technical information needed to assess automated abuse.</p>
       </section>
 
       <section>

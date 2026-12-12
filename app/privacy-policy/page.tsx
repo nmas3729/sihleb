@@ -22,8 +22,8 @@ export default function PrivacyPolicyPage() {
       <section>
         <h2>Who we are</h2>
         <p>SihleB Digital Studio is a division of NMAS INNOVATIONS (Pty) Ltd, registration number 2023/727067/07. You can contact us at <a href="mailto:hello@sihleb.co.za">hello@sihleb.co.za</a>.</p>
-        <p><strong>[PENDING: Information Officer name and details]</strong></p>
-        <p><strong>[PENDING: registered address]</strong></p>
+        <p>Information Officer: Mzoxolo Beqezi, contact mzoxolo@sihleb.co.za.</p>
+        <p>Registered address: 1601 Senzo Crescent, Etwatwa Ext 2, Daveyton.</p>
       </section>
 
       <section>
@@ -39,7 +39,8 @@ export default function PrivacyPolicyPage() {
 
       <section>
         <h2>Service providers</h2>
-        <p>We use Resend to deliver emails, Upstash to apply rate limits and securely store enquiries, Google Analytics when you accept analytics cookies, Cloudflare for security, delivery and Turnstile security checks, our hosting provider, and Google PageSpeed Insights when you submit a website for a free audit. PageSpeed processes the submitted public website URL to produce the speed and SEO report. <strong>[PENDING: confirm wording]</strong></p>
+        <p>We use Resend to deliver emails, Upstash to apply rate limits and securely store enquiries, Google Analytics when you accept analytics cookies, Cloudflare for security, delivery and Turnstile security checks, our hosting provider, and Google PageSpeed Insights when you submit a website for a free audit. When you use our free website check, the web address you enter is sent to Google&apos;s PageSpeed Insights service to generate your report. We use Cloudflare Turnstile on our forms to help prevent spam and abuse; Cloudflare may process technical information from your browser for this purpose.</p>
+        <p>Some of our service providers may process information outside South Africa; we take reasonable steps to ensure it is protected.</p>
       </section>
 
       <section>

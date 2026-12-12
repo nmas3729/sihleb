@@ -13,6 +13,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
+    "check:legal": "node scripts/check-legal-markers.mjs",
     "export-leads": "tsx scripts/export-leads.mjs",
     "retry-leads": "tsx scripts/retry-failed-notifications.mjs",
     "purge-leads": "tsx scripts/purge-old-leads.mjs"

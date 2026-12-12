@@ -28,8 +28,8 @@ export default function TermsPage() {
       <section>
         <h2>Pricing and payment</h2>
         <p>Prices are stated in South African rand (ZAR). SihleB Digital Studio is not VAT registered.</p>
-        <p><strong>[PENDING: payment terms]</strong></p>
-        <p><strong>[PENDING: refund policy]</strong></p>
+        <p>A 50% deposit is required to start a project. The balance is confirmed in each written quote.</p>
+        <p>Cancellation, refund and change terms for each project are set out in the written quote or agreement for that project.</p>
       </section>
 
       <section>
@@ -45,8 +45,8 @@ export default function TermsPage() {
 
       <section>
         <h2>Liability and governing law</h2>
-        <p><strong>[PENDING: liability limits]</strong></p>
-        <p><strong>[PENDING: governing law details]</strong></p>
+        <p>Our liability is governed by the written agreement for each project and applicable South African law.</p>
+        <p>These terms are governed by the laws of the Republic of South Africa.</p>
       </section>
     </LegalPage>
   )

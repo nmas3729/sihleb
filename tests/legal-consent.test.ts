@@ -13,6 +13,9 @@ import {
   setAnalyticsConsent,
 } from '../lib/analytics-consent.ts'
 import { trackEvent } from '../lib/analytics.ts'
+import PrivacyPolicyPage from '../app/privacy-policy/page.tsx'
+import TermsPage from '../app/terms/page.tsx'
+import CookiePolicyPage from '../app/cookie-policy/page.tsx'
 
 test('analytics is inert before consent and only sends after acceptance', () => {
   const values = new Map<string, string>()
@@ -50,6 +53,8 @@ test('analytics is inert before consent and only sends after acceptance', () => 
     analyticsInit.indexOf("window.__sihlebAnalyticsConsent === 'accepted'") <
       analyticsInit.indexOf('G-6FX0L2L9GN'),
   )
+
+  Reflect.deleteProperty(globalThis, 'window')
 })
 
 test('consent banner renders no analytics script before a choice and exposes accept and decline', () => {
@@ -89,5 +94,14 @@ test('legal routes are in the sitemap and contain one H1 and a last-updated line
   for (const route of ['privacy-policy', 'terms', 'cookie-policy']) {
     const source = readFileSync(`app/${route}/page.tsx`, 'utf8')
     assert.doesNotMatch(source, /<h1(?:\s[^>]*)?>/)
+  }
+})
+
+test('legal pages render without unresolved markers and keep one H1 and a last-updated line', () => {
+  for (const Page of [PrivacyPolicyPage, TermsPage, CookiePolicyPage]) {
+    const html = renderToStaticMarkup(createElement(Page))
+    assert.doesNotMatch(html, /\[PENDING/)
+    assert.equal((html.match(/<h1(?:\s[^>]*)?>/g) ?? []).length, 1)
+    assert.match(html, /Last updated: 12 December 2026/)
   }
 })

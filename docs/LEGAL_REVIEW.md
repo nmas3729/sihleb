@@ -2,16 +2,17 @@
 
 The public legal pages contain draft text and must be reviewed by a qualified South African legal professional before reliance.
 
-## Pending markers
+## Finalised text for legal review
 
-- `app/privacy-policy/page.tsx`: `[PENDING: Information Officer name and details]`
-- `app/privacy-policy/page.tsx`: `[PENDING: registered address]`
-- `app/terms/page.tsx`: `[PENDING: payment terms]`
-- `app/terms/page.tsx`: `[PENDING: refund policy]`
-- `app/terms/page.tsx`: `[PENDING: liability limits]`
-- `app/terms/page.tsx`: `[PENDING: governing law details]`
-- `app/privacy-policy/page.tsx`: `[PENDING: confirm wording]` for PageSpeed and Cloudflare Turnstile processing
-- `app/cookie-policy/page.tsx`: `[PENDING: confirm wording with legal adviser]`
+- `app/privacy-policy/page.tsx`: “Information Officer: Mzoxolo Beqezi, contact mzoxolo@sihleb.co.za.” — for review by a qualified South African legal professional.
+- `app/privacy-policy/page.tsx`: “Registered address: 1601 Senzo Crescent, Etwatwa Ext 2, Daveyton.” — for review by a qualified South African legal professional.
+- `app/privacy-policy/page.tsx`: “When you use our free website check, the web address you enter is sent to Google's PageSpeed Insights service to generate your report.” — for review by a qualified South African legal professional.
+- `app/privacy-policy/page.tsx`: “We use Cloudflare Turnstile on our forms to help prevent spam and abuse; Cloudflare may process technical information from your browser for this purpose.” — for review by a qualified South African legal professional.
+- `app/privacy-policy/page.tsx`: “Some of our service providers may process information outside South Africa; we take reasonable steps to ensure it is protected.” — for review by a qualified South African legal professional.
+- `app/terms/page.tsx`: “A 50% deposit is required to start a project. The balance is confirmed in each written quote.” — for review by a qualified South African legal professional.
+- `app/terms/page.tsx`: “Cancellation, refund and change terms for each project are set out in the written quote or agreement for that project.” — for review by a qualified South African legal professional.
+- `app/terms/page.tsx`: “Our liability is governed by the written agreement for each project and applicable South African law.” — for review by a qualified South African legal professional.
+- `app/terms/page.tsx`: “These terms are governed by the laws of the Republic of South Africa.” — for review by a qualified South African legal professional.
 
 ## Review checklist
 
@@ -26,3 +27,10 @@ The public legal pages contain draft text and must be reviewed by a qualified So
 - Confirm governing law, jurisdiction and dispute-resolution procedures.
 - Confirm the cookie and analytics notice matches the live Google Analytics configuration.
 - Confirm all service, hosting, domain, email, delivery and support statements against current contracts.
+- Confirm the cross-border transfer wording for Resend, Upstash, Cloudflare and Google.
+- Confirm whether a PAIA manual or any registration with the Information Regulator is required.
+- Confirm Information Officer registration requirements and the published details.
+- Confirm whether a consent checkbox is required for the free website audit tool.
+- Confirm the cancellation, refund and liability wording.
+- Confirm whether a written project agreement template is required and review its consistency with these terms.
+- Confirm whether the published address should be the registered office.

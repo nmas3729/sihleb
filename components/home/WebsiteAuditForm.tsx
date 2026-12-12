@@ -1,11 +1,14 @@
 'use client'
 
 import Link from 'next/link'
-import { FormEvent, useState } from 'react'
+import { FormEvent, useRef, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { trackEvent } from '@/lib/analytics'
 import { WhatsAppLink } from '@/components/home/Header'
 import { TurnstileWidget } from '@/components/TurnstileWidget'
+import { MessageSentPanel } from '@/components/MessageSentPanel'
+import { FormContactOptions } from '@/components/FormContactOptions'
+import { createSubmissionGuard, isSubmitDisabled } from '@/lib/form-submit'
 
 type AuditResult = {
   performance: number
@@ -74,11 +77,12 @@ function AuditResults({ result }: { result: AuditResult }) {
 }
 
 export function WebsiteAuditForm({ nonce }: { nonce?: string }) {
+  const formRef = useRef<HTMLFormElement>(null)
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'pending' | 'error'>('idle')
   const [result, setResult] = useState<AuditResult | null>(null)
-  const [pendingMessage, setPendingMessage] = useState('')
   const [turnstileToken, setTurnstileToken] = useState('')
   const [turnstileResetKey, setTurnstileResetKey] = useState(0)
+  const submittingRef = useRef(createSubmissionGuard())
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -88,9 +92,9 @@ export function WebsiteAuditForm({ nonce }: { nonce?: string }) {
       setStatus('error')
       return
     }
+    if (!submittingRef.current.tryStart()) return
     setStatus('loading')
     setResult(null)
-    setPendingMessage('')
     trackEvent('audit_started')
 
     try {
@@ -107,7 +111,6 @@ export function WebsiteAuditForm({ nonce }: { nonce?: string }) {
         setStatus('success')
         trackEvent('audit_completed')
       } else {
-        setPendingMessage(payload.message)
         setStatus('pending')
         trackEvent('audit_failed')
       }
@@ -117,12 +120,32 @@ export function WebsiteAuditForm({ nonce }: { nonce?: string }) {
     } catch {
       setStatus('error')
       trackEvent('audit_failed')
+    } finally {
+      submittingRef.current.finish()
     }
+  }
+
+  const resetForm = () => {
+    formRef.current?.reset()
+    submittingRef.current.finish()
+    setStatus('idle')
+    setResult(null)
+    setTurnstileToken('')
+    setTurnstileResetKey(key => key + 1)
+  }
+
+  if (status === 'success' || status === 'pending') {
+    return (
+      <>
+        <MessageSentPanel onSendAnother={resetForm} />
+        {result && <AuditResults result={result} />}
+      </>
+    )
   }
 
   return (
     <>
-      <form className="project-form audit-form" onSubmit={handleSubmit} aria-busy={status === 'loading'}>
+      <form ref={formRef} className="project-form audit-form" onSubmit={handleSubmit} aria-busy={status === 'loading'}>
         <div className="form-grid">
           <label className="audit-url-field">
             <span>WEBSITE URL</span>
@@ -142,18 +165,16 @@ export function WebsiteAuditForm({ nonce }: { nonce?: string }) {
           </div>
         </div>
         <TurnstileWidget nonce={nonce} resetKey={turnstileResetKey} onTokenChange={setTurnstileToken} />
-        <button className="button button-blue audit-submit" type="submit" disabled={status === 'loading'}>
-          {status === 'loading' ? 'CHECKING YOUR WEBSITE…' : 'GET MY FREE CHECK'} <ArrowUpRight size={16} />
+        <p className="form-security-helper">Complete the security check, then press Send</p>
+        <button className="button button-blue form-submit-button audit-submit" type="submit" disabled={isSubmitDisabled(status, turnstileToken)}>
+          {status === 'loading'
+            ? <><span className="button-spinner" aria-hidden="true" /> SENDING…</>
+            : <>GET MY FREE CHECK <ArrowUpRight size={16} /></>}
         </button>
         <p className="form-privacy-notice">
           We use your details only to respond to your enquiry. Read our <Link href="/privacy-policy">privacy policy</Link>.
         </p>
-        {status === 'pending' && (
-          <div className="form-status form-status-success" role="status" aria-live="polite">
-            <strong>REPORT PENDING.</strong>
-            <span>{pendingMessage}</span>
-          </div>
-        )}
+        <FormContactOptions />
         {status === 'error' && (
           <div className="form-status form-status-error" role="alert">
             <strong>CHECK UNAVAILABLE.</strong>
@@ -165,7 +186,6 @@ export function WebsiteAuditForm({ nonce }: { nonce?: string }) {
           </div>
         )}
       </form>
-      {result && <AuditResults result={result} />}
     </>
   )
 }

@@ -7,6 +7,7 @@ type HealthDependencies = {
   pagespeedKeyConfigured(): boolean
   trustProxy(): boolean
   production?: boolean
+  missingEnv?: string[]
 }
 
 export function createHealthHandler(dependencies: HealthDependencies) {
@@ -21,10 +22,16 @@ export function createHealthHandler(dependencies: HealthDependencies) {
     const resend = dependencies.resendConfigured() ? 'configured' : 'missing'
     const turnstile = dependencies.turnstileConfigured() ? 'configured' : 'missing'
     const pagespeedKey = dependencies.pagespeedKeyConfigured() ? 'configured' : 'missing'
-    const turnstileRequired = dependencies.production ?? process.env.NODE_ENV === 'production'
-    const ok = redis && resend === 'configured' && (!turnstileRequired || turnstile === 'configured')
+    const production = dependencies.production ?? process.env.NODE_ENV === 'production'
+    const missing = dependencies.missingEnv ?? getMissingEnvNames()
+    const ok = !production || (
+      redis &&
+      resend === 'configured' &&
+      turnstile === 'configured' &&
+      dependencies.trustProxy()
+    )
     return Response.json(
-      { ok, redis, resend, turnstile, pagespeedKey, trustProxy: dependencies.trustProxy() },
+      { ok, redis, resend, turnstile, pagespeedKey, trustProxy: dependencies.trustProxy(), missing },
       { status: ok ? 200 : 503 },
     )
   }
@@ -51,3 +58,16 @@ export const GET = createHealthHandler({
     return process.env.TRUST_CLOUDFLARE_PROXY === 'true'
   },
 })
+
+function getMissingEnvNames() {
+  const names = [
+    'RESEND_API_KEY',
+    'RESEND_FROM_EMAIL',
+    'UPSTASH_REDIS_REST_URL',
+    'UPSTASH_REDIS_REST_TOKEN',
+    'TRUST_CLOUDFLARE_PROXY',
+    'TURNSTILE_SECRET_KEY',
+    'NEXT_PUBLIC_TURNSTILE_SITE_KEY',
+  ]
+  return names.filter(name => !process.env[name]?.trim())
+}

@@ -1,11 +1,13 @@
 'use client'
 
-import { FormEvent, useState } from 'react'
+import { FormEvent, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
-import { ProtectedEmailLink } from '@/components/ProtectedEmailLink'
-import { WhatsAppLink } from '@/components/home/Header'
 import { TurnstileWidget } from '@/components/TurnstileWidget'
+import { WhatsAppLink } from '@/components/home/Header'
+import { MessageSentPanel } from '@/components/MessageSentPanel'
+import { FormContactOptions } from '@/components/FormContactOptions'
+import { createSubmissionGuard, isSubmitDisabled } from '@/lib/form-submit'
 import {
   EXPRESS_CONTENT,
   EXPRESS_LAYOUT_OPTIONS,
@@ -19,6 +21,7 @@ export function ExpressEnquiryForm({ nonce }: { nonce?: string }) {
   const [notificationFallbackUrl, setNotificationFallbackUrl] = useState<string | null>(null)
   const [turnstileToken, setTurnstileToken] = useState('')
   const [turnstileResetKey, setTurnstileResetKey] = useState(0)
+  const submittingRef = useRef(createSubmissionGuard())
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -28,6 +31,7 @@ export function ExpressEnquiryForm({ nonce }: { nonce?: string }) {
       setStatus('error')
       return
     }
+    if (!submittingRef.current.tryStart()) return
     setStatus('sending')
 
     try {
@@ -56,8 +60,20 @@ export function ExpressEnquiryForm({ nonce }: { nonce?: string }) {
       setTurnstileResetKey(key => key + 1)
     } catch {
       setStatus('error')
+    } finally {
+      submittingRef.current.finish()
     }
   }
+
+  const resetForm = () => {
+    submittingRef.current.finish()
+    setStatus('idle')
+    setNotificationFallbackUrl(null)
+    setTurnstileToken('')
+    setTurnstileResetKey(key => key + 1)
+  }
+
+  if (status === 'success') return <MessageSentPanel onSendAnother={resetForm} />
 
   return (
     <form className="project-form express-form" onSubmit={handleSubmit} aria-busy={status === 'sending'}>
@@ -104,34 +120,31 @@ export function ExpressEnquiryForm({ nonce }: { nonce?: string }) {
         </div>
       </div>
       <TurnstileWidget nonce={nonce} resetKey={turnstileResetKey} onTokenChange={setTurnstileToken} />
-      <div className="hero-actions">
-        <button className="button button-blue" type="submit" disabled={status === 'sending'}>
-          {status === 'sending' ? EXPRESS_CONTENT.sendingLabel : EXPRESS_CONTENT.submitLabel} <ArrowUpRight size={16} />
-        </button>
-        <WhatsAppLink ariaLabel={EXPRESS_CONTENT.whatsappLabel}>{EXPRESS_CONTENT.whatsappLabel}</WhatsAppLink>
-      </div>
+      <p className="form-security-helper">Complete the security check, then press Send</p>
+      <button className="button button-blue form-submit-button" type="submit" disabled={isSubmitDisabled(status, turnstileToken)}>
+        {status === 'sending'
+          ? <><span className="button-spinner" aria-hidden="true" /> SENDING…</>
+          : <>{EXPRESS_CONTENT.submitLabel} <ArrowUpRight size={16} /></>}
+      </button>
       <p className="form-privacy-notice">
         We use your details only to respond to your enquiry. Read our <Link href="/privacy-policy">privacy policy</Link>.
       </p>
+      <FormContactOptions />
       <p className="express-response">{EXPRESS_CONTENT.responseExpectation} <WhatsAppLink ariaLabel={EXPRESS_CONTENT.messageOnWhatsApp}>{EXPRESS_CONTENT.messageOnWhatsApp}</WhatsAppLink>.</p>
-      {status === 'success' && (
-        <div className="form-status form-status-success" role="status" aria-live="polite">
-          <strong>{EXPRESS_CONTENT.successTitle}</strong>
-          <span>{EXPRESS_CONTENT.successMessage}</span>
-          {notificationFallbackUrl && (
-            <span>Our email service is unavailable right now. Please <a href={notificationFallbackUrl} target="_blank" rel="noopener noreferrer">contact us on WhatsApp</a> so we can respond.</span>
-          )}
-        </div>
-      )}
       {status === 'error' && (
         <div className="form-status form-status-error" role="alert">
           <strong>{EXPRESS_CONTENT.errorTitle}</strong>
           <span>
             {turnstileToken
-              ? <>{EXPRESS_CONTENT.errorMessage} <ProtectedEmailLink variant="inline" />.</>
+              ? <>We couldn&apos;t send your message right now. Please use WhatsApp or email below.</>
               : 'Please complete the security check and try again.'}
           </span>
         </div>
+      )}
+      {notificationFallbackUrl && (
+        <p className="form-status">
+          Our email service is unavailable right now. Please <a href={notificationFallbackUrl} target="_blank" rel="noopener noreferrer">contact us on WhatsApp</a>.
+        </p>
       )}
     </form>
   )

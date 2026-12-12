@@ -5,9 +5,10 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { trackEvent } from '@/lib/analytics'
 import { PROJECT_BUDGET_OPTIONS } from '@/lib/site-data'
-import { ProtectedEmailLink } from '@/components/ProtectedEmailLink'
-import { WhatsAppLink } from '@/components/home/Header'
 import { TurnstileWidget } from '@/components/TurnstileWidget'
+import { MessageSentPanel } from '@/components/MessageSentPanel'
+import { FormContactOptions } from '@/components/FormContactOptions'
+import { createSubmissionGuard, isSubmitDisabled } from '@/lib/form-submit'
 
 const defaultService = 'Not sure yet — I’d like guidance.'
 const services = [
@@ -28,6 +29,7 @@ export function ProjectEnquiryForm({ nonce }: { nonce?: string }) {
   const [notificationFallbackUrl, setNotificationFallbackUrl] = useState<string | null>(null)
   const [turnstileToken, setTurnstileToken] = useState('')
   const [turnstileResetKey, setTurnstileResetKey] = useState(0)
+  const submittingRef = useRef(createSubmissionGuard())
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -53,6 +55,7 @@ export function ProjectEnquiryForm({ nonce }: { nonce?: string }) {
       setStatus('error')
       return
     }
+    if (!submittingRef.current.tryStart()) return
     setStatus('sending')
     trackEvent('enquiry_started')
 
@@ -78,7 +81,22 @@ export function ProjectEnquiryForm({ nonce }: { nonce?: string }) {
     } catch {
       setStatus('error')
       trackEvent('enquiry_failed')
+    } finally {
+      submittingRef.current.finish()
     }
+  }
+
+  const resetForm = () => {
+    formRef.current?.reset()
+    submittingRef.current.finish()
+    setStatus('idle')
+    setNotificationFallbackUrl(null)
+    setTurnstileToken('')
+    setTurnstileResetKey(key => key + 1)
+  }
+
+  if (status === 'success') {
+    return <MessageSentPanel onSendAnother={resetForm} />
   }
 
   return (
@@ -117,41 +135,32 @@ export function ProjectEnquiryForm({ nonce }: { nonce?: string }) {
         </div>
       </div>
       <TurnstileWidget nonce={nonce} resetKey={turnstileResetKey} onTokenChange={setTurnstileToken} />
-      <div className="hero-actions">
-        <button className="button button-blue" type="submit" disabled={status === 'sending'}>
-          {status === 'sending' ? 'SENDING…' : 'GET YOUR WEBSITE'} <ArrowUpRight size={16} />
-        </button>
-        <ProtectedEmailLink variant="contact" />
-        <WhatsAppLink
-          className="button whatsapp-button"
-          ariaLabel="Chat with SihleB on WhatsApp"
-        >
-          CHAT ON WHATSAPP
-        </WhatsAppLink>
-      </div>
+      <p className="form-security-helper">Complete the security check, then press Send</p>
+      <button className="button button-blue form-submit-button" type="submit" disabled={isSubmitDisabled(status, turnstileToken)}>
+        {status === 'sending'
+          ? <><span className="button-spinner" aria-hidden="true" /> SENDING…</>
+          : <>SEND MESSAGE <ArrowUpRight size={16} /></>}
+      </button>
       <p className="form-privacy-notice">
         We use your details only to respond to your enquiry. Read our <Link href="/privacy-policy">privacy policy</Link>.
       </p>
-      <p className="form-timeline-note">Eligible websites can be completed within 7–14 days, subject to project scope, payment and content readiness.</p>
-      {status === 'success' && (
-        <div className="form-status form-status-success" role="status" aria-live="polite">
-          <strong>ENQUIRY SENT.</strong>
-          <span>Thanks — we&apos;ve received your enquiry. We&apos;ll review your requirements and respond within one business day.</span>
-          {notificationFallbackUrl && (
-            <span>Our email service is unavailable right now. Please <a href={notificationFallbackUrl} target="_blank" rel="noopener noreferrer">contact us on WhatsApp</a> so we can respond.</span>
-          )}
-        </div>
-      )}
+      <FormContactOptions />
       {status === 'error' && (
         <div className="form-status form-status-error" role="alert">
           <strong>SOMETHING WENT WRONG.</strong>
           <span>
             {turnstileToken
-              ? <>We couldn&apos;t send your enquiry right now. Please try again or email <ProtectedEmailLink variant="inline" />.</>
+              ? <>We couldn&apos;t send your message right now. Please use WhatsApp or email below.</>
               : 'Please complete the security check and try again.'}
           </span>
         </div>
       )}
+      {notificationFallbackUrl && (
+        <p className="form-status">
+          Our email service is unavailable right now. Please <a href={notificationFallbackUrl} target="_blank" rel="noopener noreferrer">contact us on WhatsApp</a>.
+        </p>
+      )}
+      <p className="form-timeline-note">Eligible websites can be completed within 7–14 days, subject to project scope, payment and content readiness.</p>
     </form>
   )
 }

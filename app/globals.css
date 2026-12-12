@@ -480,7 +480,7 @@ h2 em { color:var(--accent-text); font-style:normal; }
   .google-reviews h2 { max-width:900px; margin:20px 0 0; color:var(--white); font-size:clamp(36px,5vw,72px); line-height:.96; letter-spacing:-.07em; }
   .google-reviews-heading > p { max-width:480px; margin:0; color:#b9c6d8; font-size:15px; line-height:1.6; }
   .google-review-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-top:1px solid rgba(255,255,255,.18); border-bottom:1px solid rgba(255,255,255,.18); }
-  .google-review { min-height:150px; padding:24px clamp(18px,3vw,34px); background:rgba(255,255,255,.025); }
+  .google-review { min-width:0; min-height:150px; padding:24px clamp(18px,3vw,34px); background:rgba(255,255,255,.025); }
   .google-review + .google-review { border-left:1px solid rgba(255,255,255,.18); }
   .google-review-meta { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
   .google-review-identity { display:grid; gap:7px; }
@@ -491,7 +491,7 @@ h2 em { color:var(--accent-text); font-style:normal; }
   .google-review-rating { display:flex; flex:0 0 auto; align-items:center; gap:8px; color:var(--white); font-size:12px; font-weight:700; }
   .google-review-stars { display:flex; gap:2px; color:var(--electric); }
   .google-review-stars-gold { color:#f5c542; }
-  .google-review blockquote { margin:23px 0 0; color:#e7ebf1; font-size:clamp(15px,1.5vw,18px); line-height:1.55; }
+  .google-review blockquote { margin:23px 0 0; overflow-wrap:anywhere; color:#e7ebf1; font-size:clamp(15px,1.5vw,18px); line-height:1.55; }
   .google-reviews-link { display:inline-flex; align-items:center; gap:8px; margin-top:24px; color:var(--cyan); font:700 10px Arial; letter-spacing:.13em; }
   .google-reviews-link:hover { color:var(--electric); }
   .proof-strip i { width:4px; height:4px; background:var(--royal); transform:rotate(45deg); }

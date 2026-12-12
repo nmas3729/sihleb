@@ -1,12 +1,13 @@
 import Link from 'next/link'
 import { headers } from 'next/headers'
-import { ArrowDownRight, ArrowUpRight, Star } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
 import { Schema } from '@/components/Schema'
 import { Header } from '@/components/home/Header'
 import { MobileStickyContactBar } from '@/components/home/MobileStickyContactBar'
 import { ProjectEnquiryForm } from '@/components/home/ProjectEnquiryForm'
 import { ClientProjectList } from '@/components/home/ClientProjectList'
 import { Footer } from '@/components/home/Footer'
+import { GoogleReviews } from '@/components/GoogleReviews'
 import { InsightsPreviewSection } from '@/components/home/InsightsPreviewSection'
 import { AudienceSection, HomepageFaqSection, HostingValueSection, PricingSignUpBonus } from '@/components/home/HomepageSections'
 import {
@@ -185,81 +186,7 @@ export default async function Page() {
         </div>
       </section>
 
-      <section className="google-reviews dark-section" aria-labelledby="google-reviews-heading">
-        <div className="google-reviews-heading">
-          <div>
-            <div className="section-kicker">[ GOOGLE REVIEWS ]</div>
-            <h2 id="google-reviews-heading">WHAT OUR CLIENTS SAY.</h2>
-          </div>
-          <p>We value the relationships we build with our clients. Here&apos;s some feedback from people who have worked with us.</p>
-        </div>
-        <div className="google-review-list">
-          <article className="google-review">
-            <div className="google-review-meta">
-              <div className="google-review-identity">
-                <h3>
-                  <a
-                    className="google-review-profile-link"
-                    href="https://www.google.com/maps/contrib/112822725102216966942/reviews?hl=en-GB"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Cerato Kia
-                  </a>
-                </h3>
-                <span className="google-review-source">Google review</span>
-              </div>
-              <div className="google-review-rating">
-                <span className="google-review-stars google-review-stars-gold" aria-hidden="true">
-                  {Array.from({ length: 5 }, (_, index) => <Star key={index} size={15} fill="currentColor" />)}
-                </span>
-                <span>5/5</span>
-              </div>
-            </div>
-            <blockquote>
-              Big thanks to SihleB Digital Studio for building and hosting my website! The Next.js design makes everything super fast and smooth on mobile, which my customers love. Whenever I need help or have a quick question, their support team gets back to me right away. Great service from start to finish.
-            </blockquote>
-          </article>
-          <article className="google-review">
-            <div className="google-review-meta">
-              <div className="google-review-identity">
-                <h3>MR Brown</h3>
-              </div>
-              <div className="google-review-rating">
-                <span className="google-review-stars" aria-hidden="true">
-                  {Array.from({ length: 5 }, (_, index) => <Star key={index} size={15} fill="currentColor" />)}
-                </span>
-                <span>5/5</span>
-              </div>
-            </div>
-            <blockquote>
-              I highly recommend SihleB Digital Studio to anyone looking for affordable, reliable web design and hosting services. Excellent value for money and great customer service!
-            </blockquote>
-          </article>
-          <article className="google-review">
-            <div className="google-review-meta">
-              <div className="google-review-identity">
-                <h3>UsavedMe</h3>
-              </div>
-              <div className="google-review-rating">
-                <span className="google-review-stars" aria-hidden="true">
-                  {Array.from({ length: 5 }, (_, index) => <Star key={index} size={15} fill="currentColor" />)}
-                </span>
-                <span>5/5</span>
-              </div>
-            </div>
-            <blockquote>My website is up and running at a reasonable price.</blockquote>
-          </article>
-        </div>
-        <a
-          className="google-reviews-link"
-          href="https://www.google.com/search?q=SihleB+Digital+Studio"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          READ OUR GOOGLE REVIEWS <ArrowUpRight size={15} aria-hidden="true" />
-        </a>
-      </section>
+      <GoogleReviews />
 
       <section id="pricing-preview" className="pricing-preview section-light">
         <div className="section-heading">

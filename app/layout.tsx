@@ -53,8 +53,8 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'dark',
-  themeColor: '#080A0D',
+  colorScheme: 'light',
+  themeColor: '#071A24',
   width: 'device-width',
   initialScale: 1,
 }
@@ -65,7 +65,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html
       lang="en-ZA"
-      className={`bg-[#f4f3ee] ${inter.variable} ${spaceGrotesk.variable} ${jetBrainsMono.variable}`}
+      className={`bg-background ${inter.variable} ${spaceGrotesk.variable} ${jetBrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body className="antialiased" suppressHydrationWarning>

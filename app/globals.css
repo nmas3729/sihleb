@@ -1051,7 +1051,7 @@ h2 em { color:var(--accent-text); font-style:normal; }
   .process-short .process-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media (max-width:700px) {
-  .credibility { grid-template-columns:1fr; gap:20px; padding-top:48px; padding-bottom:44px; }
+  .credibility { grid-template-columns:1fr; gap:18px; padding-top:32px; padding-bottom:32px; }
   .credibility h2,.section-heading h2,.hosting-value h2,.process-short h2,.faq h2 { font-size:clamp(42px,12vw,58px); }
   .credibility-copy { padding-top:0; }
   .credibility-copy .large-copy { font-size:18px; }
@@ -1059,12 +1059,12 @@ h2 em { color:var(--accent-text); font-style:normal; }
   .audience-list span { padding:13px 5px 13px 16px; font-size:12px; }
   .audience-list span:before { top:19px; }
   .proof-note { align-items:flex-start; flex-direction:column; gap:12px; margin-top:26px; }
-  .client-portfolio { padding-top:48px; padding-bottom:48px; }
+  .client-portfolio { padding-top:32px; padding-bottom:32px; }
   .client-portfolio .portfolio-head h2 { font-size:clamp(40px,11vw,58px); }
   .client-project-list { gap:14px; }
   .client-project-content { min-height:0; padding:20px; }
   .client-portfolio-hosting-link { margin-left:0; }
-  .services { padding-top:48px; padding-bottom:48px; }
+  .services { padding-top:32px; padding-bottom:32px; }
   .services .section-heading { margin-bottom:30px; }
   .service-cards { grid-template-columns:1fr; gap:12px; }
   .service-card,.service-card:nth-child(1),.service-card:nth-child(2),.service-card:nth-child(3),.service-card:nth-child(4),.service-card:nth-child(5),.service-card:nth-child(6) { grid-column:1; min-height:0; padding:22px 18px; }
@@ -1072,12 +1072,12 @@ h2 em { color:var(--accent-text); font-style:normal; }
   .service-card p { font-size:14px; }
   .service-area-links { margin-top:36px; }
   .service-area-links nav { grid-template-columns:1fr; gap:22px; }
-  .google-reviews { padding-top:46px; padding-bottom:46px; }
+  .google-reviews { padding-top:32px; padding-bottom:32px; }
   .google-reviews h2 { font-size:clamp(38px,11vw,54px); }
   .google-review-list { grid-template-columns:1fr; }
   .google-review { min-height:0; padding:22px 18px; }
   .google-review + .google-review { border-top:1px solid rgba(255,255,255,.12); border-left:1px solid rgba(255,255,255,.12); }
-  .pricing-preview { padding-top:48px; padding-bottom:48px; }
+  .pricing-preview { padding-top:32px; padding-bottom:32px; }
   .pricing-preview .section-heading { margin-bottom:28px; }
   .pricing-preview .section-heading h2 { font-size:clamp(40px,11vw,56px); }
   .pricing-preview-grid { grid-template-columns:1fr 1fr; gap:8px; }
@@ -1085,21 +1085,21 @@ h2 em { color:var(--accent-text); font-style:normal; }
   .pricing-preview-item strong { font-size:24px; }
   .pricing-preview-item li { font-size:12px; }
   .sign-up-bonus { grid-template-columns:1fr; gap:12px; }
-  .hosting-value { padding-top:48px; padding-bottom:48px; }
+  .hosting-value { padding-top:32px; padding-bottom:32px; }
   .hosting-value-details { padding:18px; }
-  .process-short { padding-top:48px; padding-bottom:48px; }
+  .process-short { padding-top:32px; padding-bottom:32px; }
   .process-short .process-intro { gap:18px; margin-top:18px; }
   .process-short .process-list { grid-template-columns:1fr 1fr; gap:10px; margin-top:30px; }
   .process-short .process-step { min-height:205px; padding:16px; }
   .process-short .process-step p { font-size:12px; }
-  .insights-listing { padding-top:48px; padding-bottom:48px; }
+  .insights-listing { padding-top:32px; padding-bottom:32px; }
   .insights-listing-heading { align-items:flex-start; flex-direction:column; gap:20px; margin-bottom:28px; }
   .insights-listing-heading h2 { font-size:clamp(36px,10vw,52px); }
   .insight-grid { grid-template-columns:1fr; row-gap:30px; }
-  .faq { padding-top:48px; padding-bottom:48px; }
+  .faq { padding-top:32px; padding-bottom:32px; }
   .faq-list { margin-top:28px; }
   .faq-list summary { min-height:68px; font-size:17px; }
-  .final-cta { padding-top:56px; padding-bottom:56px; }
+  .final-cta { padding-top:40px; padding-bottom:40px; }
   .final-cta h2 { font-size:clamp(46px,13vw,68px); }
   .footer { padding-top:36px; }
 }
@@ -1828,8 +1828,8 @@ body {
 
 @media (max-width: 700px) {
   .hero {
-    gap: 34px;
-    padding: 116px 20px 82px;
+    gap: 24px;
+    padding: 96px 20px 56px;
   }
 
   .hero .eyebrow {
@@ -1837,13 +1837,13 @@ body {
   }
 
   .hero .hero-title {
-    margin-top: 26px;
+    margin-top: 18px;
     font-size: clamp(52px, 15vw, 72px);
     line-height: .98;
   }
 
   .hero-positioning {
-    margin-top: 16px;
+    margin-top: 12px;
     font-size: 18px;
   }
 

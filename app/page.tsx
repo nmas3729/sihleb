@@ -105,33 +105,32 @@ export default async function Page() {
       <SpotlightCards />
       <main>
 
-      <section id="top" tabIndex={-1} className="hero dark-section depth-section">
-        <div className="hero-grid" />
+      <section id="top" tabIndex={-1} className="hero dark-section">
         <div className="hero-copy">
           <div className="eyebrow">
-            <span className="hero-eyebrow-main">WEB DESIGN, DEVELOPMENT + SUPPORT / SOUTH AFRICA</span>
-            <span className="hero-eyebrow-secondary">DESIGN / BUILD / SUPPORT</span>
-            <span className="available"><i /> AVAILABLE FOR NEW PROJECTS</span>
+            <span className="hero-eyebrow-main">INDEPENDENT DIGITAL STUDIO · GAUTENG, SOUTH AFRICA</span>
+            <span className="available"><i /> TAKING ON SELECT PROJECTS</span>
           </div>
-          <h1 className="hero-title">Professional websites for <span>South African businesses.</span></h1>
-          <p className="hero-positioning">Your Website Should Make You Money. Not Just Look Pretty.</p>
-          <div className="hero-rule"><i /><i /><i /></div>
-          <p className="hero-lede">Based in Gauteng, SihleB Digital Studio designs and builds custom websites, web applications and online stores for businesses across South Africa, with hosting and technical support available after launch.</p>
+          <h1 className="hero-title">A better website changes <span>everything.</span></h1>
+          <p className="hero-positioning">Built to make your business the obvious choice.</p>
+          <p className="hero-lede">Distinctive websites, online stores and digital tools for South African businesses ready to grow. Thoughtful design, dependable development, and real support after launch.</p>
           <div className="hero-actions">
-            <a className="button button-blue" href="#contact">GET YOUR WEBSITE <ArrowUpRight size={16} /></a>
-            <a className="text-link" href="#work">EXPLORE OUR WORK <ArrowDownRight size={16} /></a>
-            <Link className="text-link" href="/free-website-audit">GET A FREE WEBSITE CHECK <ArrowUpRight size={16} /></Link>
+            <a className="button button-blue" href="#contact">LET&apos;S BUILD YOURS <ArrowUpRight size={16} /></a>
+            <a className="text-link" href="#work">SEE SELECTED WORK <ArrowDownRight size={16} /></a>
           </div>
-          <aside className="hero-delivery" aria-label="Website delivery timeframe">
-            <strong>7–14</strong>
-            <div>
-              <span>day delivery for eligible websites.</span>
-              <p>The timeline starts once the project scope, initial payment and required content are confirmed. Larger projects and custom integrations may take longer.</p>
-            </div>
-          </aside>
+          <div className="hero-proof">
+            <span>STRATEGY</span><i /><span>DESIGN</span><i /><span>DEVELOPMENT</span><i /><span>ONGOING CARE</span>
+          </div>
         </div>
-        <HeroShowcase variant="full" />
-        <div className="hero-footer"><span>EST. 2023 / SOUTH AFRICA</span><span>SCROLL TO EXPLORE <ArrowDownRight size={15} /></span></div>
+        <div className="hero-visual">
+          <HeroShowcase variant="full" />
+          <div className="hero-feature-note">
+            <span className="hero-feature-marker" aria-hidden="true" />
+            <p><strong>Made for real businesses.</strong> Carefully designed, custom-built, and ready for what&apos;s next.</p>
+            <span className="hero-feature-index">01 — 06</span>
+          </div>
+        </div>
+        <div className="hero-footer"><span>SIHLEB DIGITAL STUDIO <i /> SOUTH AFRICA</span><span>SCROLL TO EXPLORE <ArrowDownRight size={15} /></span></div>
       </section>
 
       <div className="service-marquee" aria-label="Design, development, hosting and support">
